@@ -1,0 +1,10 @@
+2022-10-15 09:35:21: -- Analysis Started by User Command
+2022-10-15 09:35:21: 变更：2， 冲突：0， 复制时间：0， 复制状态：0/0， 错误： 0, All: 450
+2022-10-15 09:35:21: Left to Right: Copy File: 2 
+2022-10-15 09:35:21: ----- ：分析已结束。 历时 00:00:00， 速度： Many 个文件/秒 -----
+2022-10-15 09:35:21: 
+2022-10-15 09:35:22: == Sync Started by User Command
+2022-10-15 09:35:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/App.vue' -> 'D:/demo/gitee-publish/qmodel-vue/src/App.vue'
+2022-10-15 09:35:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/QModelViewer.vue' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/QModelViewer.vue'
+2022-10-15 09:35:22: ===== ：同步完毕。时间：00:00:00，速度： 0 字节/s =====, 项目同步未必： 2，错误： 0
+2022-10-15 09:35:22: 

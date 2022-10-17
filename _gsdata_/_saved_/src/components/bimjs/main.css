@@ -1,4 +1,4 @@
-.selectBox {
+﻿.selectBox {
     position: absolute;
     border: 1px solid #fff;
     z-index: 13;
@@ -4458,6 +4458,39 @@ canvas {
     left: 19px;
     top: 37px;
     margin-top: -23px
+}
+
+.xk-3d-hotspot .hotspot-border0:before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-right-color: rgba(255, 255, 255, .7);
+    position: absolute;
+    left: 19px;
+    top: 37px;
+    margin-top: -23px
+}
+
+.xk-3d-hotspot>div.hotspot-border0>div {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    margin: 0;
+    width: 10px;
+    height: 10px;
+    background-color: #eb6852;
+    border-radius: 100%;
+    border: 1px solid #fff
+}
+
+.xk-3d-hotspot>div.hotspot-border0>div:nth-child(2) {
+    -webkit-animation-delay: -1s;
+    animation-delay: -1s
+}
+
+.xk-3d-hotspot>div.hotspot-border0>div:nth-child(3) {
+    -webkit-animation-delay: -.4s;
+    animation-delay: -.4s
 }
 
 .xk-3d-hotspot>span {

@@ -1552,6 +1552,36 @@ NetHandle.prototype = {
             });
         });
     },
+    getAllPty: function(querysize, querypage, modelName) {
+        let _this = this;
+        var modelName1 = modelName ? modelName : this.CURRENT_MODEL_NAME;
+        if (!querysize)
+            querysize = 500;
+        if (!querypage) querypage = 0;
+
+        var urls = this.option.API_URL + '/pty-saves-byfilename?filename=' + modelName1 + '&size=' + querysize + '&page=' + querypage;
+        return new Promise(function(resolve, reject) {
+            _ajax({
+                //cache: false,
+                url: urls,
+                type: "GET",
+                token: _this.get_TOKEN_HEAD(),
+                // beforeSend: function(xhr) {
+                //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
+                // },
+                success: function(result) {
+                    if (result) {
+                        //      console.log(result);
+                        resolve(result);
+                    } else
+                        reject(result);
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    reject(textStatus);
+                }
+            });
+        });
+    },
     getServerKey: function() {
         let _this = this;
         var urls = this.option.API_URL + '/um';

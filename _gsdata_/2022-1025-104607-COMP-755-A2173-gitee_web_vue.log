@@ -1,0 +1,11 @@
+2022-10-25 10:46:07: -- Analysis Started by User Command
+2022-10-25 10:46:07: /.gitignore: 警告：旧文件将替换新文件
+2022-10-25 10:46:07: 变更：2， 冲突：0， 复制时间：0， 复制状态：0/1， 错误： 0, All: 450
+2022-10-25 10:46:07: Left to Right: Copy File: 2 
+2022-10-25 10:46:07: ----- ：分析已结束。 历时 00:00:00， 速度： Many 个文件/秒 -----
+2022-10-25 10:46:07: 
+2022-10-25 10:46:12: == Sync Started by User Command
+2022-10-25 10:46:12: 覆盖复制 'D:/demo/QModel-Web/simple-vue/.gitignore' -> 'D:/demo/gitee-publish/qmodel-vue/.gitignore'
+2022-10-25 10:46:12: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/bimjs/net.js' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/net.js'
+2022-10-25 10:46:12: ===== ：同步完毕。时间：00:00:00，速度： 0 字节/s =====, 项目同步未必： 3，错误： 0
+2022-10-25 10:46:12: 

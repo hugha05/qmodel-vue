@@ -1,11 +1,11 @@
 <template>
- <div>
+
         <div id="qmodel-div" class="main" style="height:100%;width:100%;left:0%;position:absolute;">
             <div class="qm-loading">
                 <div class="qm-loading-gif"></div>
             </div>
             <div id="qrcode1" style="display: none;"></div>
-        </div>
+      
         <div id="progressDiv" class="container_progress">
             <span class="progressBar">
           <div id = "progressFill"></div>
@@ -596,11 +596,29 @@ export default {
    created() {   
   
       console.log("create");
-      console.log(QModelX);
+      console.log(QModelX);     
     //   console.log(QMM);
        let _this=this;   
          
       this.$nextTick(function () {
+        var modeldiv = document.getElementById('qmodel-div');        
+        if(modeldiv.parentNode && modeldiv.parentNode)
+        {   
+            var modelRect=null;
+            var pntdivrec=modeldiv.parentNode.getClientRects();  
+            if(pntdivrec.length)
+            var modelRect=pntdivrec[0];
+            console.log(modelRect);
+            var height=modelRect.height;
+            if(height<1)
+                height=document.documentElement.clientHeight-1;
+            if(height>(document.documentElement.clientHeight - modelRect.top ))
+                height = document.documentElement.clientHeight - modelRect.top - 1;
+            modeldiv.style.left=modelRect.left+'px';
+            modeldiv.style.top=modelRect.top+'px';
+            modeldiv.style.width=modelRect.width+'px';
+            modeldiv.style.height=height+'px';
+        }
         var qmodel = new QModelX.QModel();
     //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
         window.qmodel = qmodel;

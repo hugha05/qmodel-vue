@@ -18,26 +18,25 @@ var NetHandle = function(netOption) {
     this.CURRENT_FILE_CODES = new Map();
     this.queryModels = null;
     this.MDV = false;
-    var date1 = localStorage.getItem(TOKEN_TIME);
-
-    if (date1) {
-        var currentDate = new Date();
-        var date = new Date(currentDate.getTime() - new Date(date1).getTime());
-        var hour = date.getHours();
-        if (hour > 10)
-            this.clear_TOKEN();
-    } else {
+    if (this.option.DefaultToken) {
         this.clear_TOKEN();
-    }
-
-
-    if (this.option.DefaultToken)
         this.WEB_TOKEN = this.option.DefaultToken;
-    else if (localStorage.getItem(ID_TOKEN) != 'null') {
+        this.initByToken();
+    } else if (localStorage.getItem(ID_TOKEN) != 'null') {
+        var date1 = localStorage.getItem(TOKEN_TIME);
+
+        if (date1) {
+            var currentDate = new Date();
+            var date = new Date(currentDate.getTime() - new Date(date1).getTime());
+            var hour = date.getHours();
+            if (hour > 10)
+                this.clear_TOKEN();
+        } else {
+            this.clear_TOKEN();
+        }
         this.WEB_TOKEN = localStorage.getItem(ID_TOKEN);
         this.WEB_USER_ID = localStorage.getItem(USER_ID);
     }
-
 }
 var _ajax = (options) => {
     var opt = {
@@ -94,9 +93,8 @@ var _ajax = (options) => {
             let res;
             if (xml.status === 200 || xml.status === 201 || xml.status === 304) {
                 qcall++;
-                if (xml.readyState >= 3 && opt.success && opt.success instanceof Function) {
+                if (xml.readyState >= 4 && opt.success && opt.success instanceof Function) {
                     if (xml.response) {
-                        console.log(xml.response);
                         res = JSON.parse(xml.response);
                         opt.success.call(xml, res);
                     } else {
@@ -300,11 +298,35 @@ NetHandle.prototype = {
         });
 
     },
+    initByToken: function() {
 
+        let _this = this;
+        localStorage.setItem(ID_TOKEN, _this.WEB_TOKEN);
+        return new Promise(function(resolve, reject) {
+            _ajax({
+                // //cache: false,
+                url: _this.option.API_URL + '/account',
+                type: "GET",
+                contentType: "application/json;charset=UTF-8",
+                token: _this.get_TOKEN_HEAD(),
+                success: function(result) {
+                    localStorage.setItem(USER_ID, result.login);
+                    _this.WEB_USER_ID = result.login;
+                    localStorage.setItem(TOKEN_TIME, new Date());
+                    resolve(_this);
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    if (textStatus == 401)
+                        alert('token无效');
+                    reject(0);
+                }
+            });
+        });
+    },
     getToken: function(userName, password) {
         let _this = this;
         var _userName = localStorage.getItem(USER_ID);
-        if (_userName != userName)
+        if (_userName && userName && (_userName != userName))
             this.clear_TOKEN();
         return new Promise(function(resolve, reject) {
             if (_this.WEB_TOKEN != null) {
@@ -920,6 +942,16 @@ NetHandle.prototype = {
         });
 
     },
+    deleteModel: function(modelName) {
+        let _this = this;
+        if (modelName == _this.CURRENT_MODEL_NAME) return false;
+        if (!_this.CURRENT_PROJECT_IDs.has(modelName)) return false;
+        _this.CURRENT_PROJECT_IDs.delete(modelName);
+        _this.CURRENT_MODEL_IDs.delete(modelName);
+        _this.CURRENT_MODEL_PATHs.delete(modelName);
+        _this.CURRENT_FILE_CODES.delete(modelName);
+        return true;
+    },
     getModelAppend: function(modelName) {
         let _this = this;
 
@@ -1309,6 +1341,7 @@ NetHandle.prototype = {
                 url: urls,
                 type: "DELETE",
                 contentType: "application/json;charset=UTF-8",
+                token: _this.get_TOKEN_HEAD(),
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
@@ -1428,6 +1461,7 @@ NetHandle.prototype = {
                 url: urls,
                 type: "DELETE",
                 contentType: "application/json;charset=UTF-8",
+                token: _this.get_TOKEN_HEAD(),
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
@@ -1469,6 +1503,7 @@ NetHandle.prototype = {
                 data: formData,
                 // contentType: false,
                 // processData: false,
+                token: _this.get_TOKEN_HEAD(),
                 headers: headers,
                 success: function(res) {
                     console.log(res);

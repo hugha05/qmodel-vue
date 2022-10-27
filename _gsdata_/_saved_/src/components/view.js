@@ -1030,10 +1030,11 @@ var QMViewer = function(qmodel) {
 
         var maindiv = document.getElementById('qmodel-div');
 
-        document.getElementById('canvasmain').style.height = maindiv.clientHeight;
-        document.getElementById('canvasmain').style.width = maindiv.clientWidth;
-        qmParams.pageWidth = maindiv.clientWidth;
-        qmParams.pageHeight = maindiv.clientHeight;
+        document.getElementById('canvasmain').style.height = maindiv.clientHeight - 1;
+        document.getElementById('canvasmain').style.width = maindiv.clientWidth - 1;
+
+        qmParams.pageWidth = maindiv.clientWidth - 1;
+        qmParams.pageHeight = maindiv.clientHeight - 1;
         qmParams.showShadow = saveParams.showShadow;
         qmParams.transpvalue = saveParams.transpvalue;
         qmParams.shininess = saveParams.shininess;
@@ -1077,6 +1078,7 @@ var QMViewer = function(qmodel) {
         qmParams.selectOnTop = qmodelSceneOption.selectOnTop;
         qmParams.mergeInstance = qmodelSceneOption.mergeInstance;
         qmParams.rayByOctree = qmodelSceneOption.rayByOctree;
+        console.log('qmParams', qmParams);
         return qmParams;
         //todo
     }

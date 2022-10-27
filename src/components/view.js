@@ -56,6 +56,7 @@ var QMViewer = function(qmodel) {
     var contextMenuCreater = null;
     var ThreeContainer = document.getElementById("container");
     var scope = this;
+    this.token = null;
 
     function displayByClass(className, value) {
         var objs = document.getElementsByClassName(className);
@@ -967,18 +968,9 @@ var QMViewer = function(qmodel) {
         };
     }
 
-    function changeStyle(type) {
-        //可以这样替换整个CSS样式
-        var obj = document.getElementById("qmodel_css");
-        obj.setAttribute("href", "css/qmodelstyle" + type + ".css");
-    }
 
-
-
-    function iframe_loaded_callback() {
-        window.parent.postMessage({
-            cmd: "loaded_callback"
-        }, '*');
+    function onModel_loaded_callback() {
+        //这是我的模型打开回调
     }
 
     function initQModelParam(_type) {
@@ -1029,12 +1021,10 @@ var QMViewer = function(qmodel) {
 
 
         var maindiv = document.getElementById('qmodel-div');
-
-        document.getElementById('canvasmain').style.height = maindiv.clientHeight - 1;
-        document.getElementById('canvasmain').style.width = maindiv.clientWidth - 1;
-
-        qmParams.pageWidth = maindiv.clientWidth - 1;
-        qmParams.pageHeight = maindiv.clientHeight - 1;
+        document.getElementById('canvasmain').style.height = maindiv.clientHeight;
+        document.getElementById('canvasmain').style.width = maindiv.clientWidth;
+        qmParams.pageWidth = maindiv.clientWidth;
+        qmParams.pageHeight = maindiv.clientHeight;
         qmParams.showShadow = saveParams.showShadow;
         qmParams.transpvalue = saveParams.transpvalue;
         qmParams.shininess = saveParams.shininess;
@@ -1314,6 +1304,8 @@ var QMViewer = function(qmodel) {
         var modeodiv = document.getElementById("div-modellist");
         modeodiv.style.display = "block";
         var netOption = new QmodelOption();
+        if (this.token)
+            netOption.DefaultToken = this.token;
         var net = new NetHandle(netOption);
         var container = document.getElementById('model-container');
         container.innerHTML = "";
@@ -1325,14 +1317,14 @@ var QMViewer = function(qmodel) {
                     li1.classList.add('model-title');
                     if (element.ex1 == 'try' || element.ex1 == '-1') {
                         var a2 = document.createElement("a");
-                        a2.style.position = 'absolute';
+                        // a2.style.position = 'absolute';
                         a2.style.color = '#ff0000';
                         li1.appendChild(a2);
                         a2.innerText = '转换失败，点击重试';
                         a2.setAttribute('onclick', 'translateModel("' + element.id + '")');
                     } else if (!element.ex1) {
                         var a2 = document.createElement("a");
-                        a2.style.position = 'absolute';
+                        //  a2.style.position = 'absolute';
                         a2.style.color = '#ff0000';
                         li1.appendChild(a2);
                         a2.innerText = '转换中';
@@ -1402,9 +1394,8 @@ var QMViewer = function(qmodel) {
             initSettingDemo();
             if (mark)
                 qmodel.goto_view(mark);
-            if (window.parent) {
-                iframe_loaded_callback();
-            }
+            //模型打开后调用一下回调，给业务预留位置。  
+            onModel_loaded_callback();
             if (lookat) {
                 qmodel.lookat_comp(lookat);
             }

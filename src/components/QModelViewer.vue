@@ -17,7 +17,7 @@
         <div id="container" style="width:100%;height:100%;position:absolute;z-index: 6;">
             <canvas id="canvasmain" style="left: 0px;width:100%;height:100%;position:absolute;z-index: 1;"></canvas>
         </div>
-        <div id="containersel" style="width:100%;height:100%;position:absolute;z-index: 7;overflow: hidden;pointer-events: none;">
+        <div id="containersel" style="width:100%;height:100%;position:absolute;overflow: hidden;z-index: 7;pointer-events: none;">
             <canvas id="canvassel"></canvas>
         </div>
         <div id="tipInfo" style="top: 200px;left: 382.5px;z-index:10;position: absolute;padding: 3px 5px;background: rgb(71, 78, 96);font-size: 14px;margin: 0px auto;text-align: center;width: 300px;height: auto;color: rgb(255, 255, 255);opacity: 0.8;display: none;">tipinfo</div>
@@ -613,8 +613,7 @@ export default {
             if(height<1)
                 height=document.documentElement.clientHeight-1;
             if(height>(document.documentElement.clientHeight - modelRect.top ))
-                height = document.documentElement.clientHeight - modelRect.top - 1;
-                debugger;
+                height = document.documentElement.clientHeight - modelRect.top ;              
             modeldiv.style.left=modelRect.left+'px';
             modeldiv.style.top=modelRect.top+'px';
             modeldiv.style.width=modelRect.width+'px';

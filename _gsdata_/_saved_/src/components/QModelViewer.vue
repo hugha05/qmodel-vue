@@ -614,6 +614,7 @@ export default {
                 height=document.documentElement.clientHeight-1;
             if(height>(document.documentElement.clientHeight - modelRect.top ))
                 height = document.documentElement.clientHeight - modelRect.top - 1;
+                debugger;
             modeldiv.style.left=modelRect.left+'px';
             modeldiv.style.top=modelRect.top+'px';
             modeldiv.style.width=modelRect.width+'px';

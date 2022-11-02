@@ -119,7 +119,7 @@
         </div>
 
         <!-- 以下是漫游说明 -->
-        <div class="qm-panel qm-has-title qm-sizable property-panel" id="property-walking-dialog" style="display: none;left: 300px; top: 50px; width: 100px;">
+        <div class="qm-panel qm-has-title qm-sizable property-panel" id="property-walking-dialog" style="display: none;right: 10px; bottom: 10px; width: 100px;">
             <div class="qm-close"></div>
             <div class="qm-title" style="cursor: move; user-select: none;">漫游说明</div>
             <div class="qm-panel-body">
@@ -368,12 +368,12 @@
             <div class="qm-close"></div>
 
             <div class="qm-title" style="cursor: move; user-select: none;">定位地图
-                <div class="qm-button-mini qmd-floor iconfont icon-project_space" title="楼层"></div>
+                <div class="qm-button-mini qmd-floor" style="position: absolute;z-index: 99;" title="楼层"></div>
 
             </div>
 
 
-            <div class="qm-panel-body">
+            <div class="qm-panel-body" style="width: 300px;height:300px;">
 
                 <canvas id="canvasmap" style="width: 300px;height:300px;"></canvas>
             </div>

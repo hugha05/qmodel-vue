@@ -1,0 +1,11 @@
+2022-11-07 10:31:28: Comparing D:/demo/QModel-Web/simple-vue/src/components/bimjs/net.js to D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/net.js
+2022-11-07 10:31:28: Compare: diff "D:\demo\QModel-Web\simple-vue\src\components\bimjs\net.js" "D:\demo\gitee-publish\qmodel-vue\src\components\bimjs\net.js"
+2022-11-07 10:31:28: ===== Done =====
+2022-11-07 10:31:28: 
+2022-11-07 10:31:39: == Sync Started by User Command
+2022-11-07 10:31:39: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/bimjs/main.css' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/main.css'
+2022-11-07 10:31:39: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/bimjs/net.js' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/net.js'
+2022-11-07 10:31:39: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/view.js' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/view.js'
+2022-11-07 10:31:40: 覆盖复制 'D:/demo/QModel-Web/simple-vue/static/qmodel/qmodel.js' -> 'D:/demo/gitee-publish/qmodel-vue/static/qmodel/qmodel.js'
+2022-11-07 10:31:40: ===== ：同步完毕。时间：00:00:01，速度： 1.54 MB/s =====, 项目同步未必： 4，错误： 0
+2022-11-07 10:31:40: 

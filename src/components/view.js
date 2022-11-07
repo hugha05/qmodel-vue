@@ -258,7 +258,7 @@ var QMViewer = function(qmodel) {
         //  document.querySelector("#divBfTree").preventScroll();
 
         var dopreventScroll = function(doms) {
-
+            var _scrollTop = 0;
             for (var i = 0; i < doms.length; i++) {
                 var _this = doms[i];
                 _this.addEventListener('DOMMouseScroll', function(e) {

@@ -1557,6 +1557,61 @@ NetHandle.prototype = {
         });
 
     },
+    getCmpPtyByElement: function(elementId, modelName) {
+        let _this = this;
+
+        var modelId = this.CURRENT_PROJECT_ID;
+        if (modelName)
+            modelId = this.CURRENT_MODEL_IDs.get(modelName);
+
+        var urls = this.option.API_URL + '/pty-saves-fileid-and-elementId?fileid=' + modelId + '&elementId=' + elementId;
+        return new Promise(function(resolve, reject) {
+            _ajax({
+                cache: false,
+                url: urls,
+                type: "GET",
+                token: _this.get_TOKEN_HEAD(),
+                success: function(result) {
+                    if (result) {
+                        //      console.log(result);
+                        resolve(result);
+                    } else
+                        reject(result);
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    reject(textStatus);
+                }
+            });
+        });
+    },
+    getCmpPtyPrm: function(param, value, modelName) {
+        let _this = this;
+
+        var modelId = this.CURRENT_PROJECT_ID;
+        if (modelName)
+            modelId = this.CURRENT_MODEL_IDs.get(modelName);
+
+        var urls = this.option.API_URL + '/pty-saves-query-param?fileId=' + modelId + '&param=' + param + '&value=' + value;
+        return new Promise(function(resolve, reject) {
+            _ajax({
+                cache: false,
+                url: urls,
+                type: "GET",
+                //  headers: _this.get_TOKEN_HEAD(),
+                token: _this.get_TOKEN_HEAD(),
+                success: function(result) {
+                    if (result) {
+                        //      console.log(result);
+                        resolve(result);
+                    } else
+                        reject(result);
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    reject(textStatus);
+                }
+            });
+        });
+    },
     getCmpPty: function(uniqueIds, param, modelName) {
         let _this = this;
 

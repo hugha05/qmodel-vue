@@ -27,9 +27,9 @@ var NetHandle = function(netOption) {
 
         if (date1) {
             var currentDate = new Date();
-            var date = new Date(currentDate.getTime() - new Date(date1).getTime());
-            var hour = date.getHours();
-            if (hour > 10)
+            var date = (currentDate.getTime() - new Date(date1).getTime());
+            var hour = date / 1000 / 60 / 60;
+            if (hour > 4)
                 this.clear_TOKEN();
         } else {
             this.clear_TOKEN();

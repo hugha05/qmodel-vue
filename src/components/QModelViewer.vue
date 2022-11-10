@@ -623,9 +623,13 @@ export default {
     //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
         window.qmodel = qmodel;
         var viewerDemo = new QMViewer(qmodel);
+        viewerDemo.on_model_loaded_callback=function(){
+            //此时才算完成模型的加载，qmodel开始正常工作
+            console.log('模型加载完成回调，可以获取模型的一些信息。比如相机的位置',qmodel.get_camera_json());  
+        };
         var model = viewerDemo.getUrlParam('model');
         if (model) {
-        viewerDemo.loadModel(model);
+            viewerDemo.loadModel(model);
         } else {
             viewerDemo.InitModelList();
         }

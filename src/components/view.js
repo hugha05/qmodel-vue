@@ -968,11 +968,6 @@ var QMViewer = function(qmodel) {
         };
     }
 
-
-    function onModel_loaded_callback() {
-        //这是我的模型打开回调
-    }
-
     function initQModelParam(_type) {
         var noServerKey;
         if (_type == 5) {
@@ -1395,7 +1390,8 @@ var QMViewer = function(qmodel) {
             if (mark)
                 qmodel.goto_view(mark);
             //模型打开后调用一下回调，给业务预留位置。  
-            onModel_loaded_callback();
+            if (_this.on_model_loaded_callback)
+                _this.on_model_loaded_callback();
             if (lookat) {
                 qmodel.lookat_comp(lookat);
             }

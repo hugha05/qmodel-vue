@@ -113,7 +113,7 @@
                         <td class="qm-value"><input id='pty-modify-value' type="text"></td>
                     </tr>
                 </table>
-                <div class="qm-button" id="property-modify-add-save">保存</div>
+                <div class="qm-button-font" id="property-modify-add-save">保存</div>
             </div>
             <!-- <div class="qm-resize"></div> -->
         </div>
@@ -178,8 +178,8 @@
         <div class="qm-panel qm-has-title qm-sizable property-panel" id="property-set-dialog" style="display: none;left: 50%;transform: translate(-50%, 50%);  width: 300px;">
             <div class="qm-close"></div>
             <div class="qm-title" style="cursor: move; user-select: none;">
-                <div class="qm-button-mini" id="property-set1">实时参数</div>
-                <div class="qm-button-mini" id="property-set2">初始化参数</div>
+                <div class="qm-button-font" id="property-set1">实时参数</div>
+                <div class="qm-button-font" id="property-set2">初始化参数</div>
             </div>
             <div class="qm-panel-body">
                 <table class="qm-table" id="set-table1">
@@ -299,7 +299,7 @@
                     </tr>
 
                 </table>
-                <div class="qm-button" id="property-set-save">保存</div>
+                <div class="qm-button-font" id="property-set-save">保存</div>
 
             </div>
             <!-- <div class="qm-resize"></div> -->
@@ -356,10 +356,10 @@
                         <td class="qm-value"><input id='ext-v6' type="text"></td>
                     </tr>
                 </table>
-                <div class="qm-button" id="property-extmodel-edit-save">保存</div>
-                <div class="qm-button" id="property-extmodel-edit-open">开始编辑</div>
-                <div class="qm-button" style="display: none;" id="property-extmodel-edit-exit">退出编辑</div>
-                <div class="qm-button" id="property-extmodel-edit-close">关闭</div>
+                <div class="qm-button-font" id="property-extmodel-edit-save">保存</div>
+                <div class="qm-button-font" id="property-extmodel-edit-open">开始编辑</div>
+                <div class="qm-button-font" style="display: none;" id="property-extmodel-edit-exit">退出编辑</div>
+                <div class="qm-button-font" id="property-extmodel-edit-close">关闭</div>
             </div>
             <!-- <div class="qm-resize"></div> -->
         </div>
@@ -429,7 +429,7 @@
                         <td class="qm-value"><input id='inp2' type="date" defaultValue="2020/07/01"> </td>
                     </tr>
                 </table>
-                <div class="qm-button" id="property-plan-add-save">保存</div>
+                <div class="qm-button-font" id="property-plan-add-save">保存</div>
             </div>
             <!-- <div class="qm-resize"></div> -->
         </div>
@@ -466,34 +466,39 @@
                         <td class="qm-value"><input id='inviewname' type="text"></td>
                     </tr>
                 </table>
-                <div class="qm-button" id="property-view-add-save">保存</div>
+                <div class="qm-button-font" id="property-view-add-save">保存</div>
             </div>
             <!-- <div class="qm-resize"></div> -->
         </div>
         <!-- 以下是轴向剖切 -->
-        <div class="qm-panel qm-section-panel qm-has-title" id="axiDiv" style="right: 10px; bottom: 120px; width: 160px; height: 130px; margin-bottom: 0px;display:none;">
+        <div class="qm-panel qm-section-panel qm-has-title" id="axiDiv" style="right: 10px; bottom: 180px; width: 160px; height: 180px; margin-bottom: 0px;display:none;">
             <div class="qm-close"></div>
             <div class="qm-title" style="cursor: move; user-select: none;">轴向剖切</div>
             <div class="qm-panel-body">
                 <div class="qm-panel-header"></div>
                 <div class="qm-panel-container qm-scroll-bar">
-                    <div class="qm-section-plane-head">
-                        <div class="qm-select qm-select-axial"><span class="qm-select-current">请选择</span>
-                            <ul class="qm-select-list qm-scroll-bar">
-                                <li class="qm-select-option my-axial" id="Z1">-Z轴</li>
-                                <li class="qm-select-option my-axial" id="Y1">-Y轴</li>
-                                <li class="qm-select-option my-axial" id="X1">-X轴</li>
-                                <li class="qm-select-option my-axial" id="Z">Z轴</li>
-                                <li class="qm-select-option my-axial" id="Y">Y轴</li>
-                                <li class="qm-select-option my-axial" id="X">X轴</li>
-                                <li class="qm-select-option my-axial" id="axial_close">关闭</li>
-                            </ul>
-                        </div>
-                        <div class="qm-button qmd-hide-slice" title="隐藏"></div>
+                    <div class="qm-section-plane-head" style="height: 35px;">
+                        <div class="qm-button qmd-hide-slice iconfont icon-bim_gundongtiaozheng" title="隐藏"></div>
                     </div>
                     <div class="qm-section-range">
-                        <div class="qm-range"><input id="axial-progress" type="range" step="1" min="0" max="100" value="50" style="background: linear-gradient(to right, rgb(102, 102, 102) 0%, rgb(102, 102, 102) 50%, rgb(102, 102, 102) 50%, rgb(102, 102, 102) 100%);">
+                        <div class="qm-range">
+                            <div>
+                                <p style="width:10%;height: 10px;float: left;margin-top: 3px;">Z</p>
+                                <ui-range style="width:90%" id="axial-progress3" min="0" max="100" value="0, 100" multiple></ui-range>
+                            </div>
+                            <div>
+                                <p style="width:10%;height: 10px;float: left;margin-top: 3px;">Y</p>
+                                <ui-range style="width:90%" id="axial-progress2" min="0" max="100" value="0, 100" multiple></ui-range>
+                            </div>
+                            <div>
+                                <p style="width:10%;height: 10px;;float: left;margin-top: 3px;">X</p>
+                                <ui-range style="width:90%" id="axial-progress1" min="0" max="100" value="0, 100" multiple></ui-range>
+                            </div>
+
+
                         </div>
+
+
                     </div>
                 </div>
             </div>

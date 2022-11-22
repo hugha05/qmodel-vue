@@ -697,10 +697,66 @@ var QMViewer = function(qmodel) {
         });
 
 
-        bindEventBySelector('#axial-progress', 'input', function(e) {
-            //触发效果 				
-            console.log(e.target.value);
-            onClipAdd(ClipIndex, e.target.value);
+        // bindEventBySelector('#axial-progress', 'input', function(e) {
+        //     //触发效果 				
+        //     console.log(e.target.value);
+        //     onClipAdd(ClipIndex, e.target.value);
+        // });
+        bindEventBySelector(".qmd-hide-slice", 'click', function() {
+            var resetRange = function(rangeName) {
+                var aa = document.getElementById(rangeName);
+                aa.value = "0,100";
+                aa.range0.value = 0;
+                aa.range1.value = 100;
+            }
+            resetRange('axial-progress1');
+            resetRange('axial-progress2');
+            resetRange('axial-progress3');
+            for (var i = 0; i < 6; i++)
+                qmodel.set_clip_persent(i, false);
+        });
+        document.getElementById('axial-progress1').addEventListener('input', function() {
+            console.log(this.value);
+            var values = this.value.split(',');
+            if (values.length != 2) return;
+            if (values[0] > 0) {
+                qmodel.set_clip_persent(3, true, 100 - parseInt(values[0]));
+            } else
+                qmodel.set_clip_persent(3, false);
+
+            if (parseInt(values[1]) < 100) {
+                qmodel.set_clip_persent(0, true, 100 - parseInt(values[1]));
+            } else
+                qmodel.set_clip_persent(0, false);
+        });
+        document.getElementById('axial-progress2').addEventListener('input', function() {
+            console.log(this.value);
+            var values = this.value.split(',');
+            if (values.length != 2) return;
+            if (values[0] > 0) {
+                qmodel.set_clip_persent(4, true, 100 - parseInt(values[0]));
+            } else
+                qmodel.set_clip_persent(4, false);
+
+            if (parseInt(values[1]) < 100) {
+                qmodel.set_clip_persent(1, true, 100 - parseInt(values[1]));
+            } else
+                qmodel.set_clip_persent(1, false);
+        });
+        document.getElementById('axial-progress3').addEventListener('input', function() {
+            console.log(this.value);
+            console.log(this.value);
+            var values = this.value.split(',');
+            if (values.length != 2) return;
+            if (values[0] > 0) {
+                qmodel.set_clip_persent(5, true, 100 - parseInt(values[0]));
+            } else
+                qmodel.set_clip_persent(5, false);
+
+            if (parseInt(values[1]) < 100) {
+                qmodel.set_clip_persent(2, true, 100 - parseInt(values[1]));
+            } else
+                qmodel.set_clip_persent(2, false);
         });
 
 
@@ -992,7 +1048,7 @@ var QMViewer = function(qmodel) {
             openPone: false, //显示反光材质
             showShadow: false, //显示阴影
             skybox: 0, //显示天空盒。0=没有效果。1=大海，2=沙漠，3=天空，4=平原。可以替换page文件夹里面的素材，文件夹格式为:skybox_x,x为数字。GIS模式请设置为0
-            lightlevel: 0.8, //亮度
+            lightlevel: 0.7, //亮度
             opendrlight: true, //打开直射光
             lightdrlevel: 0.7, //直射光亮度
             contrast: 6, //对比度
@@ -1080,10 +1136,14 @@ var QMViewer = function(qmodel) {
 
     function initSettingDemo() {
         document.getElementById('property-set1').onclick = function() {
+            this.classList.add('qm-checked');
+            document.getElementById('property-set2').classList.remove('qm-checked');
             document.getElementById('set-table1').style.display = "block";
             document.getElementById('set-table2').style.display = "none";
         }
         document.getElementById('property-set2').onclick = function() {
+                this.classList.add('qm-checked');
+                document.getElementById('property-set1').classList.remove('qm-checked');
                 document.getElementById('set-table1').style.display = "none";
                 document.getElementById('set-table2').style.display = "block";
             }

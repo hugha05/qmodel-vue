@@ -641,6 +641,11 @@ export default {
       });
     
     },
+    beforeRouteLeave(to, form, next) {
+        console.log("level page");
+        qmodel.destory_qmodel();
+        next();
+  },
   methods: {
     
   }

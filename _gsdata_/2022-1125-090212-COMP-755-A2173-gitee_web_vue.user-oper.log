@@ -1,0 +1,11 @@
+2022-11-25 09:02:12: Comparing D:/demo/QModel-Web/simple-vue/src/components/view.js to D:/demo/gitee-publish/qmodel-vue/src/components/view.js
+2022-11-25 09:02:12: Compare: diff "D:\demo\QModel-Web\simple-vue\src\components\view.js" "D:\demo\gitee-publish\qmodel-vue\src\components\view.js"
+2022-11-25 09:02:12: ===== Done =====
+2022-11-25 09:02:12: 
+2022-11-25 09:02:22: == Sync Started by User Command
+2022-11-25 09:02:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/bimjs/main.css' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/main.css'
+2022-11-25 09:02:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/QModelViewer.vue' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/QModelViewer.vue'
+2022-11-25 09:02:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/view.js' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/view.js'
+2022-11-25 09:02:22: 覆盖复制 'D:/demo/QModel-Web/simple-vue/static/qmodel/qmodel.js' -> 'D:/demo/gitee-publish/qmodel-vue/static/qmodel/qmodel.js'
+2022-11-25 09:02:22: ===== ：同步完毕。时间：00:00:00，速度： 0 字节/s =====, 项目同步未必： 4，错误： 0
+2022-11-25 09:02:22: 

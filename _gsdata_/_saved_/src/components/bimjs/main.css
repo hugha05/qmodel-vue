@@ -134,6 +134,15 @@
     background-size: cover;
 }
 
+.qmd-hide-slice:before {
+    /* content: ''; */
+    display: block;
+    width: 16px;
+    height: 16px;
+    /* background: url('./refresh.png'); */
+    background-size: cover;
+}
+
 .qmd-home:before {
     display: block;
     width: 28px;
@@ -473,11 +482,8 @@
 
 .qm-label .qm-checkbox {
     display: inline-block;
-    width: 14px;
-    height: 14px;
     overflow: hidden;
     text-align: center;
-    line-height: 14px;
     background: #fff;
     border-radius: 2px;
     position: relative
@@ -518,8 +524,8 @@
 }
 
 .qm-scroll-bar::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 0px;
+    height: 0px;
     border-radius: 5px
 }
 
@@ -804,6 +810,21 @@
     -moz-osx-font-smoothing: grayscale
 }
 
+.qm-button-font {
+    color: rgb(4, 142, 227);
+    opacity: 1;
+    box-sizing: border-box;
+    /* text-align: center; */
+    padding: 2px;
+    min-width: 80px;
+    margin: 2px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 14px;
+}
+
 .qm-button-mini {
     color: #fff;
     opacity: 1;
@@ -829,6 +850,12 @@
     background-color: rgba(136, 136, 136, 0.4);
     padding-bottom: 5px;
     border-bottom: 4px solid #888;
+    opacity: 1
+}
+
+.qm-button-font.qm-checked {
+    border-bottom: 4px solid #d0021b;
+    color: #d0021b;
     opacity: 1
 }
 
@@ -937,10 +964,11 @@
     padding-top: 40px
 }
 
-.qm-panel * {
+
+/* .qm-panel * {
     text-align: left;
     box-sizing: border-box
-}
+} */
 
 .qm-panel .qm-resize {
     height: 8px;
@@ -960,7 +988,6 @@
 }
 
 .qm-panel .qm-title {
-    height: 40px;
     padding: 10px 30px 10px 10px;
     line-height: 20px;
     font-size: 14px;
@@ -4773,27 +4800,23 @@ a {
     height: 200px;
     background-color: #fff;
     float: left;
+    margin: 15px;
+    text-align: center;
 }
 
 .model-title a {
-    left: 0px;
-    font-size: 18px;
+    font-size: 14px;
     text-align: center;
     width: 253px;
     color: black;
     opacity: 0.77;
-    height: 44px;
-    top: 100px;
 }
 
 .model-title img {
-    padding-right: 20px;
-    padding-top: 30px;
-    padding-right: 20px;
     left: 0px;
     width: 253px;
     top: 0px;
-    height: 200px;
+    height: 170px;
 }
 
 /*# sourceMappingURL=main.css.map*/

@@ -1,0 +1,11 @@
+2022-11-28 19:57:02: -- Analysis Started by User Command
+2022-11-28 19:57:02: 变更：2， 冲突：0， 复制时间：0， 复制状态：0/0， 错误： 0, All: 454
+2022-11-28 19:57:02: Left to Right: Copy File: 2 
+2022-11-28 19:57:02: ----- ：分析已结束。 历时 00:00:00， 速度： Many 个文件/秒 -----
+2022-11-28 19:57:02: 
+2022-11-28 19:57:03: == Sync Started by User Command
+2022-11-28 19:57:04: 覆盖复制 'D:/demo/QModel-Web/simple-vue/src/components/bimjs/main.css' -> 'D:/demo/gitee-publish/qmodel-vue/src/components/bimjs/main.css'
+2022-11-28 19:57:04: 覆盖复制 'D:/demo/QModel-Web/simple-vue/static/qmodel/qmodel.js' -> 'D:/demo/gitee-publish/qmodel-vue/static/qmodel/qmodel.js'
+2022-11-28 19:57:04: Deleted Recycled: D:/demo/gitee-publish/qmodel-vue/_gsdata_/_saved_/src/components/bimjs/QmodelServer.js
+2022-11-28 19:57:04: ===== ：同步完毕。时间：00:00:01，速度： 1.41 MB/s =====, 项目同步未必： 2，错误： 0
+2022-11-28 19:57:04: 

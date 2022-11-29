@@ -1403,6 +1403,7 @@ var QMViewer = function(qmodel) {
         var model = modelName ? modelName : getUrlParam('model');
         if (!model) return;
         var _type = getUrlParam('type');
+        var _version = getUrlParam('version');
         //模型打开后预期定位目标
         var mark = getUrlParam('mark'); //在打开的时候
         var lookat = getUrlParam('lookat');
@@ -1419,7 +1420,8 @@ var QMViewer = function(qmodel) {
         }
 
         var qmParams = initQModelParam(_type);
-
+        if (_version)
+            qmParams.version = _version;
         qmodel.contextMenuCreater = contextMenuCreater;
         //netOption 非离线版本不可为空，离线版本不需要
 

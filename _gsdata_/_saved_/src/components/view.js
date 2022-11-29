@@ -37,18 +37,7 @@ import { Language, LanguageEnum } from './bimjs/language.js'
 //     var viewerDemo = new QMViewer(qmodel);
 //     var isiframe = viewerDemo.getUrlParam('iframe');
 
-//     var model = viewerDemo.getUrlParam('model');
-//     if (model) {
 
-//         if (isiframe) //这是使用iframe,不需要立即加载模型，等iframe准备好再开始加载，调用beginload //demo中方便使用iframe集成
-//             initVueFrame(viewerDemo.loadModel, qmodel);
-//         else
-//             viewerDemo.loadModel(model);
-//     } else {
-//         viewerDemo.InitModelList();
-//     }
-
-// }
 var QMViewer = function(qmodel) {
     qmodel.toolbarPluginInit();
     var hasGis = false;
@@ -57,6 +46,10 @@ var QMViewer = function(qmodel) {
     var ThreeContainer = document.getElementById("container");
     var scope = this;
     this.token = null;
+    var netOption = new QmodelOption();
+    if (this.token)
+        netOption.DefaultToken = this.token;
+    this.netPlugin = new NetHandle(netOption);
 
     function displayByClass(className, value) {
         var objs = document.getElementsByClassName(className);
@@ -1119,7 +1112,6 @@ var QMViewer = function(qmodel) {
         qmParams.selectOnTop = qmodelSceneOption.selectOnTop;
         qmParams.mergeInstance = qmodelSceneOption.mergeInstance;
         qmParams.rayByOctree = qmodelSceneOption.rayByOctree;
-        console.log('qmParams', qmParams);
         return qmParams;
         //todo
     }
@@ -1358,10 +1350,9 @@ var QMViewer = function(qmodel) {
         };
         var modeodiv = document.getElementById("div-modellist");
         modeodiv.style.display = "block";
-        var netOption = new QmodelOption();
-        if (this.token)
-            netOption.DefaultToken = this.token;
-        var net = new NetHandle(netOption);
+
+
+        var net = this.netPlugin;
         var container = document.getElementById('model-container');
         container.innerHTML = "";
         net.getToken().then(e => {
@@ -1428,7 +1419,7 @@ var QMViewer = function(qmodel) {
         }
 
         var qmParams = initQModelParam(_type);
-        var netOption = new QmodelOption();
+
         qmodel.contextMenuCreater = contextMenuCreater;
         //netOption 非离线版本不可为空，离线版本不需要
 
@@ -1436,7 +1427,7 @@ var QMViewer = function(qmodel) {
         var _this = this;
         initPage(qmParams);
         var languageOption = new Language(LanguageEnum.Chinese);
-        qmodel.open_model(model, qmParams, netOption, languageOption).then(e => {
+        qmodel.open_model(model, qmParams, _this.netPlugin, languageOption).then(e => {
 
             //初始化html绑定回调示例，不影响业务
             //页面调整

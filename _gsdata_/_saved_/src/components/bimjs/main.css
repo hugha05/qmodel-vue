@@ -137,8 +137,8 @@
 .qmd-hide-slice:before {
     /* content: ''; */
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 28px;
+    height: 28px;
     /* background: url('./refresh.png'); */
     background-size: cover;
 }
@@ -830,12 +830,11 @@
     opacity: 1;
     box-sizing: border-box;
     /* text-align: center; */
-    height: 14px;
-    padding-left: 10px;
+    height: 18px;
     line-height: 18px;
     cursor: pointer;
     display: inline-block;
-    font-size: 14px;
+    font-size: 18px;
     vertical-align: top;
     font-family: 'qmodel-ff';
     -webkit-font-smoothing: antialiased;

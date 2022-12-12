@@ -1017,15 +1017,8 @@ var QMViewer = function(qmodel) {
         };
     }
 
-    function initQModelParam(_type) {
-        var noServerKey;
-        if (_type == 5) {
-            //  model = 'http://www.qmodel.cn:9107/resourceHandle/file/downloadByPath/20191205/161899279759046';
-            noServerKey = model.substring(model.lastIndexOf('\\') + 1, 100);
+    function initQModelParam() {
 
-            model = window.location.origin + '/' + model;
-            console.log('qmodel将以无后端服务版本运行。');
-        }
         //格式类型
         var jsons = localStorage.getItem('QMODEL_SET_V2');
         //缓存的本地配置
@@ -1041,7 +1034,7 @@ var QMViewer = function(qmodel) {
             openPone: false, //显示反光材质
             showShadow: false, //显示阴影
             skybox: 0, //显示天空盒。0=没有效果。1=大海，2=沙漠，3=天空，4=平原。可以替换page文件夹里面的素材，文件夹格式为:skybox_x,x为数字。GIS模式请设置为0
-            lightlevel: 0.7, //亮度
+            lightlevel: 0.5, //亮度
             opendrlight: true, //打开直射光
             lightdrlevel: 0.7, //直射光亮度
             contrast: 6, //对比度
@@ -1093,7 +1086,7 @@ var QMViewer = function(qmodel) {
         qmParams.autoZoom = tmpParams.autoZoom;
         qmParams.zoomLock = saveParams.zoomLock == null ? false : saveParams.zoomLock;
         qmParams.autoTarget = tmpParams.autoTarget;
-        qmParams.noServer = _type == 5;
+        qmParams.noServer = false;
         qmParams.transparentBg = saveParams.transparentBg ? true : false;
         qmParams.bgImg = saveParams.bgImg ? saveParams.bgImg : null;
         qmParams.markCulling = tmpParams.markCulling;
@@ -1103,11 +1096,11 @@ var QMViewer = function(qmodel) {
         qmParams.merge = true; //默认合并
         qmParams.movementSpeed = saveParams.movementSpeed;
         qmParams.lookSpeed = saveParams.lookSpeed;
-        qmParams.type = _type;
-        qmParams.noServerKey = noServerKey;
+        qmParams.type = 2;
+        qmParams.noServerKey = null;
         qmParams.clickCenter = true; //模型选中的时候是否自动定位到中心。        
         qmParams.renderType = 0; //切换渲染的类型。当提交的模型为真实，则允许切换“真实”和“着色”，=1是“着色”，=0是“真实”。当提交的模型是“着色”则此参数无效。
-        qmParams.luminanceOfReal = 1; //范围从0到1，真实效果贴图纹理的底色，0=着色+材质同时起作用，1为仅材质渲染，0~1之间过渡色。
+        qmParams.luminanceOfReal = 0.5; //贴图构件的明亮度，范围从0到1，控制亮度。1代表最亮。
         qmParams.showExt = qmodelSceneOption.showExt;
         qmParams.selectOnTop = qmodelSceneOption.selectOnTop;
         qmParams.mergeInstance = qmodelSceneOption.mergeInstance;
@@ -1420,6 +1413,20 @@ var QMViewer = function(qmodel) {
         }
 
         var qmParams = initQModelParam(_type);
+        qmParams.type = _type;
+        //----------type=5按离线模型加载
+        if (_type == 5) {
+            //  model = 'http://www.qmodel.cn:9107/resourceHandle/file/downloadByPath/20191205/161899279759046';
+            qmParams.noServerKey = model.substring(model.lastIndexOf('\\') + 1, 100);
+            qmParams.noServer = true;
+            model = window.location.origin + '/' + model;
+            console.log('qmodel将以无后端服务版本运行。');
+        }
+        //----------type=2加载gltf
+        if (_type == 2) {
+            model = window.location.origin + '/' + model;
+            console.log('qmodel打开gltf');
+        }
         if (_version)
             qmParams.version = _version;
         qmodel.contextMenuCreater = contextMenuCreater;

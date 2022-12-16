@@ -1,2 +1,1 @@
-VUE通过iframe嵌入qmodel,然后通过PostMessage实现接口调用，其中QModel的Html资源 放在my-project\static\web
-账号和密码配置在路径：\my-project\static\web\bimjs\QmodelServer.js的DemoUser="xx",DemoPwd="xx",
+账号和密码配置在路径：\src\components\bimjs\QmodelServer.js的DemoUser="xx",DemoPwd="xx"

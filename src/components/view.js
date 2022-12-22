@@ -1056,12 +1056,18 @@ var QMViewer = function(qmodel) {
             localStorage.setItem('QMODEL_SET_V2', JSON.stringify(saveParams));
         }
 
+        var modeldiv = document.getElementById('qmodel-div');
+        var modelRect = null;
+        var pntdivrec = modeldiv.parentNode.getClientRects();
+        if (pntdivrec.length)
+            modelRect = pntdivrec[0];
 
-        var maindiv = document.getElementById('qmodel-div');
-        document.getElementById('canvasmain').style.height = maindiv.clientHeight;
-        document.getElementById('canvasmain').style.width = maindiv.clientWidth;
-        qmParams.pageWidth = maindiv.clientWidth;
-        qmParams.pageHeight = maindiv.clientHeight;
+        document.getElementById('canvasmain').style.height = modelRect.height;
+        document.getElementById('canvasmain').style.width = modelRect.width;
+        qmParams.pageWidth = modelRect.height;
+        qmParams.pageHeight = modelRect.width;
+        qmParams.offsetLeft = modelRect.left;
+        qmParams.offsetTop = modelRect.top;
         qmParams.showShadow = saveParams.showShadow;
         qmParams.transpvalue = saveParams.transpvalue;
         qmParams.shininess = saveParams.shininess;

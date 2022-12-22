@@ -625,6 +625,9 @@ export default {
             modeldiv.style.height=height+'px';
         }
         var qmodel = new QModelX.QModel();
+        var colorrgb='rgb(51, 65, 87)';
+        var colorrgba='rgba(51, 65, 87,0.55)';
+        qmodel.set_theme(colorrgb,colorrgba);
     //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
         window.qmodel = qmodel;
         var viewerDemo = new QMViewer(qmodel);

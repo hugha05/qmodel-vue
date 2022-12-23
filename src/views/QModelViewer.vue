@@ -394,8 +394,8 @@
         <div class="qm-panel qm-has-title qm-sizable property-panel" id="property-plan" style="display: none;left: 1px; top: 10px; width: 380px; height: 600px;">
             <div class="qm-close"></div>
             <div class="qm-title" style="cursor: move; user-select: none;">进度计划</div>
-            <div class="qm-button-mini" id="property-plan-add">新增任务</div>
-            <div class="qm-button-mini" id="property-plan-play">进度模拟
+            <div class="qm-button-font" id="property-plan-add">新增任务</div>
+            <div class="qm-button-font" id="property-plan-play">进度模拟
 
             </div>
             <div class="qm-panel-body">
@@ -437,9 +437,9 @@
         <div class="qm-panel qm-has-title qm-sizable property-panel" id="property-view" style="display: none;left: 1px; top: 10px; width: 320px; height: 600px;">
             <div class="qm-close"></div>
             <div class="qm-title" style="cursor: move; user-select: none;">相机书签</div>
-            <div class="qm-button-mini" id="property-view-addpoint">插入标记</div>
-            <div class="qm-button-mini" id="property-view-add">新增书签</div>
-            <div class="qm-button-mini" id="property-view-openAll">打开书签</div>
+            <div class="qm-button-font" id="property-view-addpoint">插入标记</div>
+            <div class="qm-button-font" id="property-view-add">新增书签</div>
+            <div class="qm-button-font" id="property-view-openAll">打开书签</div>
             <div class="qm-panel-body">
                 <div class="qm-panel-container qm-scroll-bar" id="divView">
                     <table class="qm-table" id="tableView">

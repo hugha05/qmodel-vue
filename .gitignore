@@ -1,8 +1,6 @@
 .DS_Store
 node_modules/
 _gsdata_/
-_gsdata_
-/_gsdata_/
 /dist/
 npm-debug.log*
 yarn-debug.log*

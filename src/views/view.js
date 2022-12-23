@@ -1065,9 +1065,9 @@ var QMViewer = function(qmodel) {
         document.getElementById('canvasmain').style.width = modelRect.width;
         qmParams.pageWidth = modelRect.height;
         qmParams.pageHeight = modelRect.width;
-        qmParams.offsetLeft = modelRect.left;
+        qmParams.offsetLeft = modelRect.left + 0;
+        qmParams.offsetTop = modelRect.top + 0;
         //end -- 每个框架对于偏移的设置方法不一样。。
-        qmParams.offsetTop = modelRect.top;
         qmParams.showShadow = saveParams.showShadow;
         qmParams.transpvalue = saveParams.transpvalue;
         qmParams.shininess = saveParams.shininess;

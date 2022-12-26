@@ -1017,6 +1017,25 @@ var QMViewer = function(qmodel) {
         };
     }
 
+    function getRenderRects() {
+        var modelRect = null;
+
+        var modeldiv = document.getElementById('qmodel-div');
+        var pntdivrec = modeldiv.getClientRects();
+        if (pntdivrec.length)
+            modelRect = pntdivrec[0];
+
+
+        var r = {};
+        r.width = modelRect.width;
+        r.height = modelRect.height;
+        if (r.height == 0)
+            r.height = window.innerHeight;
+        r.left = modelRect.left + 0;
+        r.top = modelRect.top + 0;
+        return r;
+    }
+
     function initQModelParam() {
 
         //格式类型
@@ -1056,17 +1075,26 @@ var QMViewer = function(qmodel) {
             localStorage.setItem('QMODEL_SET_V2', JSON.stringify(saveParams));
         }
         //begin -- 每个框架对于偏移的设置方法不一样。
-        var modeldiv = document.getElementById('qmodel-div');
-        var modelRect = null;
-        var pntdivrec = modeldiv.parentNode.getClientRects();
-        if (pntdivrec.length)
-            modelRect = pntdivrec[0];
-        document.getElementById('canvasmain').style.height = modelRect.height;
-        document.getElementById('canvasmain').style.width = modelRect.width;
-        qmParams.pageWidth = modelRect.height;
-        qmParams.pageHeight = modelRect.width;
-        qmParams.offsetLeft = modelRect.left + 0;
-        qmParams.offsetTop = modelRect.top + 0;
+        var r = getRenderRects();
+        document.getElementById('canvasmain').style.height = r.height;
+        document.getElementById('canvasmain').style.width = r.width;
+        qmParams.pageWidth = r.width;
+        qmParams.pageHeight = r.height;
+        qmParams.offsetLeft = r.left;
+        qmParams.offsetTop = r.top;
+        //end -- 每个框架对于偏移的设置方法不一样。。
+        //begin -- 每个框架对于偏移的设置方法不一样。
+        // var modeldiv = document.getElementById('qmodel-div');
+        // var modelRect = null;
+        // var pntdivrec = modeldiv.parentNode.getClientRects();
+        // if (pntdivrec.length)
+        //     modelRect = pntdivrec[0];
+        // document.getElementById('canvasmain').style.height = modelRect.height;
+        // document.getElementById('canvasmain').style.width = modelRect.width;
+        // qmParams.pageWidth = modelRect.height;
+        // qmParams.pageHeight = modelRect.width;
+        // qmParams.offsetLeft = modelRect.left + 0;
+        // qmParams.offsetTop = modelRect.top + 0;
         //end -- 每个框架对于偏移的设置方法不一样。。
         qmParams.showShadow = saveParams.showShadow;
         qmParams.transpvalue = saveParams.transpvalue;
@@ -1435,6 +1463,7 @@ var QMViewer = function(qmodel) {
         }
         if (_version)
             qmParams.version = _version;
+        buildContextMenu();
         qmodel.contextMenuCreater = contextMenuCreater;
         //netOption 非离线版本不可为空，离线版本不需要
 
@@ -1448,8 +1477,6 @@ var QMViewer = function(qmodel) {
             //页面调整
             initCallBackDemo();
             // changeStyle(1); 修改皮肤样式举例
-            //初始化右键菜单；
-            buildContextMenu();
 
             //初始化html示例的菜单
             initSettingDemo();
@@ -1463,6 +1490,19 @@ var QMViewer = function(qmodel) {
             }
         });
 
+    };
+    this.updateClientRects = function(rect, force = true) {
+        console.log('resize');
+        var r = rect ? rect : getRenderRects();
+        var modeldiv = document.getElementById('qmodel-div');
+        modeldiv.style.height = r.height + 'px';
+        modeldiv.style.width = r.width + 'px';
+        modeldiv.style.left = r.left + 'px';
+        modeldiv.style.top = r.top + 'px';
+        document.getElementById('canvasmain').style.height = r.height;
+        document.getElementById('canvasmain').style.width = r.width;
+        if (force)
+            qmodel.set_clientrects(r.left, r.top, r.width, r.height);
     };
 }
 export { QMViewer }

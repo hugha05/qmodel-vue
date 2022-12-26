@@ -598,39 +598,25 @@ import './bimjs/main.css'
 import {QMViewer} from './view.js'
 export default {
   name: "QModelViewer2",
+   data() {
+    return {
+        viewerDemo:null
+    };
+   },
    created() {   
   
       console.log("create");
-      console.log(QModelX);     
-    //   console.log(QMM);
-       let _this=this;   
-         
-      this.$nextTick(function () {
-        var modeldiv = document.getElementById('qmodel-div');        
-        if(modeldiv.parentNode && modeldiv.parentNode)
-        {   
-            var modelRect=null;
-            var pntdivrec=modeldiv.parentNode.getClientRects();  
-            if(pntdivrec.length)
-            var modelRect=pntdivrec[0];
-            console.log(modelRect);
-            var height=modelRect.height;
-            if(height<1)
-                height=document.documentElement.clientHeight-1;
-            if(height>(document.documentElement.clientHeight - modelRect.top ))
-                height = document.documentElement.clientHeight - modelRect.top ;              
-            modeldiv.style.left=modelRect.left+'px';
-            modeldiv.style.top=modelRect.top+'px';
-            modeldiv.style.width=modelRect.width+'px';
-            modeldiv.style.height=height+'px';
-        }
+      console.log(QModelX); 
+      this.$nextTick(function () {      
         var qmodel = new QModelX.QModel();
         var colorrgb='rgb(51, 65, 87)';
         var colorrgba='rgba(51, 65, 87,0.55)';
         qmodel.set_theme(colorrgb,colorrgba);
-    //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
+        //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
         window.qmodel = qmodel;
         var viewerDemo = new QMViewer(qmodel);
+        this._data.viewerDemo = viewerDemo;
+        this.updateClientRects(false);
         viewerDemo.on_model_loaded_callback=function(){
             //此时才算完成模型的加载，qmodel开始正常工作
             console.log('模型加载完成回调，可以获取模型的一些信息。比如相机的位置',qmodel.get_camera_json());  
@@ -642,15 +628,38 @@ export default {
             viewerDemo.InitModelList();
         }
       });
-    
+      window.addEventListener('resize', this.handleResize, false);
+    },
+    mounted(){
+             
     },
     beforeRouteLeave(to, form, next) {
+        window.removeEventListener('resize', this.handleResize, false);
         console.log("level page");
         qmodel.destory_qmodel();
         next();
   },
   methods: {
-    
+    //在集成的时候这段代码可能要重写，跟每个框架中，qmodel-div的父级的padding值有关
+    updateClientRects(updateCanvas){
+        var modelRect = null;
+            var modeldiv = document.getElementById('qmodel-div').parentNode;
+            var pntdivrec = modeldiv.getClientRects();
+            if (pntdivrec.length)
+                modelRect =modelRect={left:pntdivrec[0].left,top:pntdivrec[0].top,width:pntdivrec[0].width,height:pntdivrec[0].height}; 
+            else
+                modelRect={left:0,top:0,width:window.innerWidth,height:window.innerHeight};
+
+                //关于padding，需要偏移 比如本框架中，由el-main的样式产生了四边各20Px的偏移。
+            modelRect.left=modelRect.left+20;
+            modelRect.top=modelRect.top+20;
+            modelRect.width=modelRect.width-40;
+            modelRect.height=modelRect.height-40;
+            this._data.viewerDemo.updateClientRects(modelRect,updateCanvas);
+    },
+    handleResize(){      
+        this.updateClientRects(true);
+    },
   }
 };
 

@@ -627,14 +627,21 @@ export default {
         } else {
             viewerDemo.InitModelList();
         }
-      });
+      //  var pnt= document.getElementById('qmodel-div').parentNode;
       window.addEventListener('resize', this.handleResize, false);
+      //这是一个示意。每个框架的导航条缩放实现方式不一样。请根据实际情况修改。
+      var leftBarControl=document.querySelector('.showimg');
+      leftBarControl.addEventListener('click',this.delayResize);
+      });
     },
     mounted(){
              
     },
     beforeRouteLeave(to, form, next) {
+      //  var pnt= document.getElementById('qmodel-div').parentNode;
         window.removeEventListener('resize', this.handleResize, false);
+        var leftBarControl=document.querySelector('.showimg');
+        leftBarControl.removeEventListener('click',this.delayResize);
         console.log("level page");
         qmodel.destory_qmodel();
         next();
@@ -660,6 +667,12 @@ export default {
     handleResize(){      
         this.updateClientRects(true);
     },
+    delayResize(){
+        this.updateClientRects(true);
+        setTimeout(() => {
+            this.updateClientRects(true);
+        }, 500);//有动效
+    }
   }
 };
 

@@ -1492,7 +1492,6 @@ var QMViewer = function(qmodel) {
 
     };
     this.updateClientRects = function(rect, force = true) {
-        console.log('resize');
         var r = rect ? rect : getRenderRects();
         var modeldiv = document.getElementById('qmodel-div');
         modeldiv.style.height = r.height + 'px';

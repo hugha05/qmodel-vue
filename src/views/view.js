@@ -1492,7 +1492,9 @@ var QMViewer = function(qmodel) {
 
     };
     this.updateClientRects = function(rect, force = true) {
-        var r = rect ? rect : getRenderRects();
+        console.log('resize');
+        var qmodeldvr = getRenderRects();
+        var r = rect ? rect : qmodeldvr;
         var modeldiv = document.getElementById('qmodel-div');
         modeldiv.style.height = r.height + 'px';
         modeldiv.style.width = r.width + 'px';
@@ -1500,8 +1502,10 @@ var QMViewer = function(qmodel) {
         modeldiv.style.top = r.top + 'px';
         document.getElementById('canvasmain').style.height = r.height;
         document.getElementById('canvasmain').style.width = r.width;
-        if (force)
-            qmodel.set_clientrects(r.left, r.top, r.width, r.height);
+
+        if (force) {
+            qmodel.set_clientrects(qmodeldvr.left, qmodeldvr.top, qmodeldvr.width, qmodeldvr.height);
+        }
     };
 }
 export { QMViewer }

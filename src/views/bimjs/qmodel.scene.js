@@ -1,9 +1,46 @@
 var qmodelSceneOption = {
-    //以下参数未加入界面配置       
-    showTree: true, //显示目录树
-    showCube: true, //显示视角盒子
-    showPty: true, //是否默认显示属性
+    //以下参数管理初始化界面
+    opToolbar: true, //显示工具栏
+    opModelSelect: true, //显示模型选择按钮
+    opTree: true, //显示模型目录树按钮
+    opProperty: true, //显示工具栏的查看构件属性按钮
+    opHome: true, //显示工具栏的恢复默认视角
+    opRectSelect: true, //显示工具栏的框选
+    opMeasure: true, //显示工具栏的测量
+    opClip: true, //显示工具栏的剖切
+    opWalk: true, //显示工具栏的漫游
+    opMap: true, //显示工具栏的小地图
+    opMark: true, //显示工具栏的标记
+    opMark2D: true, //显示工具栏的2D标记
+    opMark3D: true, //显示工具栏的3D标记
+    opViewpoint: true, //显示工具栏的视口管理
+    opMaterialSet: true, //显示工具栏的材质替换
+    opInfo: true, //显示工具栏的模型信息
+    opSetting: true, //显示工具栏的设置
+    showTree: true, //默认显示目录树子窗口
+    showCube: true, //默认显示视角盒子
+    showPty: false, //是否默认显示属性子窗口
+    showqrcode: false, //显示默认二维码
+    //以下是默认的环境设置参数
+    version: 2,
+    color: '#a2a2aa', //背景色。RGB
+    autotransp: false, //全部透明
+    transpvalue: 0.6, //全部透明度
+    shininess: 80, //反光材质的反光度
+    openPone: false, //显示反光材质
+    showShadow: false, //显示阴影
+    skybox: 0, //显示天空盒。0=没有效果。1=大海，2=沙漠，3=天空，4=平原。可以替换page文件夹里面的素材，文件夹格式为:skybox_x,x为数字。GIS模式请设置为0
+    lightlevel: 0.5, //亮度
+    opendrlight: true, //打开直射光
+    lightdrlevel: 0.7, //直射光亮度
+    contrast: 6, //对比度
+    lookSpeed: 0.3, //漫游相机旋转速度
+    movementSpeed: 70, //漫游前进速度
+    transparentBg: false, //背景透明
+    bgImg: "5.jpg", //如果背景透明，呈现哪张图片
+    //以下参数管理初始化设置   
     setWalk: false, //初始化完成后，直接进度漫游
+    clickCenter: true, //点击模型时，自动lookat焦点击位置,并移到屏幕中心。
     loadDefaultviews: true, //在加载模型完成后，自动定位到封面视角
     materialOffer: false, //材质的偏移因子。开启后可以一定程度消除偏移，反复刷新模型可能会造成叠面闪烁。
     randerType: 0, //真实模式或着色模式（暂不支持）

@@ -126,61 +126,60 @@ var QMViewer = function(qmodel) {
             isPC = false;
         }
 
-
-
-        showdiv("qmodel_toolbar");
-        if (!isPC) {
-            displayByClass("qmd-information", 'none');
-            displayByClass("qmd-firstperson", 'none');
-            displayByClass("qmd-lookat", 'none');
-            displayByClass("qmd-measure", 'none');
-            displayByClass("qmd-zoomrect", 'none');
-            displayByClass("qmd-walk", 'none');
-            displayByClass("qmd-map", 'none');
-            displayByClass("qmd-plan", 'none');
-            displayByClass("qmd-extmodel", 'none');
-            displayByClass("qmd-set", 'none');
-            displayByClass("qmd-material", 'none');
-
-
-        }
-
-
-        if (qmParams.type == 101) { //ifc
-            displayByClass("qmd-lookat", 'none');
-            displayByClass("qmd-zoomrect", 'none');
-            displayByClass("qmd-plan", 'none');
-            displayByClass("qmd-extmodel", 'none');
-        } else {
-
+        if (qmParams.opToolbar)
+            showdiv("qmodel_toolbar");
+        else
+            hideDiv("qmodel_toolbar");
+        if (qmParams.opTree && qmParams.type !== 101)
             showdiv("qmodel_tree_btn");
-            if (isPC) {
-                if (qmParams.showPty) {
-                    //  $(".qmd-properties")[0].classList.add('qm-checked');
-                    var btn = document.getElementsByClassName("qmd-properties");
-                    if (btn.length > 0)
-                        btn[0].classList.add('qm-checked');
-                    displayById("property-panel", "block");
-                }
-                if (qmParams.type != 2) {
-                    if (qmParams.showTree)
-                        displayById("divTree", "block");
-                }
-                if (!qmParams.showCube)
-                    hideDiv('viewcube');
-                //  $("#demoSDK").show();
-                if (qmParams.showqrcode)
-                    displayById("qrcode1", "block");
-                if (qmParams.showExt)
-                    displayByClass("qmd-extmodel", "inline-block");
-            } else {
-                displayById("property-panel", "none");
-                displayById("divTree", "none");
-                displayById("qrcode1", "none");
+        else
+            hideDiv("qmodel_tree_btn");
+
+        if (qmParams.opModelSelect)
+            showdiv("qmodel_model_btn");
+        else
+            hideDiv("qmodel_model_btn");
+
+        displayByClass("qmd-home", qmParams.opHome ? 'inline-block' : 'none');
+        displayByClass("qmd-zoomrect", qmParams.opRectSelect && isPC && qmParams.type != 101 ? 'inline-block' : 'none');
+        displayByClass("qmd-walk", qmParams.opWalk && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-measure", qmParams.opMeasure && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-map", qmParams.opMap && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-section-axial", qmParams.opClip ? 'inline-block' : 'none');
+        displayByClass("qmd-dingweiM", qmParams.opMark ? 'inline-block' : 'none');
+        displayByClass("qmd-dingwei", qmParams.opMark2D ? 'inline-block' : 'none');
+        displayByClass("qmd-3D", qmParams.opMark3D ? 'inline-block' : 'none');
+        displayByClass("qmd-properties", qmParams.opProperty ? 'inline-block' : 'none');
+        displayByClass("qmd-view", qmParams.opViewpoint ? 'inline-block' : 'none');
+        displayByClass("qmd-material", qmParams.opMaterialSet && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-information", qmParams.opInfo && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-set", qmParams.opSetting && isPC ? 'inline-block' : 'none');
+        displayByClass("qmd-extmodel", qmParams.showExt && isPC && qmParams.type != 101 ? 'inline-block' : 'none');
+        // displayByClass("qmd-plan", qmParams.showExt && isPC? 'inline-block' : 'none');
+
+        if (isPC) {
+            if (qmParams.opProperty && qmParams.showPty) {
+                var btn = document.getElementsByClassName("qmd-properties");
+                if (btn.length > 0)
+                    btn[0].classList.add('qm-checked');
+                displayById("property-panel", "block");
             }
+            if (qmParams.type != 2) {
+                if (qmParams.showTree && qmParams.opTree)
+                    displayById("divTree", "block");
+            }
+            if (!qmParams.showCube)
+                hideDiv('viewcube');;
+            if (qmParams.showqrcode)
+                displayById("qrcode1", "block");
 
-
+        } else {
+            displayById("property-panel", "none");
+            displayById("divTree", "none");
+            displayById("qrcode1", "none");
         }
+
+
 
     }
 
@@ -606,7 +605,7 @@ var QMViewer = function(qmodel) {
                 a = document.getElementById('sel-mat');
                 if (a && tf.renderType != null) a.value = tf.renderType;
                 a = document.getElementById('set-ck-clickCenter');
-                if (a ** tf.clickCenter != null)
+                if (a && tf.clickCenter != null)
                     a.checked = tf.clickCenter;
                 a = document.getElementById("property-set-dialog");
                 a.style.display = "block";
@@ -1038,42 +1037,8 @@ var QMViewer = function(qmodel) {
 
     function initQModelParam() {
 
-        //格式类型
-        var jsons = localStorage.getItem('QMODEL_SET_V2');
-        //缓存的本地配置
         var qmParams = new QModelX.QmParams();
 
-        //初始化之后 ，在页面上可以设置，并且按模型保存于后台的参数。
-        var saveParams = {
-            version: 2,
-            color: '#c0c9c9', //背景色。RGB
-            autotransp: false, //全部透明
-            transpvalue: 0.6, //全部透明度
-            shininess: 80, //反光材质的反光度
-            openPone: false, //显示反光材质
-            showShadow: false, //显示阴影
-            skybox: 0, //显示天空盒。0=没有效果。1=大海，2=沙漠，3=天空，4=平原。可以替换page文件夹里面的素材，文件夹格式为:skybox_x,x为数字。GIS模式请设置为0
-            lightlevel: 0.5, //亮度
-            opendrlight: true, //打开直射光
-            lightdrlevel: 0.7, //直射光亮度
-            contrast: 6, //对比度
-            showqrcode: true, //显示二维码
-            lookSpeed: 0.3, //漫游相机旋转速度
-            movementSpeed: 70, //漫游前进速度
-            transparentBg: false, //背景透明
-            bgImg: "5.jpg",
-        }
-        var tmpParams = qmodelSceneOption; //来自于配置文件qmodel.scene.js的参数。
-
-        if (jsons) {
-            var jsonparam = JSON.parse(jsons);
-            if (jsonparam.version == saveParams.version)
-                saveParams = jsonparam;
-            else
-                localStorage.setItem('QMODEL_SET_V2', JSON.stringify(saveParams));
-        } else {
-            localStorage.setItem('QMODEL_SET_V2', JSON.stringify(saveParams));
-        }
         //begin -- 每个框架对于偏移的设置方法不一样。
         var r = getRenderRects();
         document.getElementById('canvasmain').style.height = r.height;
@@ -1083,56 +1048,61 @@ var QMViewer = function(qmodel) {
         qmParams.offsetLeft = r.left;
         qmParams.offsetTop = r.top;
         //end -- 每个框架对于偏移的设置方法不一样。。
-        //begin -- 每个框架对于偏移的设置方法不一样。
-        // var modeldiv = document.getElementById('qmodel-div');
-        // var modelRect = null;
-        // var pntdivrec = modeldiv.parentNode.getClientRects();
-        // if (pntdivrec.length)
-        //     modelRect = pntdivrec[0];
-        // document.getElementById('canvasmain').style.height = modelRect.height;
-        // document.getElementById('canvasmain').style.width = modelRect.width;
-        // qmParams.pageWidth = modelRect.height;
-        // qmParams.pageHeight = modelRect.width;
-        // qmParams.offsetLeft = modelRect.left + 0;
-        // qmParams.offsetTop = modelRect.top + 0;
-        //end -- 每个框架对于偏移的设置方法不一样。。
-        qmParams.showShadow = saveParams.showShadow;
-        qmParams.transpvalue = saveParams.transpvalue;
-        qmParams.shininess = saveParams.shininess;
-        qmParams.openPone = saveParams.openPone;
-        qmParams.contrast = saveParams.contrast;
-        qmParams.skybox = saveParams.skybox;
-        qmParams.backgroundColor = parseInt('0x' + saveParams.color.substr(1));
-        qmParams.autotransp = saveParams.autotransp;
-        qmParams.lightlevel = saveParams.lightlevel;
-        qmParams.opendrlight = saveParams.opendrlight;
-        qmParams.lightdrlevel = saveParams.lightdrlevel;
-        qmParams.showqrcode = saveParams.showqrcode;
-        qmParams.showPty = tmpParams.showPty;
-        qmParams.showCube = tmpParams.showCube;
-        qmParams.showTree = tmpParams.showTree;
+        //把设置都搬过来
+        qmParams.opToolbar = qmodelSceneOption.opToolbar;
+        qmParams.opModelSelect = qmodelSceneOption.opModelSelect;
+        qmParams.opTree = qmodelSceneOption.opTree;
+        qmParams.opProperty = qmodelSceneOption.opProperty;
+        qmParams.opHome = qmodelSceneOption.opHome;
+        qmParams.opRectSelect = qmodelSceneOption.opRectSelect;
+        qmParams.opMeasure = qmodelSceneOption.opMeasure;
+        qmParams.opClip = qmodelSceneOption.opClip;
+        qmParams.opWalk = qmodelSceneOption.opWalk;
+        qmParams.opMap = qmodelSceneOption.opMap;
+        qmParams.opMark = qmodelSceneOption.opMark;
+        qmParams.opMark2D = qmodelSceneOption.opMark2D;
+        qmParams.opMark3D = qmodelSceneOption.opMark3D;
+        qmParams.opViewpoint = qmodelSceneOption.opViewpoint;
+        qmParams.opMaterialSet = qmodelSceneOption.opMaterialSet;
+        qmParams.opInfo = qmodelSceneOption.opInfo;
+        qmParams.opSetting = qmodelSceneOption.opSetting;
+        qmParams.showShadow = qmodelSceneOption.showShadow;
+        qmParams.transpvalue = qmodelSceneOption.transpvalue;
+        qmParams.shininess = qmodelSceneOption.shininess;
+        qmParams.openPone = qmodelSceneOption.openPone;
+        qmParams.contrast = qmodelSceneOption.contrast;
+        qmParams.skybox = qmodelSceneOption.skybox;
+        qmParams.backgroundColor = parseInt('0x' + qmodelSceneOption.color.substr(1));
+        qmParams.autotransp = qmodelSceneOption.autotransp;
+        qmParams.lightlevel = qmodelSceneOption.lightlevel;
+        qmParams.opendrlight = qmodelSceneOption.opendrlight;
+        qmParams.lightdrlevel = qmodelSceneOption.lightdrlevel;
+        qmParams.showqrcode = qmodelSceneOption.showqrcode;
+        qmParams.showPty = qmodelSceneOption.showPty;
+        qmParams.showCube = qmodelSceneOption.showCube;
+        qmParams.showTree = qmodelSceneOption.showTree;
         qmParams.randerCount = null; //分段刷新长度   
         qmParams.openIns = true;
-        qmParams.keepRender = tmpParams.keepRender;
-        qmParams.openBloom = tmpParams.openBloom;
+        qmParams.keepRender = qmodelSceneOption.keepRender;
+        qmParams.openBloom = qmodelSceneOption.openBloom;
         qmParams.materialOffer = qmodelSceneOption.materialOffer;
-        qmParams.loadDefaultviews = tmpParams.loadDefaultviews;
-        qmParams.autoZoom = tmpParams.autoZoom;
-        qmParams.zoomLock = saveParams.zoomLock == null ? false : saveParams.zoomLock;
-        qmParams.autoTarget = tmpParams.autoTarget;
+        qmParams.loadDefaultviews = qmodelSceneOption.loadDefaultviews;
+        qmParams.autoZoom = qmodelSceneOption.autoZoom;
+        qmParams.zoomLock = qmodelSceneOption.zoomLock == null ? false : qmodelSceneOption.zoomLock;
+        qmParams.autoTarget = qmodelSceneOption.autoTarget;
         qmParams.noServer = false;
-        qmParams.transparentBg = saveParams.transparentBg ? true : false;
-        qmParams.bgImg = saveParams.bgImg ? saveParams.bgImg : null;
-        qmParams.markCulling = tmpParams.markCulling;
-        qmParams.selectedEdge = tmpParams.selectedEdge;
-        qmParams.modelLod = tmpParams.modelLod;
-        qmParams.modelAutoClear = tmpParams.modelAutoClear;
+        qmParams.transparentBg = qmodelSceneOption.transparentBg ? true : false;
+        qmParams.bgImg = qmodelSceneOption.bgImg ? qmodelSceneOption.bgImg : null;
+        qmParams.markCulling = qmodelSceneOption.markCulling;
+        qmParams.selectedEdge = qmodelSceneOption.selectedEdge;
+        qmParams.modelLod = qmodelSceneOption.modelLod;
+        qmParams.modelAutoClear = qmodelSceneOption.modelAutoClear;
         qmParams.merge = true; //默认合并
-        qmParams.movementSpeed = saveParams.movementSpeed;
-        qmParams.lookSpeed = saveParams.lookSpeed;
+        qmParams.movementSpeed = qmodelSceneOption.movementSpeed;
+        qmParams.lookSpeed = qmodelSceneOption.lookSpeed;
         qmParams.type = 2;
         qmParams.noServerKey = null;
-        qmParams.clickCenter = true; //模型选中的时候是否自动定位到中心。        
+        qmParams.clickCenter = qmodelSceneOption.clickCenter; //模型选中的时候是否自动定位到中心。        
         qmParams.renderType = 0; //切换渲染的类型。当提交的模型为真实，则允许切换“真实”和“着色”，=1是“着色”，=0是“真实”。当提交的模型是“着色”则此参数无效。
         qmParams.luminanceOfReal = 0.5; //贴图构件的明亮度，范围从0到1，控制亮度。1代表最亮。
         qmParams.showExt = qmodelSceneOption.showExt;

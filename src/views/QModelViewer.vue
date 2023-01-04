@@ -679,11 +679,21 @@ export default {
     initCallbackDemo(){
          //点击示例：选中构件的ID：
          qmodel.set_mark_insert_callback(function(e) {
-            console.log('刚才插入的定位标记：', e);
+            console.log('demo--刚才插入的定位标记：', e);
         });
         //刚才点击的构件
         qmodel.set_select_callback(function(e) {
-            console.log('当前点击构件ID：', e);
+            console.log('demo--当前点击构件ID：', e);
+            var cmpinfo=JSON.parse(e);
+            //cmpinfo.cmpid是构件的id,id很有用，跟构件相关的接口都可以用
+            qmodel.get_cmp_property_then(cmpinfo.cmpid).then(ptys=>{
+                console.log('demo--构件的属性是：',ptys);
+            });
+            //获取构件的包围盒
+            var box = qmodel.get_cmps_box3([cmpinfo.cmpid]);
+            console.log('demo--构件的包围盒：',box);
+
+
         });
     }
   }

@@ -534,8 +534,8 @@
 }
 
 .qm-scroll-bar::-webkit-scrollbar {
-    width: 0px;
-    height: 0px;
+    width: 8px;
+    height: 2px;
     border-radius: 5px
 }
 

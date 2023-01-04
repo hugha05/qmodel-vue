@@ -617,9 +617,12 @@ export default {
         var viewerDemo = new QMViewer(qmodel);
         this._data.viewerDemo = viewerDemo;
         this.updateClientRects(false);
+        let _this=this;
         viewerDemo.on_model_loaded_callback=function(){
             //此时才算完成模型的加载，qmodel开始正常工作
             console.log('模型加载完成回调，可以获取模型的一些信息。比如相机的位置',qmodel.get_camera_json());  
+            //其他回调可以在这时候写。
+            _this.initCallbackDemo();
         };
         var model = viewerDemo.getUrlParam('model');
         if (model) {
@@ -672,6 +675,16 @@ export default {
         setTimeout(() => {
             this.updateClientRects(true);
         }, 500);//有动效
+    },
+    initCallbackDemo(){
+         //点击示例：选中构件的ID：
+         qmodel.set_mark_insert_callback(function(e) {
+            console.log('刚才插入的定位标记：', e);
+        });
+        //刚才点击的构件
+        qmodel.set_select_callback(function(e) {
+            console.log('当前点击构件ID：', e);
+        });
     }
   }
 };

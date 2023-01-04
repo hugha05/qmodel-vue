@@ -1219,13 +1219,13 @@ var QMViewer = function(qmodel) {
 
     function initCallBackDemo() {
 
-        //点击示例：选中构件的ID：
-        qmodel.set_mark_insert_callback(function(e) {
-            console.log('刚才插入的定位标记：', e);
-        });
-        qmodel.set_select_callback(function(e) {
-            console.log('当前点击构件ID：', e);
-        });
+        // //点击示例：选中构件的ID：
+        // qmodel.set_mark_insert_callback(function(e) {
+        //     console.log('刚才插入的定位标记：', e);
+        // });
+        // qmodel.set_select_callback(function(e) {
+        //     console.log('当前点击构件ID：', e);
+        // });
         qmodel.set_ext_model_insert_callback(function(e) {
             console.log('完成新增设备，ID：', e);
         });

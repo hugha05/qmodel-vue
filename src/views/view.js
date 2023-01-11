@@ -46,6 +46,7 @@ var QMViewer = function(qmodel) {
     var ThreeContainer = document.getElementById("container");
     var scope = this;
     this.token = null;
+
     var netOption = new QmodelOption();
     if (this.token)
         netOption.DefaultToken = this.token;
@@ -1081,6 +1082,7 @@ var QMViewer = function(qmodel) {
         qmParams.showPty = qmodelSceneOption.showPty;
         qmParams.showCube = qmodelSceneOption.showCube;
         qmParams.showTree = qmodelSceneOption.showTree;
+        qmParams.openLog = qmodelSceneOption.openLog;
         qmParams.randerCount = null; //分段刷新长度   
         qmParams.openIns = true;
         qmParams.keepRender = qmodelSceneOption.keepRender;
@@ -1219,27 +1221,6 @@ var QMViewer = function(qmodel) {
 
     function initCallBackDemo() {
 
-        // //点击示例：选中构件的ID：
-        // qmodel.set_mark_insert_callback(function(e) {
-        //     console.log('刚才插入的定位标记：', e);
-        // });
-        // qmodel.set_select_callback(function(e) {
-        //     console.log('当前点击构件ID：', e);
-        // });
-        qmodel.set_ext_model_insert_callback(function(e) {
-            console.log('完成新增设备，ID：', e);
-        });
-        qmodel.set_ext_model_click_callback(function(e) {
-            // 参数e为{id:0,name:''}
-            console.log('当前点的是设备，ID：', e);
-        });
-        qmodel.set_ext_model_delete_callback(function(e) {
-            console.log('当前删除的是设备，ID：', e);
-        });
-        qmodel.set_pick_rotate_callback(function(e) {
-            console.log('旋转参数（可用于初始化）：', e);
-        });
-
         document.getElementById("property-extmodel-edit-open").onclick = function() {
             if (renderer2)
                 renderer2.domElement.style.display = "none";
@@ -1270,6 +1251,9 @@ var QMViewer = function(qmodel) {
         }
 
         document.getElementById("property-set-save").onclick = function() {
+            var e = document.querySelector(".qmd-set");
+            e.classList.remove('qm-checked');
+
             var a = document.getElementById("property-set-dialog");
             var jsons = localStorage.getItem('QMODEL_SET_V2', jsons);
             var tf = JSON.parse(jsons);
@@ -1298,12 +1282,13 @@ var QMViewer = function(qmodel) {
                     tf.bgImg = null;
                 var jsons = JSON.stringify(tf);
                 localStorage.setItem('QMODEL_SET_V2', jsons);
-                qmodel.save_scene(tf).then(e => {
+                qmodel.save_scene(tf);
+
                     if (document.getElementById("set-table2").style.display == "block")
                         location.reload();
                     else
                         a.style.display = "none";
-                })
+
 
             } else {
                 alert("ERROR!");

@@ -51,7 +51,7 @@ var _ajax = (options) => {
         progressevn: null
     };
     opt = Object.assign({}, opt, options);
-    console.log(opt, 'opt')
+
     let xml = XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
     let arr = [];
     let data = opt.data;
@@ -975,6 +975,7 @@ NetHandle.prototype = {
                         _this.CURRENT_MODEL_IDs.set(modelName, _this.WEB_USER_ID + '->' + modelName);
                         _this.CURRENT_MODEL_PATHs.set(modelName, result.filePath);
                         _this.CURRENT_FILE_CODES.set(modelName, result.fileCode);
+                        _this.MDV = result.ex1 == "1";
                     }
                     resolve(_this.option.FILE_SERVE_URL + result.filePath);
                 },

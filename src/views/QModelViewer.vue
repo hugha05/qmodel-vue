@@ -650,7 +650,8 @@ export default {
         next();
   },
   methods: {
-    //在集成的时候这段代码可能要重写，跟每个框架中，qmodel-div的父级的padding值有关
+    //在集成的时候这段代码可能要重写，跟每个框架中，qmodel-div是使用absolute布局的，跟父级的各种布局方式和嵌套有关
+    //需要根据实际情况调整这段代码。
     updateClientRects(updateCanvas){
         var modelRect = null;
             var modeldiv = document.getElementById('qmodel-div').parentNode;
@@ -661,10 +662,10 @@ export default {
                 modelRect={left:0,top:0,width:window.innerWidth,height:window.innerHeight};
 
                 //关于padding，需要偏移 比如本框架中，由el-main的样式产生了四边各20Px的偏移。
-            modelRect.left=modelRect.left+20;
-            modelRect.top=modelRect.top+20;
-            modelRect.width=modelRect.width-40;
-            modelRect.height=modelRect.height-40;
+             modelRect.left=modelRect.left+20;
+             modelRect.top=modelRect.top+20;
+             modelRect.width=modelRect.width-20;
+             modelRect.height=modelRect.height-20;
             this._data.viewerDemo.updateClientRects(modelRect,updateCanvas);
     },
     handleResize(){      

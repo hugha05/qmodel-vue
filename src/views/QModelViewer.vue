@@ -200,7 +200,18 @@
                           </select>
                         </td>
                     </tr>
-
+                <!-- 设置主题色只是用来示意，不采用的话可以屏蔽该行<tr> -->
+                    <tr class="qm-group-content">
+                        <td class="qm-key">主题色</td>
+                        <td class="qm-value">
+                            <div class="qm-button-color" value="1" style="background-color: rgb(0, 0, 0);"></div>
+                            <div class="qm-button-color" value="2" style="background-color: rgb(15 49 126);"></div>
+                            <div class="qm-button-color" value="3" style="background-color: rgb(161, 21, 21);"></div>
+                            <div class="qm-button-color" value="4" style="background-color: rgb(81, 188, 212);"></div>
+                            <div class="qm-button-color" value="5" style="background-color: rgb(255, 111, 1);"></div>
+                            <div class="qm-button-color" value="6" style="background-color: rgb(255, 255, 255);"></div>
+                        </td>
+                    </tr>
                     <tr class="qm-group-content">
                         <td class="qm-key">环境亮度(0.1~1)</td>
                         <td class="qm-value">

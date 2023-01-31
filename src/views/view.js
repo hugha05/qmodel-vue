@@ -435,6 +435,51 @@ var QMViewer = function(qmodel) {
             qmodel.toolbarPlugin.loadAllViewMark();
         });
 
+        bindEventBySelector(".qm-button-color", 'click', function(e) {
+            console.log(e.target.attributes['value'].value);
+            var value = e.target.attributes['value'].value;
+            if (!value) return;
+            var colorrgb, colorrgba, border, buttonfont, customfont;
+            if (value == '1') { //黑色系
+                colorrgb = "rgb(16,16,16)";
+                colorrgba = "rgba(16, 16, 16, 0.66)";
+                border = " rgb(100,100,100)";
+                buttonfont = "rgb(174, 64, 64)";
+                customfont = "rgb(255, 255, 255)";
+            } else if (value == '2') { //深蓝色系
+                colorrgb = "rgb(15,49,126)";
+                colorrgba = "rgba(15,49,126, 0.66)";
+                border = " rgb(160,160,200)";
+                buttonfont = "rgb(15,49,126)";
+                customfont = "rgb(255, 255, 255)";
+            } else if (value == '3') { //深红色系
+                colorrgb = "rgb(100,10,10)";
+                colorrgba = "rgba(100,10,10, 0.66)";
+                border = " rgb(200,160,160)";
+                buttonfont = "rgb(100,10,10)";
+                customfont = "rgb(255, 255, 255)";
+            } else if (value == '4') { //天蓝色系
+                colorrgb = "rgb(6,105,137)";
+                colorrgba = "rgba(6,105,137, 0.66)";
+                border = " rgb(83,172,181)";
+                buttonfont = "rgb(6,105,137)";
+                customfont = "rgb(255, 255, 255)";
+            } else if (value == '5') { //橙色系
+                colorrgb = "rgb(100,20,0)";
+                colorrgba = "rgba(100,20,0, 0.66)";
+                border = " rgb(171,114,99)";
+                buttonfont = "rgb(100,20,0)";
+                customfont = "rgb(255, 255, 255)";
+            } else if (value == '6') { //白色系
+                colorrgb = "rgb(200,200,200)";
+                colorrgba = "rgba(255,255,255, 0.66)";
+                border = " rgb(200,200,200)";
+                buttonfont = "rgb(0,0,0)";
+                customfont = "rgb(50, 50, 50)";
+            }
+            qmodel.set_theme(colorrgb, colorrgba, border, buttonfont, customfont);
+        });
+
 
         bindEventBySelector("#property-view-add-save", 'click', function(e) {
             document.getElementById("property-view-dialog").style.display = "none";

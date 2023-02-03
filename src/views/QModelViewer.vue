@@ -631,6 +631,7 @@ export default {
         let _this=this;
         viewerDemo.on_model_loaded_callback=function(){
             //此时才算完成模型的加载，qmodel开始正常工作
+            console.log('模型结构测试',qmodel.get_model_tree());
             console.log('模型加载完成回调，可以获取模型的一些信息。比如相机的位置',qmodel.get_camera_json());  
             //其他回调可以在这时候写。
             _this.initCallbackDemo();

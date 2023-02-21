@@ -53,9 +53,17 @@ export default {
           menus:null
             },
             {
+              menuid: 82,
+              icon: 'icon-cat-skuQuery',
+              menuname: '示例1',
+              hasThird: 'N',
+              url: 'demo/Demo1',
+              menus: null
+            },
+            {
               menuid: 2,
               icon: 'icon-cat-skuQuery',
-              menuname: '组织架构',
+              menuname: '更新说明',
               hasThird: 'N',
               url: 'goods/Goods',
               menus: null

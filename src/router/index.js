@@ -5,6 +5,7 @@ import Router from 'vue-router';
 import login from '@/views/login';
 
 import QModelViewer from '@/views/QModelViewer';
+import Demo1 from '@/views/demo/demo1';
 // 首页
 import index from '@/views/index';
 /**
@@ -73,8 +74,15 @@ export default new Router({
                 requireAuth: true
             }
         }, {
+            path: '/demo/Demo1',
+            name: '示例1',
+            component: Demo1,
+            meta: {
+                requireAuth: true
+            }
+        }, {
             path: '/goods/Goods',
-            name: '组织架构管理',
+            name: '更新说明',
             component: Goods,
             meta: {
                 requireAuth: true

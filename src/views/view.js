@@ -1135,7 +1135,7 @@ var QMViewer = function(qmodel) {
         qmParams.materialOffer = qmodelSceneOption.materialOffer;
         qmParams.loadDefaultviews = qmodelSceneOption.loadDefaultviews;
         qmParams.autoZoom = qmodelSceneOption.autoZoom;
-        qmParams.zoomLock = qmodelSceneOption.zoomLock == null ? false : qmodelSceneOption.zoomLock;
+        qmParams.zoomLock = qmodelSceneOption.zoomLock;
         qmParams.autoTarget = qmodelSceneOption.autoTarget;
         qmParams.noServer = false;
         qmParams.transparentBg = qmodelSceneOption.transparentBg ? true : false;
@@ -1329,10 +1329,10 @@ var QMViewer = function(qmodel) {
                 localStorage.setItem('QMODEL_SET_V2', jsons);
                 qmodel.save_scene(tf);
 
-                    if (document.getElementById("set-table2").style.display == "block")
-                        location.reload();
-                    else
-                        a.style.display = "none";
+                if (document.getElementById("set-table2").style.display == "block")
+                    location.reload();
+                else
+                    a.style.display = "none";
 
 
             } else {

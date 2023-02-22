@@ -49,7 +49,7 @@ var qmodelSceneOption = {
     keepRender: false, //持续渲染。目前在测试,使用旋转动画时必须开启。
     openBloom: false, //开Bloom泛光,keepRender必须要开。与skybox冲突，打开后将会关闭掉天空盒，效率降低。
     autoZoom: false, //点击时，自动缩放到合适的位置   
-    zoomLock: true, //在室外，鼠标缩放时，以鼠标中心为锚点。会消耗算力，模型过大时会增加延迟
+    zoomLock: false, //在室外，鼠标缩放时，以鼠标中心为锚点。会消耗算力，模型过大时会增加延迟
     markCulling: true, //标记如果被遮挡，会从视野中剔除。
     selectedEdge: true, //选中的时候显示透视效果
     modelLod: false, //会创建一个模型盒子。用盒子替换模型提升效率。 debugger 

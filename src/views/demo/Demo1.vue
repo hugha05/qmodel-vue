@@ -6,7 +6,7 @@
     <qmviewer
       v-bind:modelName="modelName"
       v-bind:isCompont="isCompont"
-      @callFather="callFather"
+      @callFather_loaded="callFather_loaded"
     ></qmviewer>
 
     <transition class="move_root">
@@ -133,7 +133,7 @@ export default {
    */
   methods: {
     // 模型加载完成事件
-    callFather(parm) {
+    callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
       _this.viewerDemo = parm;

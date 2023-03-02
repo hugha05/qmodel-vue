@@ -6,6 +6,7 @@ import login from '@/views/login';
 
 import QModelViewer from '@/views/QModelViewer';
 import Demo1 from '@/views/demo/demo1';
+import DemoCesium from '@/views/demo/DemoCesium';
 // 首页
 import index from '@/views/index';
 /**
@@ -77,6 +78,13 @@ export default new Router({
             path: '/demo/Demo1',
             name: '示例1',
             component: Demo1,
+            meta: {
+                requireAuth: true
+            }
+        }, {
+            path: '/demo/DemoCesium',
+            name: '示例Cesium',
+            component: DemoCesium,
             meta: {
                 requireAuth: true
             }

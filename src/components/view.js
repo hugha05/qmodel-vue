@@ -38,9 +38,9 @@ import { Language, LanguageEnum } from './bimjs/language.js'
 //     var isiframe = viewerDemo.getUrlParam('iframe');
 
 
-var QMViewer = function (qmodel) {
+var QMViewer = function (qmodel, _hasGis) {
     qmodel.toolbarPluginInit();
-    var hasGis = false;
+    var hasGis = _hasGis;
     var ClipIndex = -1;
     var contextMenuCreater = null;
     var ThreeContainer = document.getElementById("container");
@@ -182,6 +182,48 @@ var QMViewer = function (qmodel) {
 
 
 
+    }
+
+    function setTheme(value) {
+        var colorrgb, colorrgba, border, buttonfont, customfont;
+        if (value == '1') { //黑色系
+            colorrgb = "rgb(16,16,16)";
+            colorrgba = "rgba(16, 16, 16, 0.66)";
+            border = " rgb(100,100,100)";
+            buttonfont = "rgb(174, 64, 64)";
+            customfont = "rgb(255, 255, 255)";
+        } else if (value == '2') { //深蓝色系
+            colorrgb = "rgb(15,49,126)";
+            colorrgba = "rgba(15,49,126, 0.66)";
+            border = " rgb(160,160,200)";
+            buttonfont = "rgb(15,49,126)";
+            customfont = "rgb(255, 255, 255)";
+        } else if (value == '3') { //深红色系
+            colorrgb = "rgb(100,10,10)";
+            colorrgba = "rgba(100,10,10, 0.66)";
+            border = " rgb(200,160,160)";
+            buttonfont = "rgb(100,10,10)";
+            customfont = "rgb(255, 255, 255)";
+        } else if (value == '4') { //天蓝色系
+            colorrgb = "rgb(6,105,137)";
+            colorrgba = "rgba(6,105,137, 0.66)";
+            border = " rgb(83,172,181)";
+            buttonfont = "rgb(6,105,137)";
+            customfont = "rgb(255, 255, 255)";
+        } else if (value == '5') { //橙色系
+            colorrgb = "rgb(100,20,0)";
+            colorrgba = "rgba(100,20,0, 0.66)";
+            border = " rgb(171,114,99)";
+            buttonfont = "rgb(100,20,0)";
+            customfont = "rgb(255, 255, 255)";
+        } else if (value == '6') { //白色系
+            colorrgb = "rgb(200,200,200)";
+            colorrgba = "rgba(255,255,255, 0.66)";
+            border = " rgb(200,200,200)";
+            buttonfont = "rgb(0,0,0)";
+            customfont = "rgb(50, 50, 50)";
+        }
+        qmodel.set_theme(colorrgb, colorrgba, border, buttonfont, customfont);
     }
 
     //冒泡提示
@@ -439,45 +481,8 @@ var QMViewer = function (qmodel) {
             console.log(e.target.attributes['value'].value);
             var value = e.target.attributes['value'].value;
             if (!value) return;
-            var colorrgb, colorrgba, border, buttonfont, customfont;
-            if (value == '1') { //黑色系
-                colorrgb = "rgb(16,16,16)";
-                colorrgba = "rgba(16, 16, 16, 0.66)";
-                border = " rgb(100,100,100)";
-                buttonfont = "rgb(174, 64, 64)";
-                customfont = "rgb(255, 255, 255)";
-            } else if (value == '2') { //深蓝色系
-                colorrgb = "rgb(15,49,126)";
-                colorrgba = "rgba(15,49,126, 0.66)";
-                border = " rgb(160,160,200)";
-                buttonfont = "rgb(15,49,126)";
-                customfont = "rgb(255, 255, 255)";
-            } else if (value == '3') { //深红色系
-                colorrgb = "rgb(100,10,10)";
-                colorrgba = "rgba(100,10,10, 0.66)";
-                border = " rgb(200,160,160)";
-                buttonfont = "rgb(100,10,10)";
-                customfont = "rgb(255, 255, 255)";
-            } else if (value == '4') { //天蓝色系
-                colorrgb = "rgb(6,105,137)";
-                colorrgba = "rgba(6,105,137, 0.66)";
-                border = " rgb(83,172,181)";
-                buttonfont = "rgb(6,105,137)";
-                customfont = "rgb(255, 255, 255)";
-            } else if (value == '5') { //橙色系
-                colorrgb = "rgb(100,20,0)";
-                colorrgba = "rgba(100,20,0, 0.66)";
-                border = " rgb(171,114,99)";
-                buttonfont = "rgb(100,20,0)";
-                customfont = "rgb(255, 255, 255)";
-            } else if (value == '6') { //白色系
-                colorrgb = "rgb(200,200,200)";
-                colorrgba = "rgba(255,255,255, 0.66)";
-                border = " rgb(200,200,200)";
-                buttonfont = "rgb(0,0,0)";
-                customfont = "rgb(50, 50, 50)";
-            }
-            qmodel.set_theme(colorrgb, colorrgba, border, buttonfont, customfont);
+            localStorage.setItem("qmodel-theme", value);
+            setTheme(value);
         });
 
 
@@ -626,7 +631,12 @@ var QMViewer = function (qmodel) {
             } else {
                 e.target.classList.add('qm-checked');
                 var jsons = localStorage.getItem('QMODEL_SET_V2');
-                var tf = JSON.parse(jsons);
+                var tf = null;
+                if (!jsons) {
+                    tf = initQModelParam();
+                    tf.color = tf.backgroundColor;
+                } else
+                    tf = JSON.parse(jsons);
                 var a = null;
                 document.getElementById("set-v1").value = tf.color;
                 document.getElementById("set-ck1").checked = tf.autotransp;
@@ -1156,6 +1166,7 @@ var QMViewer = function (qmodel) {
         qmParams.selectOnTop = qmodelSceneOption.selectOnTop;
         qmParams.mergeInstance = qmodelSceneOption.mergeInstance;
         qmParams.rayByOctree = qmodelSceneOption.rayByOctree;
+        qmParams.hasGis = hasGis;
         return qmParams;
         //todo
     }
@@ -1163,7 +1174,7 @@ var QMViewer = function (qmodel) {
     function getUrlParam(name) {
         var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)"); //构造一个含有目标参数的正则表达式对象
         var mm = window.location.href;
-        mm = mm.substr(mm.lastIndexOf("?") + 1, 255);
+        mm = mm.substr(mm.lastIndexOf("?") + 1, 1024);
         var r = mm.match(reg); //匹配目标参数
         if (r != null) return unescape(decodeURI(r[2]));
         return null; //返回参数值
@@ -1425,11 +1436,11 @@ var QMViewer = function (qmodel) {
         });
     };
     //模型初始化。
-    this.loadModel = function (modelName) {
+    this.loadModel = function (modelName, type) {
         //模型名称
         var model = modelName ? modelName : getUrlParam('model');
         if (!model) return;
-        var _type = getUrlParam('type');
+        var _type = type ? type : getUrlParam('type');
         var _version = getUrlParam('version');
         //模型打开后预期定位目标
         var mark = getUrlParam('mark'); //在打开的时候

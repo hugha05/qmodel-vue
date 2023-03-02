@@ -1021,7 +1021,7 @@ import "./bimjs/main.css";
 import { QMViewer } from "./view.js";
 export default {
   name: "qmviewer",
-  props: ["childMsg", "isCompont", "modelName"],
+  props: ["childMsg", "isCompont", "modelName", "forGis", "pointerEvents"],
   data() {
     return {
       viewerDemo: null,
@@ -1030,6 +1030,7 @@ export default {
   created() {
     console.log("create");
     console.log(QModelX);
+    let _this = this;
     this.$nextTick(function () {
       var qmodel = new QModelX.QModel();
       var colorrgb = "rgb(51, 65, 87)";
@@ -1037,11 +1038,14 @@ export default {
       qmodel.set_theme(colorrgb, colorrgba);
       //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
       window.qmodel = qmodel;
-      var viewerDemo = new QMViewer(qmodel);
+      _this.$emit("callFather_before", qmodel);
+      var viewerDemo = new QMViewer(qmodel, this.forGis);
       this._data.viewerDemo = viewerDemo;
       this.updateClientRects(false);
-      let _this = this;
-
+      if (this.pointerEvents) {
+        var modeldiv = document.getElementById("qmodel-div");
+        modeldiv.style.pointerEvents = "none";
+      }
       viewerDemo.on_model_loaded_callback = function () {
         //此时才算完成模型的加载，qmodel开始正常工作
         console.log("模型结构测试", qmodel.get_model_tree());
@@ -1051,7 +1055,7 @@ export default {
         );
         //其他回调可以在这时候写。
         _this.initCallbackDemo();
-        _this.$emit("callFather", viewerDemo);
+        _this.$emit("callFather_loaded", qmodel);
       };
       console.log(this.modelName);
       var model = this.modelName

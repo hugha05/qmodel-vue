@@ -27,6 +27,8 @@ Vue.use(ElementUI);
 // 过滤器
 import * as custom from './utils/util'
 
+// let Cesium = require('cesium/Build/Cesium/Cesium');
+// import widgets from 'cesium/Source/Widgets/widget.css';
 Object.keys(custom).forEach(key => {
     Vue.filter(key, custom[key])
 })

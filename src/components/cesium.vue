@@ -16,51 +16,99 @@ export default {
     };
   },
   mounted() {
-    Cesium.Ion.defaultAccessToken = this.token;
-    let viewerOption = {
-      terrainProvider: Cesium.createWorldTerrain(),
-      // useDefaultRenderLoop: false,
-      selectionIndicator: false,
-      homeButton: false,
-      sceneModePicker: false,
-      navigationHelpButton: false,
-      infoBox: false,
-      navigationHelpButton: false,
-      navigationInstructionsInitiallyVisible: false,
-      animation: false,
-      timeline: false,
-      fullscreenButton: false,
-      allowTextureFilterAnisotropic: false,
-      contextOptions: {
-        webgl: {
-          alpha: false,
-          antialias: true,
-          preserveDrawingBuffer: true,
-          failIfMajorPerformanceCaveat: false,
-          depth: true,
-          stencil: false,
-          anialias: false,
-        },
-      },
-      targetFrameRate: 60,
-      resolutionScale: 0.1,
-      orderIndependentTranslucency: true,
-      imageryProvider: undefined,
-      baseLayerPicker: false,
-      geocoder: false,
-      automaticallyTrackDataSourceClocks: false,
-      dataSources: null,
-      clock: null,
-      terrainShadows: Cesium.ShadowMode.DISABLED,
-    };
-    const viewer = new Cesium.Viewer("cesiumContainer", viewerOption);
-    this.cesium.viewer = viewer;
-    var _this = this;
-    _this.$emit("callFatherCesium", { Cesium: Cesium, viewer: viewer });
+    this.initCesium1();
+    this.$emit("callFatherCesium", {
+      Cesium: Cesium,
+      viewer: this.cesium.viewer,
+    });
 
     this.updateClientRects();
   },
   methods: {
+    initCesium() {
+      var viewer = new Cesium.Viewer(cesiumContainer, {
+        useDefaultRenderLoop: false,
+        selectionIndicator: false,
+        homeButton: false,
+        sceneModePicker: false,
+        infoBox: false,
+        navigationHelpButton: false,
+        navigationInstructionsInitiallyVisible: false,
+        animation: false,
+        timeline: false,
+        fullscreenButton: false,
+        allowTextureFilterAnisotropic: false,
+        baseLayerPicker: false,
+
+        contextOptions: {
+          webgl: {
+            alpha: false,
+            antialias: true,
+            preserveDrawingBuffer: true,
+            failIfMajorPerformanceCaveat: false,
+            depth: true,
+            stencil: false,
+            anialias: false,
+          },
+        },
+
+        targetFrameRate: 60,
+        resolutionScale: 0.1,
+        orderIndependentTranslucency: true,
+        //加载底图
+        imageryProvider: new Cesium.ArcGisMapServerImageryProvider({
+          url: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer",
+        }),
+        geocoder: false,
+        automaticallyTrackDataSourceClocks: false,
+        // creditContainer : "hidecredit", //注意：这里需要注释掉，否则会报找不到容器的问题
+        dataSources: null,
+        clock: null,
+      });
+      viewer.scene.globe.depthTestAgainstTerrain = false;
+      this.cesium.viewer = viewer;
+    },
+    initCesium1() {
+      Cesium.Ion.defaultAccessToken = this.token;
+      let viewerOption = {
+        terrainProvider: Cesium.createWorldTerrain(),
+        // useDefaultRenderLoop: false,
+        selectionIndicator: false,
+        homeButton: false,
+        sceneModePicker: false,
+        navigationHelpButton: false,
+        infoBox: false,
+        navigationHelpButton: false,
+        navigationInstructionsInitiallyVisible: false,
+        animation: false,
+        timeline: false,
+        fullscreenButton: false,
+        allowTextureFilterAnisotropic: false,
+        contextOptions: {
+          webgl: {
+            alpha: false,
+            antialias: true,
+            preserveDrawingBuffer: true,
+            failIfMajorPerformanceCaveat: false,
+            depth: true,
+            stencil: false,
+            anialias: false,
+          },
+        },
+        targetFrameRate: 60,
+        resolutionScale: 0.1,
+        orderIndependentTranslucency: true,
+        imageryProvider: undefined,
+        baseLayerPicker: false,
+        geocoder: false,
+        automaticallyTrackDataSourceClocks: false,
+        dataSources: null,
+        clock: null,
+        terrainShadows: Cesium.ShadowMode.DISABLED,
+      };
+      const viewer = new Cesium.Viewer("cesiumContainer", viewerOption);
+      this.cesium.viewer = viewer;
+    },
     updateClientRects() {
       var modelRect = null;
       var modeldiv = document.getElementById("cesiumContainer").parentNode;

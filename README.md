@@ -4,6 +4,9 @@
 
 ## Build Setup
 
+QModel的Html资源 放在\static
+账号和密码配置在路径：\src\components\bimjs\QmodelServer.js的DemoUser="xx",DemoPwd="xx",
+
 ``` bash
 # install dependencies
 npm install

@@ -70,6 +70,7 @@ export default {
         ],
         rotateZ: 338,
       };
+      this.cesiumPlugin.rotateZ = projectLocation.rotateZ;
       this.cesiumPlugin.minWGS84 = [projectLocation.xp, projectLocation.yp];
       this.cesiumPlugin.maxWGS84 = [
         projectLocation.xp + 0.000001,
@@ -155,6 +156,10 @@ export default {
       _this.viewerDemo = parm;
       qmodel.set_background(-1, -1);
       console.log("组件Demo", parm);
+      if (this.cesiumPlugin.rotateZ) {
+        qmodel.set_scene_rotate(this.cesiumPlugin.rotateZ);
+      }
+      qmodel.create_panel(); //创建一个地平面，效果好一点
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
       qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {
         if (markId == "c06e9566-1c04-4027-850c-4970b9edd428") {

@@ -1021,7 +1021,7 @@ import "./bimjs/main.css";
 import { QMViewer } from "./view.js";
 export default {
   name: "qmviewer",
-  props: ["childMsg", "isCompont", "modelName", "forGis", "pointerEvents"],
+  props: ["childMsg", "isCompont", "modelName", "forGis"],
   data() {
     return {
       viewerDemo: null,
@@ -1042,9 +1042,10 @@ export default {
       var viewerDemo = new QMViewer(qmodel, this.forGis);
       this._data.viewerDemo = viewerDemo;
       this.updateClientRects(false);
-      if (this.pointerEvents) {
+      if (this.forGis) {
         var modeldiv = document.getElementById("qmodel-div");
         modeldiv.style.pointerEvents = "none";
+        //面板都不要了。gis下，需要重做。
       }
       viewerDemo.on_model_loaded_callback = function () {
         //此时才算完成模型的加载，qmodel开始正常工作

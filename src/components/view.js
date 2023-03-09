@@ -1105,7 +1105,7 @@ var QMViewer = function (qmodel, _hasGis) {
         qmParams.offsetTop = r.top;
         //end -- 每个框架对于偏移的设置方法不一样。。
         //把设置都搬过来
-        qmParams.opToolbar = qmodelSceneOption.opToolbar;
+        qmParams.opToolbar = qmodelSceneOption.opToolbar & !hasGis;
         qmParams.opModelSelect = qmodelSceneOption.opModelSelect;
         qmParams.opTree = qmodelSceneOption.opTree;
         qmParams.opProperty = qmodelSceneOption.opProperty;
@@ -1133,10 +1133,10 @@ var QMViewer = function (qmodel, _hasGis) {
         qmParams.lightlevel = qmodelSceneOption.lightlevel;
         qmParams.opendrlight = qmodelSceneOption.opendrlight;
         qmParams.lightdrlevel = qmodelSceneOption.lightdrlevel;
-        qmParams.showqrcode = qmodelSceneOption.showqrcode;
-        qmParams.showPty = qmodelSceneOption.showPty;
-        qmParams.showCube = qmodelSceneOption.showCube;
-        qmParams.showTree = qmodelSceneOption.showTree;
+        qmParams.showqrcode = qmodelSceneOption.showqrcode & !hasGis;
+        qmParams.showPty = qmodelSceneOption.showPty & !hasGis;
+        qmParams.showCube = qmodelSceneOption.showCube & !hasGis;
+        qmParams.showTree = qmodelSceneOption.showTree & !hasGis;
         qmParams.openLog = qmodelSceneOption.openLog;
         qmParams.randerCount = null; //分段刷新长度   
         qmParams.openIns = true;

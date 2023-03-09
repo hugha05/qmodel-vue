@@ -5,12 +5,12 @@
   <div id="qmviewer_container" style="height: 100%">
     <cesium
       v-bind:msg="cesiumMsg"
+      v-bind:isCompont="isCompont"
       @callFatherCesium="callFatherCesium"
     ></cesium>
     <qmviewer
       v-bind:modelName="modelName"
       v-bind:isCompont="isCompont"
-      v-bind:pointerEvents="true"
       v-bind:forGis="true"
       @callFather_loaded="callFather_loaded"
       @callFather_before="callFather_before"

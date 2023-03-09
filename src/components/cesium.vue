@@ -27,7 +27,7 @@ export default {
   methods: {
     initCesium() {
       var viewer = new Cesium.Viewer(cesiumContainer, {
-        useDefaultRenderLoop: false,
+        //useDefaultRenderLoop: false,
         selectionIndicator: false,
         homeButton: false,
         sceneModePicker: false,
@@ -129,15 +129,17 @@ export default {
         };
 
       //关于padding，需要偏移 比如本框架中，由el-main的样式产生了四边各20Px的偏移。
-      var padding = 20;
-      if (this.isCompont) padding = 0;
-      modelRect.left = modelRect.left + padding;
-      modelRect.top = modelRect.top + padding;
-      modelRect.width = modelRect.width - padding;
-      modelRect.height = modelRect.height - padding;
+      // var padding = 20;
+      // if (this.isCompont) padding = 0;
+      // modelRect.left = modelRect.left + padding;
+      // modelRect.top = modelRect.top + padding;
+      // modelRect.width = modelRect.width - padding;
+      // modelRect.height = modelRect.height - padding;
       var domdiv = document.querySelector(".cesium-widget");
       domdiv.childNodes[0].style.width = modelRect.width + "px";
       domdiv.childNodes[0].style.height = modelRect.height + "px";
+      domdiv = document.querySelector(".cesium-viewer-bottom");
+      domdiv.style.display = "none";
     },
   },
 };

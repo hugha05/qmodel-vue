@@ -95,6 +95,14 @@ export default {
               menus: null,
             },
             {
+              menuid: 85,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例4-合并模型",
+              hasThird: "N",
+              url: "demo/Demo4",
+              menus: null,
+            },
+            {
               menuid: 2,
               icon: "icon-cat-skuQuery",
               menuname: "更新说明",

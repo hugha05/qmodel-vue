@@ -21,6 +21,7 @@
     <p>1,增加GIS 基于Cesium：cesium.vue</p>
     <h4>2023.3.10</h4>
     <p>1,增加打开离线模型，参考示例3，源码Demo3.vue</p>
+    <p>2,增加合并模型示例，参考示例4，源码Demo4.vue</p>
   </div>
 </template>
 

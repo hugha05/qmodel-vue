@@ -73,7 +73,7 @@ export default {
             {
               menuid: 82,
               icon: "icon-cat-skuQuery",
-              menuname: "示例1",
+              menuname: "示例1-标签应用",
               hasThird: "N",
               url: "demo/Demo1",
               menus: null,
@@ -81,9 +81,17 @@ export default {
             {
               menuid: 83,
               icon: "icon-cat-skuQuery",
-              menuname: "示例Cesium",
+              menuname: "示例2-Cesium",
               hasThird: "N",
               url: "demo/DemoCesium",
+              menus: null,
+            },
+            {
+              menuid: 84,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例3-本地模型",
+              hasThird: "N",
+              url: "demo/Demo3",
               menus: null,
             },
             {

@@ -1021,7 +1021,7 @@ import "./bimjs/main.css";
 import { QMViewer } from "./view.js";
 export default {
   name: "qmviewer",
-  props: ["childMsg", "isCompont", "modelName", "forGis"],
+  props: ["childMsg", "isCompont", "modelName", "forGis", "isLocal"],
   data() {
     return {
       viewerDemo: null,
@@ -1063,7 +1063,10 @@ export default {
         ? this.modelName
         : viewerDemo.getUrlParam("model");
       if (model) {
-        viewerDemo.loadModel(model);
+        if (this.isLocal) {
+          model = "/static/localmodel/" + model;
+          viewerDemo.loadModel(model, 5);
+        } else viewerDemo.loadModel(model);
       } else {
         viewerDemo.InitModelList();
       }

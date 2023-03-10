@@ -4,34 +4,39 @@
 <template>
   <div>
     <h3>前置关键信息</h3>
-    <p>本示例主要说明了qmodel的模型浏览器如何嵌入到vue项目中。更多的接口可以询问我们，或者上官网查询。<a target="_blank" style="color: #aaaaff;" href="http://www.qmodel.cn/demov2/index.html">QModel API文档</a></p>
+    <p>
+      本示例主要说明了qmodel的模型浏览器如何嵌入到vue项目中。更多的接口可以询问我们，或者上官网查询。<a
+        target="_blank"
+        style="color: #aaaaff"
+        href="http://www.qmodel.cn/demov2/index.html"
+        >QModel API文档</a
+      >
+    </p>
     <h3>更新说明</h3>
     <h4>2023.2.21</h4>
     <p>1,装浏览器为组件：qmviewer.vue</p>
     <p>2,把原本的QModelViewer变成调用组件的方式</p>
-    <p>3,增加Demo1.vue,即示例1（常规的相机操作接口）</p>    
+    <p>3,增加Demo1.vue,即示例1（常规的相机操作接口）</p>
+    <h4>2023.3.05</h4>
+    <p>1,增加GIS 基于Cesium：cesium.vue</p>
+    <h4>2023.3.10</h4>
+    <p>1,增加打开离线模型，参考示例3，源码Demo3.vue</p>
   </div>
 </template>
 
 <script>
 export default {
   data() {
-    return {
-    
-    }
+    return {};
   },
-  
-  created() {
-    
-  },
+
+  created() {},
 
   /**
    * 里面的方法只有被调用才会执行
    */
-  methods: {
-   
-  }
-}
+  methods: {},
+};
 </script>
 
 

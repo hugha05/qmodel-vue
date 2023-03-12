@@ -23,8 +23,8 @@ var qmodelSceneOption = {
     showqrcode: false, //显示默认二维码
     //以下是默认的环境设置参数
     version: 2,
-    color: '#404048', //背景色。RGB
-    openLog: true, //是否允许qmodel插件在控制台输出调试日志
+    color: '-1', //背景色。RGB,格式举例：'#404048'，也可以输入-1,默认渐变色
+    openLog: false, //是否允许qmodel插件在控制台输出调试日志
     autotransp: false, //全部透明
     transpvalue: 0.6, //全部透明度
     shininess: 80, //反光材质的反光度

@@ -1128,7 +1128,10 @@ var QMViewer = function (qmodel, _hasGis) {
         qmParams.openPone = qmodelSceneOption.openPone;
         qmParams.contrast = qmodelSceneOption.contrast;
         qmParams.skybox = qmodelSceneOption.skybox;
+        if (qmodelSceneOption.color.indexOf('#') == 0)
         qmParams.backgroundColor = parseInt('0x' + qmodelSceneOption.color.substr(1));
+        else
+            qmParams.backgroundColor = qmodelSceneOption.color;
         qmParams.autotransp = qmodelSceneOption.autotransp;
         qmParams.lightlevel = qmodelSceneOption.lightlevel;
         qmParams.opendrlight = qmodelSceneOption.opendrlight;

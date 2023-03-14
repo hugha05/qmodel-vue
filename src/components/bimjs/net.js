@@ -1,3 +1,6 @@
+/*
+增加模型重复合并检查接口
+*/
 const ID_TOKEN = 'id_token';
 const USER_ID = 'user_id';
 const TOKEN_TIME = 'TOKEN_TIME';
@@ -951,6 +954,9 @@ NetHandle.prototype = {
         _this.CURRENT_MODEL_PATHs.delete(modelName);
         _this.CURRENT_FILE_CODES.delete(modelName);
         return true;
+    },
+    checkModelReAppend: function(modelName) {
+        return this.CURRENT_PROJECT_IDs.has(modelName);
     },
     getModelAppend: function(modelName) {
         let _this = this;

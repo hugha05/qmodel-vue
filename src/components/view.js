@@ -1129,7 +1129,7 @@ var QMViewer = function (qmodel, _hasGis) {
         qmParams.contrast = qmodelSceneOption.contrast;
         qmParams.skybox = qmodelSceneOption.skybox;
         if (qmodelSceneOption.color.indexOf('#') == 0)
-        qmParams.backgroundColor = parseInt('0x' + qmodelSceneOption.color.substr(1));
+            qmParams.backgroundColor = parseInt('0x' + qmodelSceneOption.color.substr(1));
         else
             qmParams.backgroundColor = qmodelSceneOption.color;
         qmParams.autotransp = qmodelSceneOption.autotransp;
@@ -1444,6 +1444,7 @@ var QMViewer = function (qmodel, _hasGis) {
         var model = modelName ? modelName : getUrlParam('model');
         if (!model) return;
         var _type = type ? type : getUrlParam('type');
+
         var _version = getUrlParam('version');
         //模型打开后预期定位目标
         var mark = getUrlParam('mark'); //在打开的时候
@@ -1459,11 +1460,11 @@ var QMViewer = function (qmodel, _hasGis) {
             else
                 _type = 1;
         }
-
+        if (model == "null") _type = 5; //本地加载空模型
         var qmParams = initQModelParam(_type);
         qmParams.type = _type;
         //----------type=5按离线模型加载
-        if (_type == 5) {
+        if (_type == 5 && model != "null") {
             //  model = 'http://www.qmodel.cn:9107/resourceHandle/file/downloadByPath/20191205/161899279759046';
             qmParams.noServerKey = model.substring(model.lastIndexOf('\\') + 1, 100);
             qmParams.noServer = true;

@@ -103,6 +103,14 @@ export default {
               menus: null,
             },
             {
+              menuid: 86,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例4-特殊效果",
+              hasThird: "N",
+              url: "demo/Demo5",
+              menus: null,
+            },
+            {
               menuid: 2,
               icon: "icon-cat-skuQuery",
               menuname: "更新说明",

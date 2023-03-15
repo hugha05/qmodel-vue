@@ -25,7 +25,7 @@ var qmodelSceneOption = {
     version: 2,
     color: '-1', //背景色。RGB,格式举例：'#404048'，也可以输入-1,默认渐变色
     openLog: false, //是否允许qmodel插件在控制台输出调试日志
-    autotransp: false, //全部透明
+    autotransp: false, //全部透明,白模效果
     transpvalue: 0.6, //全部透明度
     shininess: 80, //反光材质的反光度
     openPone: false, //显示反光材质

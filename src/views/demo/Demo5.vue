@@ -32,7 +32,31 @@
               class="el-button el-button--primary el-button--small"
               @click="onSetWhite()"
             >
+              白模效果
+            </button>
+            <button
+              type="button"
+              class="el-button el-button--primary el-button--small"
+              v-show="hasModelOpened"
+              @click="onSetTransparent()"
+            >
               透明效果
+            </button>
+            <button
+              type="button"
+              class="el-button el-button--primary el-button--small"
+              v-show="hasModelOpened"
+              @click="onSetBloom()"
+            >
+              发光效果
+            </button>
+            <button
+              type="button"
+              class="el-button el-button--primary el-button--small"
+              v-show="hasModelOpened"
+              @click="onSetMark()"
+            >
+              加个标签
             </button>
           </slot>
         </div>
@@ -52,6 +76,7 @@ export default {
       //打开空模型，稍后再加载不同样式的。
       modelName: "null",
       isCompont: true,
+      hasModelOpened: false,
       //移动窗体的属性
       title: "常规示例操作",
       show: true, //是否显示
@@ -102,11 +127,56 @@ export default {
     onSetWhite() {
       var params = qmodel.get_option();
       params.autotransp = true;
-      params.transpvalue = 0.5;
+      params.transpvalue = 0;
       params.type = 0;
-      qmodel.open_other_model("test.rvt", params);
+      var _this = this;
+      //该参数可以上模型在加载时，全部换成统一的材质，实现大量的合批提效。在运维模型以透明模型为主的场景中，可以先这样设置，避免加载过多的贴图纹理。
+      qmodel.open_other_model("test.rvt", params).then((e) => {
+        _this.onModelLoaded();
+      });
     },
-
+    onModelLoaded() {
+      qmodel.set_background(0x110001);
+      this.hasModelOpened = true;
+      qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {
+        if (markId == "e9435c0f-743a-4308-b42f-c037b84356fd") {
+          console.log("已经绑定了的设备，弹出自己期望显示的业务");
+          alert("想要做点什么？");
+        } else if (markId == "70d02fa1-695c-43a7-af62-f2167703a44c") {
+          alert("你点了一棵树的标签，想要做点什么？");
+        }
+      });
+    },
+    onSetTransparent() {
+      qmodel.set_light(0xffffff, 1); //调亮一点
+      qmodel.set_all_comps_transparency(0.4);
+    },
+    onSetBloom() {
+      qmodel.set_bloom_open();
+      qmodel.set_bloom(
+        ["*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"],
+        0xff0000
+      );
+      qmodel.set_bloom(
+        ["*1199^0^ae8b4e75-e47d-473a-8255-a4634e701f79-000e7247"],
+        0x00ff22
+      );
+      //发光的效果，跟光源强度、发光颜色都有关。需要自己多试找到更好的组合。
+      qmodel.set_bloom_param({
+        bloomStrength: 2,
+        bloomThreshold: 0.1,
+        bloomRadius: 1,
+      });
+    },
+    onSetMark() {
+      qmodel.set_mark(
+        '[{"rid":"*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a","position":[18.0522259116305,2.9229183662912277,26.86281980702161],"pngNum":12,"markId":"e9435c0f-743a-4308-b42f-c037b84356fd","type":1}]'
+      );
+      qmodel.set_mark(
+        '{"rid":"*1199^0^ae8b4e75-e47d-473a-8255-a4634e701f79-000e7247","position":[-21.294466707863336,31.808514314042142,31.063299689029407],"pngNum":6,"markId":"70d02fa1-695c-43a7-af62-f2167703a44c","type":1}',
+        "这是一棵树"
+      );
+    },
     // 关闭编辑、增加弹出框
     closeDialog() {},
     //控制打开关闭

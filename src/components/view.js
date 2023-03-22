@@ -1185,6 +1185,32 @@ var QMViewer = function (qmodel, _hasGis) {
     this.getUrlParam = getUrlParam;
 
     function initSettingDemo() {
+
+        qmodel.set_mouseclick_call(function (event) {
+            if (event.button != 2) return;
+            if (contextMenuCreater.enableMenu == false) return;
+            if (contextMenuCreater) contextMenuCreater.prepareMenu();
+            var context = document.getElementById("context");
+            if (!context)
+                return;
+            context.style.display = "block";
+
+            var x = event.clientX;
+
+            var y = event.clientY;
+            if (scope.qmodeldvr) {
+                x = x - scope.qmodeldvr.left;
+                y = y - scope.qmodeldvr.top;
+            }
+
+            var w = window.innerWidth;
+            var h = window.innerHeight;
+
+            context.style.left = Math.min(w - 202, x) + 5 + "px";
+            context.style.top = Math.min(h - 230, y) + 5 + "px";;
+
+        });
+
         document.getElementById('property-set1').onclick = function () {
             this.classList.add('qm-checked');
             document.getElementById('property-set2').classList.remove('qm-checked');
@@ -1479,7 +1505,6 @@ var QMViewer = function (qmodel, _hasGis) {
         if (_version)
             qmParams.version = _version;
         buildContextMenu();
-        qmodel.contextMenuCreater = contextMenuCreater;
         //netOption 非离线版本不可为空，离线版本不需要
 
         //页面初始化
@@ -1506,6 +1531,7 @@ var QMViewer = function (qmodel, _hasGis) {
         });
 
     };
+    //旧接口保留。新接口分离开页面设置和模型画布设置。为updateClientRects_div和updateClientRects_canvas
     this.updateClientRects = function (rect, force = true) {
         console.log('resize');
         var qmodeldvr = getRenderRects();
@@ -1517,10 +1543,31 @@ var QMViewer = function (qmodel, _hasGis) {
         modeldiv.style.top = r.top + 'px';
         document.getElementById('canvasmain').style.height = r.height;
         document.getElementById('canvasmain').style.width = r.width;
-
+        this.qmodeldvr = r;
         if (force) {
             qmodel.set_clientrects(qmodeldvr.left, qmodeldvr.top, qmodeldvr.width, qmodeldvr.height);
         }
     };
+    this.updateClientRects_canvas = function (rect) {
+        var qmodeldvr = rect ? rect : getRenderRects();
+        qmodel.set_clientrects(qmodeldvr.left, qmodeldvr.top, qmodeldvr.width, qmodeldvr.height);
+
+    };
+
+    this.updateClientRects_div = function (rect) {
+        var r = rect ? rect : getRenderRects();
+        var modeldiv = document.getElementById('qmodel-div');
+        modeldiv.style.height = r.height + 'px';
+        modeldiv.style.width = r.width + 'px';
+        modeldiv.style.left = r.left + 'px';
+        modeldiv.style.top = r.top + 'px';
+        document.getElementById('canvasmain').style.height = r.height;
+        document.getElementById('canvasmain').style.width = r.width;
+        this.qmodeldvr = r;
+    };
+    var themeDemoType = localStorage.getItem("qmodel-theme");
+    if (themeDemoType)
+        setTheme(themeDemoType);
+
 }
 export { QMViewer }

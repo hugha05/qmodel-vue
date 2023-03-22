@@ -105,9 +105,17 @@ export default {
             {
               menuid: 86,
               icon: "icon-cat-skuQuery",
-              menuname: "示例4-特殊效果",
+              menuname: "示例5-特殊效果",
               hasThird: "N",
               url: "demo/Demo5",
+              menus: null,
+            },
+            {
+              menuid: 87,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例6-施工常用",
+              hasThird: "N",
+              url: "demo/Demo6",
               menus: null,
             },
             {

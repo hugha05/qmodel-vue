@@ -78,7 +78,7 @@ export default {
       isCompont: true,
       hasModelOpened: false,
       //移动窗体的属性
-      title: "常规示例操作",
+      title: "运维常用接口",
       show: true, //是否显示
       x: 300, //left:x
       y: 60, //top:y

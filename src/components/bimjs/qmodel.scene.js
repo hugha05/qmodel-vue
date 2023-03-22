@@ -24,7 +24,7 @@ var qmodelSceneOption = {
     //以下是默认的环境设置参数
     version: 2,
     color: '-1', //背景色。RGB,格式举例：'#404048'，也可以输入-1,默认渐变色
-    openLog: false, //是否允许qmodel插件在控制台输出调试日志
+    openLog: true, //是否允许qmodel插件在控制台输出调试日志.不想要日志可以关掉。但是在写脚本时，有日志会更加好用。
     autotransp: false, //全部透明,白模效果
     transpvalue: 0.6, //全部透明度
     shininess: 80, //反光材质的反光度

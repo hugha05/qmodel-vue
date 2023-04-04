@@ -9,7 +9,7 @@ var qmodelSceneOption = {
     opMeasure: true, //显示工具栏的测量
     opClip: true, //显示工具栏的剖切
     opWalk: true, //显示工具栏的漫游
-    opMap: false, //显示工具栏的小地图,有点问题，暂时屏蔽
+    opMap: true, //显示工具栏的小地图,有点问题，暂时屏蔽
     opMark: true, //显示工具栏的标记
     opMark2D: true, //显示工具栏的2D标记
     opMark3D: true, //显示工具栏的3D标记

@@ -11,6 +11,7 @@ import Demo4 from '@/views/demo/demo4';
 import Demo5 from '@/views/demo/demo5';
 import Demo6 from '@/views/demo/demo6';
 import DemoCesium from '@/views/demo/DemoCesium';
+import DemoGltf from '@/views/demo/DemoGltf';
 // 首页
 import index from '@/views/index';
 /**
@@ -117,6 +118,13 @@ export default new Router({
             path: '/demo/Demo6',
             name: '示例6-施工常用',
             component: Demo6,
+            meta: {
+                requireAuth: true
+            }
+        }, {
+            path: '/demo/DemoGltf',
+            name: '示例7-加载GLTF',
+            component: DemoGltf,
             meta: {
                 requireAuth: true
             }

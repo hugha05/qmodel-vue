@@ -218,7 +218,11 @@
             </div>
           </div>
         </div>
-        <div class="qm-panel-container qm-scroll-bar" id="divBfTree"></div>
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divBfTree"
+          style="max-height: 700px"
+        ></div>
         <div
           class="qm-panel-container qm-scroll-bar"
           style="display: none"

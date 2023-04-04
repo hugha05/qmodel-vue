@@ -119,6 +119,14 @@ export default {
               menus: null,
             },
             {
+              menuid: 88,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例7-GLTF模型",
+              hasThird: "N",
+              url: "demo/DemoGLTF",
+              menus: null,
+            },
+            {
               menuid: 2,
               icon: "icon-cat-skuQuery",
               menuname: "更新说明",

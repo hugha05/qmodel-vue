@@ -328,8 +328,8 @@ var QMViewer = function (qmodel, _hasGis) {
             return this;
 
         };
-        dopreventScroll(document.querySelectorAll("#divProperty"));
-        dopreventScroll(document.querySelectorAll("#divBfTree"));
+        //  dopreventScroll(document.querySelectorAll("#divProperty"));
+        //   dopreventScroll(document.querySelectorAll("#divBfTree"));
 
         // $("#axial-progress").preventScroll();
         //   dopreventScroll(document.querySelectorAll("#axial-progress"));
@@ -516,8 +516,8 @@ var QMViewer = function (qmodel, _hasGis) {
             image.onload = function () {
                 var canvas = document.createElement('canvas'),
                     context = canvas.getContext('2d'),
-                    beforeWidth = width,
-                    beforeHeight = height;
+                    beforeWidth = 0,
+                    beforeHeight = 0;
                 canvas.width = targetWidth;
                 canvas.height = targetHeight;
                 context.drawImage(image, 0, 0, beforeWidth, beforeHeight, 0, 0, targetWidth, targetHeight);

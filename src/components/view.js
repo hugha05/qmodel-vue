@@ -89,7 +89,7 @@ var QMViewer = function (qmodel, _hasGis) {
     function doForGis() {
         if (!hasGis) return;
         hideDiv("divTree");
-        hideDiv("qmodel_tree_btn");
+        hideDiv("qmodel_model_btn");
         hideDiv("property-panel");
         hideDiv("qrcode1");
         var fff = function (b) {
@@ -136,7 +136,7 @@ var QMViewer = function (qmodel, _hasGis) {
         else
             hideDiv("qmodel_tree_btn");
 
-        if (qmParams.opModelSelect)
+        if (qmParams.opModelSelect && !hasGis)
             showdiv("qmodel_model_btn");
         else
             hideDiv("qmodel_model_btn");

@@ -72,9 +72,14 @@ export default {
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);
         console.log(cmps);
+        qmodel.get_cmp_property_then(cmps.cmpid).then((e) => {
+          console.log(e);
+        });
       });
       //多合并一个模型吧，看看效果，随便找的
-      qmodel.append_models(["综合体1号（土建）.rvt"]);
+      qmodel.append_models(["综合体1号（土建）.rvt"]).then((e) => {
+        console.log("模型加载完成");
+      });
     },
 
     // 关闭编辑、增加弹出框

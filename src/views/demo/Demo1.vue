@@ -76,6 +76,13 @@
             >
               插入自定义标签
             </button>
+            <button
+              type="button"
+              class="el-button el-button--primary el-button--small"
+              @click="onMove()"
+            >
+              标签随灯往上移
+            </button>
           </slot>
         </div>
       </div>
@@ -222,6 +229,17 @@ export default {
     onClearMark() {
       qmodel.remove_all_marks();
     },
+    onMove() {
+      var start = { x: 6, y: -1, z: 32 };
+      //start可以不传，表示在原始的位置出发。这个位置可以通过鼠标点击获取一个大概，相对原点的距离单位是英尺
+      qmodel.set_animation(
+        start,
+        { x: 7.087450814375089, y: -0.6730530261993408, z: 45 },
+        5,
+        false,
+        "*351^0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb"
+      );
+    },
 
     onlookat() {
       qmodel.lookat_comp("0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb");
@@ -259,6 +277,7 @@ export default {
           z: 0.08202099800110219,
         },
       });
+      var testMarkMove = "*351^0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb";
       markInfos.forEach((p) => {
         var dom = document.createElement("div");
 
@@ -276,8 +295,8 @@ export default {
           '</div><div class="Icon"></div></div>';
         document.getElementById("qmviewer_container").appendChild(dom);
         domMap.set(p.id, dom);
-
-        var e = qmodel.add_dom_mark(p.id, p.position);
+        var e = qmodel.add_dom_mark(p.id, p.position, testMarkMove);
+        testMarkMove = null;
         var d = domMap.get(p.id);
         d.style.left = e.x + "px";
         d.style.top = e.y + "px";

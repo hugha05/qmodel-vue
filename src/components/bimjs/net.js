@@ -65,11 +65,7 @@ var _ajax = (options) => {
         }
     if (opt.progressevn)
         xhr.upload.addEventListener('progress', opt.progressevn);
-    if (opt.headers) {
-        for (let i in opt.headers) {
-            xml.setRequestHeader(i, opt.headers[i]);
-        }
-    }
+
     if (opt.url) {
         let url = opt.url;
 
@@ -77,12 +73,22 @@ var _ajax = (options) => {
             if (arr.length > 0)
                 url = url + '?' + arr.join('&');
             xml.open('GET', url, true);
+            if (opt.headers) {
+                for (let i in opt.headers) {
+                    xml.setRequestHeader(i, opt.headers[i]);
+                }
+            }
             if (opt.token)
                 xml.setRequestHeader('Authorization', opt.token);
             xml.send();
         } else {
             xml.open(opt.type.toUpperCase(), url, true); //默认true异步
             xml.setRequestHeader('Content-Type', opt.contentType);
+            if (opt.headers) {
+                for (let i in opt.headers) {
+                    xml.setRequestHeader(i, opt.headers[i]);
+                }
+            }
             if (opt.token)
                 xml.setRequestHeader('Authorization', opt.token);
             if (jsonParam)
@@ -93,6 +99,75 @@ var _ajax = (options) => {
 
         let qcall = 0;
         xml.onreadystatechange = function() {
+            let res;
+            if (xml.status === 200 || xml.status === 201 || xml.status === 304) {
+                qcall++;
+                if (xml.readyState >= 4 && opt.success && opt.success instanceof Function) {
+                    if (xml.response) {
+                        res = JSON.parse(xml.response);
+                        opt.success.call(xml, res);
+                    } else {
+                        res = '';
+                        if (qcall == 2)
+                            opt.success.call(xml, res);
+                    }
+                }
+
+            } else {
+                if (opt.error && opt.error instanceof Function) {
+                    const errMessage = { //错误的处理
+                        errStatus: xml.status,
+                        errMsg: xml.statusText
+                    }
+                    opt.error.call(xml, errMessage)
+                }
+
+            }
+
+        }
+    }
+
+}
+var _ajaxfile = (options) => {
+    var opt = {
+        url: '',
+        type: 'post',
+        data: {},
+        success: function () { },
+        error: function () { },
+        token: null,
+        contentType: 'multipart/form-data',
+        headers: null,
+        progressevn: null
+    };
+    opt = Object.assign({}, opt, options);
+
+    let xml = XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+
+    let data = opt.data;
+
+    if (opt.progressevn)
+        xhr.upload.addEventListener('progress', opt.progressevn);
+
+    if (opt.url) {
+        let url = opt.url;
+
+
+        xml.open(opt.type.toUpperCase(), url, true); //默认true异步
+        // xml.setRequestHeader('Content-Type', opt.contentType);
+        if (opt.headers) {
+            for (let i in opt.headers) {
+                xml.setRequestHeader(i, opt.headers[i]);
+            }
+        }
+        xml.send(data);
+
+        //xml.send(data);
+
+
+
+        let qcall = 0;
+        xml.onreadystatechange = function () {
             let res;
             if (xml.status === 200 || xml.status === 201 || xml.status === 304) {
                 qcall++;
@@ -1146,7 +1221,7 @@ NetHandle.prototype = {
             headers["name"] = 'file';
             headers["filename"] = file2.filename;
             //  formData.append("token", token);
-            _ajax({
+            _ajaxfile({
                 url: _this.option.FILE_SERVE_URL_UP + fileName + '&needTimeStamp=1',
                 /*接口域名地址*/
                 type: 'post',

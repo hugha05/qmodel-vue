@@ -516,8 +516,8 @@ var QMViewer = function (qmodel, _hasGis) {
             image.onload = function () {
                 var canvas = document.createElement('canvas'),
                     context = canvas.getContext('2d'),
-                    beforeWidth = 0,
-                    beforeHeight = 0;
+                    beforeWidth = originWidth,
+                    beforeHeight = originHeight;
                 canvas.width = targetWidth;
                 canvas.height = targetHeight;
                 context.drawImage(image, 0, 0, beforeWidth, beforeHeight, 0, 0, targetWidth, targetHeight);
@@ -635,6 +635,8 @@ var QMViewer = function (qmodel, _hasGis) {
                 if (!jsons) {
                     tf = initQModelParam();
                     tf.color = tf.backgroundColor;
+                    jsons = JSON.stringify(tf);
+                    localStorage.setItem('QMODEL_SET_V2', jsons);
                 } else
                     tf = JSON.parse(jsons);
                 var a = null;

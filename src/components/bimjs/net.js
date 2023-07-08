@@ -1730,7 +1730,7 @@ NetHandle.prototype = {
         if (!querysize)
             querysize = 500;
         if (!querypage) querypage = 0;
-
+        modelName1 = encodeURIComponent(modelName1);
         var urls = this.option.API_URL + '/pty-saves-byfilename?filename=' + modelName1 + '&size=' + querysize + '&page=' + querypage;
         return new Promise(function(resolve, reject) {
             _ajax({

@@ -32,6 +32,10 @@
     <p>
       1,增加了加载gltf模型（gltf模型的长度单位为须为mm)，参考示例gltf，源码DemoGltf.vue
     </p>
+    <h4>2023.8.4</h4>
+    <p>
+      1,增加了ModelMgr.vue，演示如何上传模型文件，查询文件状态。上传的模型支持在后台转换。
+    </p>
   </div>
 </template>
 

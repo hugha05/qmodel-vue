@@ -65,11 +65,28 @@ export default {
             {
               menuid: 81,
               icon: "li-icon-xiangmuguanli",
+              menuname: "模型列表",
+              hasThird: "N",
+              url: "goods/ModelMgr", //如果你想直接打开某个模型，可以加上url参数后缀，例如：?model=综合体1号（土建）.rvt
+              menus: null,
+            },
+            {
+              menuid: 41,
+              icon: "li-icon-xiangmuguanli",
               menuname: "模型管理",
               hasThird: "N",
               url: "qmodel", //如果你想直接打开某个模型，可以加上url参数后缀，例如：?model=综合体1号（土建）.rvt
               menus: null,
             },
+          ],
+        },
+        {
+          menuid: 2,
+          icon: "li-icon-xiangmuguanli",
+          menuname: "DEMO示例",
+          hasThird: null,
+          url: null,
+          menus: [
             {
               menuid: 82,
               icon: "icon-cat-skuQuery",

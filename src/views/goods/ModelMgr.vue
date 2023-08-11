@@ -172,6 +172,9 @@
           <p>
             2、服务器资源有限，仅允许上传500M内存的源文件。目前在测试阶段，请不要重复上传。
           </p>
+          <p>
+            3、本Demo默认账号下所有模型是公开的，注意用您自己注册的账号登录（或改QmodelServer.js配置后上传）。
+          </p>
         </div>
       </el-form>
       <div slot="footer" class="dialog-footer">

@@ -31,9 +31,9 @@ var qmodelSceneOption = {
     openPone: false, //显示反光材质
     showShadow: false, //显示阴影
     skybox: 0, //显示天空盒。0=没有效果。1=大海，2=沙漠，3=天空，4=平原。可以替换page文件夹里面的素材，文件夹格式为:skybox_x,x为数字。GIS模式请设置为0
-    lightlevel: 0.5, //亮度
+    lightlevel: 0.1, //亮度
     opendrlight: true, //打开直射光
-    lightdrlevel: 0.7, //直射光亮度
+    lightdrlevel: 0.8, //直射光亮度
     contrast: 6, //对比度
     lookSpeed: 0.3, //漫游相机旋转速度
     movementSpeed: 70, //漫游前进速度

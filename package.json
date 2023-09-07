@@ -15,6 +15,7 @@
     "element-ui": "^2.3.2",
     "http-proxy-middleware": "^0.18.0",
     "js-md5": "^0.7.3",
+    "mxdraw": "^0.1.182",
     "vue": "^2.7.14",
     "vue-router": "^3.0.1",
     "vuex": "^3.0.1"

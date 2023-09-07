@@ -8,7 +8,7 @@ const IS_DEBUG = 0;
 
 
 var ontToken = null;
-var NetHandle = function (netOption) {
+var NetHandle = function(netOption) {
     this.option = netOption;
     this.CURRENT_PROJECT_ID = null;
     this.CURRENT_MODEL_NAME = null;
@@ -46,8 +46,8 @@ var _ajax = (options) => {
         url: '',
         type: 'get',
         data: {},
-        success: function () { },
-        error: function () { },
+        success: function() {},
+        error: function() {},
         token: null,
         contentType: 'application/json;charset=UTF-8',
         headers: null,
@@ -98,7 +98,7 @@ var _ajax = (options) => {
         }
 
         let qcall = 0;
-        xml.onreadystatechange = function () {
+        xml.onreadystatechange = function() {
             let res;
             if (xml.status === 200 || xml.status === 201 || xml.status === 304) {
                 qcall++;
@@ -133,8 +133,8 @@ var _ajaxfile = (options) => {
         url: '',
         type: 'post',
         data: {},
-        success: function () { },
-        error: function () { },
+        success: function() {},
+        error: function() {},
         token: null,
         contentType: 'multipart/form-data',
         headers: null,
@@ -167,7 +167,7 @@ var _ajaxfile = (options) => {
 
 
         let qcall = 0;
-        xml.onreadystatechange = function () {
+        xml.onreadystatechange = function() {
             let res;
             if (xml.status === 200 || xml.status === 201 || xml.status === 304) {
                 qcall++;
@@ -200,34 +200,34 @@ var _ajaxfile = (options) => {
 
 NetHandle.prototype = {
 
-    get_TOKEN_HEAD: function () {
+    get_TOKEN_HEAD: function() {
         // return { headers: { Authorization: 'Bearer ' + this.WEB_TOKEN, Accept: 'application/json' } };
         return 'Bearer ' + this.WEB_TOKEN;
     },
-    get_VUE_TOKEN_HEAD: function () {
+    get_VUE_TOKEN_HEAD: function() {
         return { headers: { Authorization: 'Bearer ' + this.WEB_TOKEN, Accept: 'application/json' } };
     },
-    get_TOKEN: function () {
+    get_TOKEN: function() {
         // return { headers: { Authorization: 'Bearer ' + this.WEB_TOKEN, Accept: 'application/json' } };
         return this.WEB_TOKEN;
     },
-    clear_TOKEN: function () {
+    clear_TOKEN: function() {
         localStorage.removeItem(ID_TOKEN);
         localStorage.removeItem(USER_ID);
 
         this.WEB_TOKEN = null;
         this.WEB_USER_ID = null;
     },
-    getFileId: function () {
+    getFileId: function() {
         return this.CURRENT_PROJECT_ID;
     },
-    getFileIds: function (modelName) {
+    getFileIds: function(modelName) {
         return this.CURRENT_PROJECT_IDs.get(modelName);
     },
-    getFilePaths: function (modelName) {
+    getFilePaths: function(modelName) {
         return this.option.FILE_SERVE_URL + this.CURRENT_MODEL_PATHs.get(modelName);
     },
-    getFileCode: function (modelName) {
+    getFileCode: function(modelName) {
         var key = this.CURRENT_FILE_CODES.get(modelName);
         if (key)
             return key;
@@ -235,7 +235,7 @@ NetHandle.prototype = {
             return shortmd5(modelName);
     },
 
-    getPdfPath: function (model, files) {
+    getPdfPath: function(model, files) {
         var fa = files.split(',');
         var rs = [];
         var path = this.option.FILE_SERVE_URL2 + model;
@@ -244,18 +244,18 @@ NetHandle.prototype = {
         }
         return rs;
     },
-    getGltfPath2: function (model) {
+    getGltfPath2: function(model) {
         return this.option.FILE_SERVE_URL2 + model;
     },
-    getGltfPath: function (model) {
+    getGltfPath: function(model) {
         return this.option.FILE_SERVE_URL2 + model.substring(0, model.length - 4);
     },
-    getModels: function (count) {
+    getModels: function(count) {
         //this.option.API_URL+'/rvt-files?page=0&size=10000'
         let _this = this;
         count = count ? count : 100;
         var urls = _this.option.API_URL + '/rvt-files-v2?page=0&size=' + count;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 url: urls,
                 type: "GET",
@@ -263,7 +263,7 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //    console.log(result);
                     var list = result;
                     _this.queryModels = new Map();
@@ -276,14 +276,14 @@ NetHandle.prototype = {
                     };
                     resolve(showList);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    translateModel: function (id) {
+    translateModel: function(id) {
         let _this = this;
 
         var obj = _this.queryModels.get(parseInt(id));
@@ -293,7 +293,7 @@ NetHandle.prototype = {
         obj.rvtDocDTOList = [];
 
         var urls = this.option.API_URL + '/rvt-files';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -304,22 +304,22 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    getDwgs: function (count) {
+    getDwgs: function(count) {
         //this.option.API_URL+'/rvt-files?page=0&size=10000'
         let _this = this;
         count = count ? count : 100;
         var urls = _this.option.API_URL + '/dwgfiles?page=0&size=' + count;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: urls,
@@ -328,29 +328,41 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
-                    //    console.log(result);
+                success: function(result) {
+                    console.log(result);
                     var list = result;
                     var showList = [];
                     for (var i = 0; i < list.length; i++) {
+                        if (list[i].mark == 0)
+                            list[i].status = '待转换';
+                        else
                         if (list[i].mark == 1)
-                            showList.push(list[i]);
+                            list[i].status = '已转换';
+                        else
+                            list[i].status = '转换中';
+                        showList.push(list[i]);
                     };
-                    resolve(showList);
+                    var rs = {};
+                    rs.success = true;
+                    rs.data = showList;
+                    resolve(rs);
                 },
-                error: function (xhr, textStatus, errorThrown) {
-                    reject(textStatus);
+                error: function(xhr, textStatus, errorThrown) {
+                    var rs = {};
+                    rs.success = false;
+                    rs.data = textStatus;
+                    reject(rs);
                 }
             });
         });
 
     },
-    getGltfs: function (count) {
+    getGltfs: function(count) {
         //this.option.API_URL+'/rvt-files?page=0&size=10000'
         let _this = this;
         count = count ? count : 100;
         var urls = this.option.API_URL + '/gltffiles?page=0&size=' + count;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -359,7 +371,7 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //     console.log(result);
                     var list = result;
                     var showList = [];
@@ -369,31 +381,31 @@ NetHandle.prototype = {
                     };
                     resolve(showList);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    initByToken: function () {
+    initByToken: function() {
 
         let _this = this;
         localStorage.setItem(ID_TOKEN, _this.WEB_TOKEN);
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: _this.option.API_URL + '/account',
                 type: "GET",
                 contentType: "application/json;charset=UTF-8",
                 token: _this.get_TOKEN_HEAD(),
-                success: function (result) {
+                success: function(result) {
                     localStorage.setItem(USER_ID, result.login);
                     _this.WEB_USER_ID = result.login;
                     localStorage.setItem(TOKEN_TIME, new Date());
                     resolve(_this);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     if (textStatus == 401)
                         alert('token无效');
                     reject(0);
@@ -401,12 +413,12 @@ NetHandle.prototype = {
             });
         });
     },
-    getToken: function (userName, password) {
+    getToken: function(userName, password) {
         let _this = this;
         var _userName = localStorage.getItem(USER_ID);
         if (_userName && userName && (_userName != userName))
             this.clear_TOKEN();
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             if (_this.WEB_TOKEN != null) {
                 if (localStorage.getItem(USER_ID) == null)
                     localStorage.setItem(USER_ID, userName);
@@ -426,7 +438,7 @@ NetHandle.prototype = {
                 contentType: "application/json;charset=UTF-8",
                 //   dataType: "json",
                 data: JSON.stringify(users),
-                success: function (result) {
+                success: function(result) {
                     // console.log(result);
                     localStorage.setItem(ID_TOKEN, result.id_token);
                     _this.WEB_TOKEN = result.id_token;
@@ -435,7 +447,7 @@ NetHandle.prototype = {
                     localStorage.setItem(TOKEN_TIME, new Date());
                     resolve(_this);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     if (textStatus == 401)
                         alert('密码错误。');
                     reject(0);
@@ -443,7 +455,7 @@ NetHandle.prototype = {
             });
         });
     },
-    postFileInfo: function (fileName, filePath, fileSize, user_id, fileid) {
+    postFileInfo: function(fileName, filePath, fileSize, user_id, fileid) {
 
         var data = {
             expType: 1,
@@ -458,7 +470,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/rvt-src-files';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: urls,
@@ -470,19 +482,19 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    uploadFileZip: function (file, event) {
+    uploadFileZip: function(file, event) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             formData.append("file", file);
             formData.append("service", 'App.Passion.UploadFile');
@@ -508,7 +520,7 @@ NetHandle.prototype = {
                 //     xhr.upload.addEventListener('progress', event)
                 //     return xhr;
                 // },
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         resolve(res.result[0]);
@@ -522,9 +534,9 @@ NetHandle.prototype = {
             })
         });
     },
-    uploadFile: function (file, event) {
+    uploadFile: function(file, event) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             formData.append("file", file);
             formData.append("service", 'App.Passion.UploadFile');
@@ -550,13 +562,13 @@ NetHandle.prototype = {
                 //     xhr.upload.addEventListener('progress', event)
                 //     return xhr;
                 // },
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.postFileInfo(res.result[0].fileName, res.result[0].filePath, res.result[0].fileSize,
                             0, res.result[0].id).then(e => {
-                                resolve(1);
-                            })
+                            resolve(1);
+                        })
                     } else {
                         resolve(0);
                     }
@@ -566,7 +578,7 @@ NetHandle.prototype = {
             })
         });
     },
-    postDwgFileInfo: function (fileName, filePath, fileSize, user_id, fileid) {
+    postDwgFileInfo: function(fileName, filePath, fileSize, user_id, fileid) {
 
         var data = {
 
@@ -574,6 +586,7 @@ NetHandle.prototype = {
             filePath: filePath,
             fileSize: fileSize,
             fileId: fileid,
+            mark: 0,
             id: 0,
 
 
@@ -582,7 +595,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/dwgfiles';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: urls,
@@ -594,17 +607,17 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    postGltfFileInfo: function (fileName, filePath, fileSize, user_id, fileid) {
+    postGltfFileInfo: function(fileName, filePath, fileSize, user_id, fileid) {
 
         var data = {
 
@@ -621,7 +634,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/gltffiles';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: urls,
@@ -633,19 +646,19 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    uploadGltfFile: function (file1, event) {
+    uploadGltfFile: function(file1, event) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             formData.append("file1", file1);
             //   formData.append("file2", file2);
@@ -673,13 +686,13 @@ NetHandle.prototype = {
                 //     xhr.upload.addEventListener('progress', event)
                 //     return xhr;
                 // },
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.postGltfFileInfo(res.result[0].fileName, res.result[0].filePath, res.result[0].fileSize, localStorage.getItem(USER_ID),
                             res.result[0].id).then(e => {
-                                resolve(1);
-                            })
+                            resolve(1);
+                        })
                     } else {
                         resolve(0);
                     }
@@ -689,7 +702,7 @@ NetHandle.prototype = {
             })
         });
     },
-    postIfcFileInfo: function (fileName, filePath, fileSize, user_id, fileid) {
+    postIfcFileInfo: function(fileName, filePath, fileSize, user_id, fileid) {
 
         var data = {
             fileName: fileName,
@@ -705,7 +718,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/rvt-files';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -717,19 +730,19 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    uploadIfcFile: function (file1, event) {
+    uploadIfcFile: function(file1, event) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             formData.append("file1", file1);
             //   formData.append("file2", file2);
@@ -757,13 +770,13 @@ NetHandle.prototype = {
                 //     xhr.upload.addEventListener('progress', event)
                 //     return xhr;
                 // },
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.postIfcFileInfo(res.result[0].fileName, res.result[0].filePath, res.result[0].fileSize, localStorage.getItem(USER_ID),
                             res.result[0].id).then(e => {
-                                resolve(1);
-                            })
+                            resolve(1);
+                        })
                     } else {
                         resolve(0);
                     }
@@ -773,9 +786,9 @@ NetHandle.prototype = {
             })
         });
     },
-    uploadDwgFile: function (file, event) {
+    uploadDwgFile: function(file, event) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             formData.append("file", file);
             formData.append("service", 'App.Passion.UploadFile');
@@ -786,7 +799,7 @@ NetHandle.prototype = {
             headers["name"] = 'file';
             headers["filename"] = file.filename;
             //  formData.append("token", token);
-            _ajax({
+            _ajaxfile({
                 url: _this.option.FILE_SERVE_URL_UP + fileName + '&needTimeStamp=2',
                 /*接口域名地址*/
                 type: 'post',
@@ -801,13 +814,13 @@ NetHandle.prototype = {
                 //     xhr.upload.addEventListener('progress', event)
                 //     return xhr;
                 // },
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.postDwgFileInfo(res.result[0].fileName, res.result[0].filePath, res.result[0].fileSize,
                             res.result[0].id).then(e => {
-                                resolve(1);
-                            })
+                            resolve(1);
+                        })
                     } else {
                         resolve(0);
                     }
@@ -817,16 +830,16 @@ NetHandle.prototype = {
             })
         });
     },
-    getMaterial_new: function (pngName) {
+    getMaterial_new: function(pngName) {
         if (IS_DEBUG == 1)
             return this.option.FILE_SERVE_URL2 + '/' + this.WEB_USER_ID + '/' + this.CURRENT_PROJECT_ID + '/' + pngName;
         else
             return this.option.FILE_SERVE_URL + this.CURRENT_MODEL_PATH + '/' + pngName;
     },
-    getMaterials: function (modelName, pngName) {
+    getMaterials: function(modelName, pngName) {
         return this.option.FILE_SERVE_URL + this.CURRENT_MODEL_PATHs.get(modelName) + '/' + pngName;
     },
-    getPty: function (docId, uniqueId) {
+    getPty: function(docId, uniqueId) {
         var data = {
             docId: docId,
             fileId: this.CURRENT_PROJECT_ID,
@@ -834,7 +847,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/pty-saves-getone';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 // //cache: false,
                 url: urls,
@@ -846,18 +859,18 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(result.prmgs);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    getPtys: function (modelId, docId, uniqueId) {
+    getPtys: function(modelId, docId, uniqueId) {
         var data = {
             docId: docId,
             fileId: modelId ? modelId : this.CURRENT_MODEL_ID,
@@ -865,7 +878,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/pty-saves-getone';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -877,18 +890,18 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(result.prmgs);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    getFamilyType: function () {
+    getFamilyType: function() {
         var data = {
             docId: 0,
             fileId: this.CURRENT_PROJECT_ID,
@@ -896,7 +909,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/pty-saves-getone';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -908,7 +921,7 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     var familyTypes = [];
                     var curType = null;
                     var prmgs = JSON.parse(result.prmgs);
@@ -934,24 +947,24 @@ NetHandle.prototype = {
                     }
                     resolve(familyTypes);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    getAllRvtModel: function (page, size) {
+    getAllRvtModel: function(page, size) {
         var rs = {};
         var _this = this;
 
         var urls = this.option.API_URL + "/rvt-files?page=" + page + "&size=" + size;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 url: urls,
                 type: "GET",
                 token: _this.get_TOKEN_HEAD(),
-                success: function (result) {
+                success: function(result) {
                     rs.rvtCount = result.length;
                     rs.fileSize = 0;
                     rs.activeRvt = 0;
@@ -966,34 +979,34 @@ NetHandle.prototype = {
                     rs.fileSize = rs.fileSize.toFixed(2);
                     resolve(rs);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getAllSrcModel: function (page, size) {
+    getAllSrcModel: function(page, size) {
         var rs = {};
         var _this = this;
 
         var urls = this.option.API_URL + "/rvt-src-files?page=" + page + "&size=" + size;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 url: urls,
                 type: "GET",
                 token: _this.get_TOKEN_HEAD(),
-                success: function (result) {
+                success: function(result) {
                     rs.rvtCount = result.length;
                     rs.allitems = result;
                     resolve(rs);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getAllModels: function (page, size) {
+    getAllModels: function(page, size) {
         let _this = this;
         var items = [];
         var res = {
@@ -1002,13 +1015,12 @@ NetHandle.prototype = {
             count: 0
         }
         page--;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _this.getAllRvtModel(page, size).then(rs1 => {
                 _this.getAllSrcModel(page, size).then(rs2 => {
                     rs2.allitems.forEach((element) => {
                         element.xtype = 1;
-                        if (element.isDelete == "1" || element.isDelete == "10") {
-                        } else if (element.isDelete == "-1") {
+                        if (element.isDelete == "1" || element.isDelete == "10") {} else if (element.isDelete == "-1") {
                             var b = element;
 
                             b.status = "转换中";
@@ -1024,8 +1036,7 @@ NetHandle.prototype = {
                     });
 
                     rs1.allitems.forEach((element) => {
-                        if (element.isDelete == 1 && type == 1) {
-                        } else {
+                        if (element.isDelete == 1 && type == 1) {} else {
                             element.xtype = 2;
                             var b = element;
                             b.url = "../../../viewer/index.html?model=" + b.fileName;
@@ -1033,6 +1044,8 @@ NetHandle.prototype = {
                             if (element.ex1 == "1") b.status = "已完成";
                             else if (element.ex1 == "try") b.status = "重试中";
                             else if (element.ex1 == "-1") b.status = "转换失败";
+                            else if (element.ex1 == "2") b.status = "打包中";
+                            else if (element.ex1 == "3") b.status = "已打包";
                             else b.status = "转换中";
                             b.fileSize = (b.fileSize / 1024 / 1024).toFixed(2);
                             items.push(b);
@@ -1046,30 +1059,30 @@ NetHandle.prototype = {
             });
         });
     },
-    deleteModelMgr: function (id, curtype) {
+    deleteModelMgr: function(id, curtype) {
         let _this = this;
         var url = this.option.API_URL + "/rvt-files/" + id;
         if (curtype == 1)
             url = this.option.API_URL + "/rvt-src-files/" + id;
 
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
                 type: "DELETE",
                 token: _this.get_TOKEN_HEAD(),
                 contentType: "application/json;charset=UTF-8",
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getModel: function (modelName) {
+    getModel: function(modelName) {
         let _this = this;
         this.CURRENT_PROJECT_IDs = new Map();
         this.CURRENT_MODEL_IDs = new Map();
@@ -1080,7 +1093,7 @@ NetHandle.prototype = {
 
 
         var urls = this.option.API_URL + '/rvt-files-byname/' + newstr;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1089,7 +1102,7 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //    console.log(result);
                     _this.CURRENT_PROJECT_ID = result.fileId;
                     _this.CURRENT_MODEL_NAME = modelName;
@@ -1104,20 +1117,20 @@ NetHandle.prototype = {
                     _this.CURRENT_FILE_CODES.set(modelName, result.fileCode);
                     resolve(_this.option.FILE_SERVE_URL + result.filePath);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getScene: function () {
+    getScene: function() {
         if (this.SCENE_PARAM) {
             var tf = JSON.parse(this.SCENE_PARAM);
             return tf;
         } else
             return null;
     },
-    saveScene: function (scenejson) {
+    saveScene: function(scenejson) {
         if (!this.CURRENT_MODEL_NAME) return null;
         var data = {
             fileName: this.CURRENT_MODEL_NAME,
@@ -1127,7 +1140,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/rvt-files-scene';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1139,17 +1152,17 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    deleteModel: function (modelName) {
+    deleteModel: function(modelName) {
         let _this = this;
         if (modelName == _this.CURRENT_MODEL_NAME) return false;
         if (!_this.CURRENT_PROJECT_IDs.has(modelName)) return false;
@@ -1159,10 +1172,10 @@ NetHandle.prototype = {
         _this.CURRENT_FILE_CODES.delete(modelName);
         return true;
     },
-    checkModelReAppend: function (modelName) {
+    checkModelReAppend: function(modelName) {
         return this.CURRENT_PROJECT_IDs.has(modelName);
     },
-    getModelAppend: function (modelName) {
+    getModelAppend: function(modelName) {
         let _this = this;
 
         var reg = new RegExp('#', "g")
@@ -1170,7 +1183,7 @@ NetHandle.prototype = {
 
 
         var urls = this.option.API_URL + '/rvt-files-byname/' + newstr;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1179,7 +1192,7 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     if (result.ex1 == "1") {
                         _this.CURRENT_PROJECT_IDs.set(modelName, result.fileId);
                         _this.CURRENT_MODEL_IDs.set(modelName, _this.WEB_USER_ID + '->' + modelName);
@@ -1189,13 +1202,13 @@ NetHandle.prototype = {
                     }
                     resolve(_this.option.FILE_SERVE_URL + result.filePath);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    saveSche: function (aName, aDate) {
+    saveSche: function(aName, aDate) {
         var data = {
             actPlanDate: aDate,
             actfinishDate: aDate,
@@ -1207,7 +1220,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/task-mgrs';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1219,21 +1232,21 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getSche: function () {
+    getSche: function() {
         let _this = this;
         var urls = this.option.API_URL + '/task-mgrs-by-fileid?fileid=' + this.CURRENT_MODEL_ID;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1242,20 +1255,20 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //  console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    DelSche: function (id) {
+    DelSche: function(id) {
         let _this = this;
         var urls = this.option.API_URL + '/task-mgrs/' + id;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1264,18 +1277,18 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    BangdingSche: function (aid, arr) {
+    BangdingSche: function(aid, arr) {
         var data = [];
         arr.forEach(element => {
             data.push({
@@ -1287,7 +1300,7 @@ NetHandle.prototype = {
         });
         let _this = this;
         var urls = this.option.API_URL + '/task-and-comps-group';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1299,21 +1312,21 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getBangdingSche: function (id) {
+    getBangdingSche: function(id) {
         let _this = this;
         var urls = this.option.API_URL + '/task-and-comps-group?taskId=' + id;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1322,19 +1335,19 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    saveViewAndImg: function (aName, vinfo, markinfo, blob) {
+    saveViewAndImg: function(aName, vinfo, markinfo, blob) {
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             let jpg1 = `${new Date().getTime()}.jpg`;
             let file2 = new File([blob], jpg1, { type: 'image/jpg' });
@@ -1358,7 +1371,7 @@ NetHandle.prototype = {
                 // contentType: false,
                 // processData: false,
                 headers: headers,
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.saveView(aName, vinfo, markinfo, res.result[0].filePath).then(e => {
@@ -1373,7 +1386,7 @@ NetHandle.prototype = {
             })
         });
     },
-    saveView: function (aName, vinfo, markinfo, _imageFilePath) {
+    saveView: function(aName, vinfo, markinfo, _imageFilePath) {
         var data = {
             fileId: this.CURRENT_MODEL_ID,
             viewName: aName,
@@ -1385,7 +1398,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/rvt-views';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1397,25 +1410,25 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     console.log(result.id);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getView: function (modelId) {
+    getView: function(modelId) {
         let _this = this;
         if (modelId)
             modelId = _this.WEB_USER_ID + '->' + modelId;
         else
             modelId = this.CURRENT_MODEL_ID;
         var urls = this.option.API_URL + '/rvt-views-byfileid?fileid=' + modelId;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1424,28 +1437,28 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     result = result.reverse().slice(0, 10);
                     // console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getImg_v2: function (path) {
+    getImg_v2: function(path) {
         return this.option.FILE_SERVE_URL + path;
     },
-    getImg: function (modelId) {
+    getImg: function(modelId) {
         let _this = this;
         if (modelId)
             modelId = _this.WEB_USER_ID + '->' + modelId;
         else
             modelId = this.CURRENT_MODEL_ID;
         var urls = this.option.API_URL + '/rvt-firstviews-byfileid?fileid=' + modelId;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1454,23 +1467,23 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //    console.log(result);
                     if (result !== '0')
                         result = _this.option.FILE_SERVE_URL + result;
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getQmodelMaterials: function () {
+    getQmodelMaterials: function() {
         let _this = this;
 
         var urls = this.option.API_URL + '/materials';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1479,20 +1492,20 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
 
                     for (var i = 0; i < result.length; i++)
                         result[i].filePath = _this.option.FILE_SERVE_URL + result[i].filePath;
                     //   console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getDefaultView: function (modelId) {
+    getDefaultView: function(modelId) {
         let _this = this;
         if (modelId)
             modelId = _this.WEB_USER_ID + '->' + modelId;
@@ -1500,7 +1513,7 @@ NetHandle.prototype = {
             modelId = this.CURRENT_MODEL_ID;
         modelId = encodeURI(modelId);
         var urls = this.option.API_URL + '/rvt-defaultviews-byfileid?fileid=' + modelId;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1509,23 +1522,23 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     if (result) {
                         //     console.log(result);
                         resolve(result);
                     } else
                         reject(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getViewById: function (mid) {
+    getViewById: function(mid) {
         let _this = this;
         var urls = this.option.API_URL + '/rvt-views/' + mid;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1534,19 +1547,19 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    DelView: function (id) {
+    DelView: function(id) {
         let _this = this;
         var urls = this.option.API_URL + '/rvt-views/' + id;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1556,18 +1569,18 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    saveExtModel: function (id, eid, name, transform, vinfo, markinfo) {
+    saveExtModel: function(id, eid, name, transform, vinfo, markinfo) {
         var data = {
             equipmentId: eid,
             equipmentName: name,
@@ -1581,7 +1594,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/equipment-comps';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1593,22 +1606,22 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     console.log(result.id);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getExtModel: function () {
+    getExtModel: function() {
         let _this = this;
         var modelId = this.CURRENT_MODEL_ID;
         var urls = this.option.API_URL + '/equipment-comps-byfileid?fileId=' + modelId;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1617,17 +1630,17 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    setExtModelColor: function (id, color) {
+    setExtModelColor: function(id, color) {
         var data = {
             equipmentId: 0,
             equipmentName: "",
@@ -1641,7 +1654,7 @@ NetHandle.prototype = {
         };
         let _this = this;
         var urls = this.option.API_URL + '/equipment-comps-color';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1653,20 +1666,20 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     console.log(result.id);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
     },
-    delExtModel: function (id) {
+    delExtModel: function(id) {
         let _this = this;
         var urls = this.option.API_URL + '/equipment-comps/' + id;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1676,11 +1689,11 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     //   console.log(result);
                     resolve(1);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
@@ -1690,7 +1703,7 @@ NetHandle.prototype = {
     saveEquipmentFile(name, geometry) {
 
         var _this = this;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             var formData = new FormData();
             let jpg1 = `${new Date().getTime()}.json`;
             var blob = new Blob([geometry], { type: "text/plain;charset=utf-8" });
@@ -1716,7 +1729,7 @@ NetHandle.prototype = {
                 // processData: false,
                 token: _this.get_TOKEN_HEAD(),
                 headers: headers,
-                success: function (res) {
+                success: function(res) {
                     console.log(res);
                     if (res.status == "success") {
                         _this.saveEquipment(name, res.result[0].filePath).then(e => {
@@ -1731,7 +1744,7 @@ NetHandle.prototype = {
             })
         });
     },
-    saveEquipment: function (aName, _imageFilePath) {
+    saveEquipment: function(aName, _imageFilePath) {
         var data = {
             fileId: this.CURRENT_MODEL_ID,
             userId: this.WEB_USER_ID,
@@ -1745,7 +1758,7 @@ NetHandle.prototype = {
         let _this = this;
 
         var urls = this.option.API_URL + '/equipments';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1757,18 +1770,18 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     console.log(result.id);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
         });
 
     },
-    getCmpPtyByElement: function (elementId, modelName) {
+    getCmpPtyByElement: function(elementId, modelName) {
         let _this = this;
 
         var modelId = this.CURRENT_PROJECT_ID;
@@ -1776,26 +1789,26 @@ NetHandle.prototype = {
             modelId = this.CURRENT_MODEL_IDs.get(modelName);
 
         var urls = this.option.API_URL + '/pty-saves-fileid-and-elementId?fileid=' + modelId + '&elementId=' + elementId;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 cache: false,
                 url: urls,
                 type: "GET",
                 token: _this.get_TOKEN_HEAD(),
-                success: function (result) {
+                success: function(result) {
                     if (result) {
                         //      console.log(result);
                         resolve(result);
                     } else
                         reject(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getCmpPtyPrm: function (param, value, modelName) {
+    getCmpPtyPrm: function(param, value, modelName) {
         let _this = this;
 
         var modelId = this.CURRENT_PROJECT_ID;
@@ -1803,27 +1816,27 @@ NetHandle.prototype = {
             modelId = this.CURRENT_MODEL_IDs.get(modelName);
 
         var urls = this.option.API_URL + '/pty-saves-query-param?fileId=' + modelId + '&param=' + param + '&value=' + value;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 cache: false,
                 url: urls,
                 type: "GET",
                 //  headers: _this.get_TOKEN_HEAD(),
                 token: _this.get_TOKEN_HEAD(),
-                success: function (result) {
+                success: function(result) {
                     if (result) {
                         //      console.log(result);
                         resolve(result);
                     } else
                         reject(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getCmpPty: function (uniqueIds, param, modelName) {
+    getCmpPty: function(uniqueIds, param, modelName) {
         let _this = this;
 
         var modelId = this.CURRENT_PROJECT_ID;
@@ -1831,7 +1844,7 @@ NetHandle.prototype = {
             modelId = this.CURRENT_MODEL_IDs.get(modelName);
 
         var urls = this.option.API_URL + '/pty-saves-query?fileId=' + modelId + '&param=' + param + '&uniqueIds=' + encodeURI(uniqueIds) + '&value=0';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1840,20 +1853,20 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     if (result) {
                         //      console.log(result);
                         resolve(result);
                     } else
                         reject(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getAllPty: function (querysize, querypage, modelName) {
+    getAllPty: function(querysize, querypage, modelName) {
         let _this = this;
         var modelName1 = modelName ? modelName : this.CURRENT_MODEL_NAME;
         if (!querysize)
@@ -1861,7 +1874,7 @@ NetHandle.prototype = {
         if (!querypage) querypage = 0;
 
         var urls = this.option.API_URL + '/pty-saves-byfilename?filename=' + modelName1 + '&size=' + querysize + '&page=' + querypage;
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1870,41 +1883,41 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     if (result) {
                         //      console.log(result);
                         resolve(result);
                     } else
                         reject(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
     },
-    getServerKey: function () {
+    getServerKey: function() {
         let _this = this;
         var urls = this.option.API_URL + '/um';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
                 type: "GET",
-                success: function (result) {
+                success: function(result) {
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    chkLicense: function () {
+    chkLicense: function() {
         let _this = this;
         var urls = this.option.API_URL + '/authorize_chk';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1912,17 +1925,17 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(textStatus);
                 }
             });
         });
 
     },
-    updateLicense: function (userName, key) {
+    updateLicense: function(userName, key) {
         let _this = this;
         var data = {
             id: 0,
@@ -1932,7 +1945,7 @@ NetHandle.prototype = {
         };
 
         var urls = this.option.API_URL + '/authorize-logs';
-        return new Promise(function (resolve, reject) {
+        return new Promise(function(resolve, reject) {
             _ajax({
                 //cache: false,
                 url: urls,
@@ -1942,11 +1955,11 @@ NetHandle.prototype = {
                 // beforeSend: function(xhr) {
                 //     xhr.setRequestHeader('Authorization', _this.get_TOKEN_HEAD());
                 // },
-                success: function (result) {
+                success: function(result) {
                     console.log(result);
                     resolve(result);
                 },
-                error: function (xhr, textStatus, errorThrown) {
+                error: function(xhr, textStatus, errorThrown) {
                     reject(0);
                 }
             });
@@ -2010,9 +2023,9 @@ function shortmd5(a) {
     function l(a) {
         for (var b, c = a.length, d = c + 8, e = (d - d % 64) / 64, f = 16 * (e + 1), g = new Array(f - 1), h = 0, i = 0; c > i;)
             b = (i - i % 4) / 4,
-                h = i % 4 * 8,
-                g[b] = g[b] | a.charCodeAt(i) << h,
-                i++;
+            h = i % 4 * 8,
+            g[b] = g[b] | a.charCodeAt(i) << h,
+            i++;
         return b = (i - i % 4) / 4,
             h = i % 4 * 8,
             g[b] = g[b] | 128 << h,
@@ -2026,8 +2039,8 @@ function shortmd5(a) {
             e = "";
         for (c = 0; 3 >= c; c++)
             b = a >>> 8 * c & 255,
-                e = "0" + b.toString(16),
-                d += e.substr(e.length - 2, 2);
+            e = "0" + b.toString(16),
+            d += e.substr(e.length - 2, 2);
         return d
     }
 
@@ -2037,8 +2050,8 @@ function shortmd5(a) {
             var d = a.charCodeAt(c);
             128 > d ? b += String.fromCharCode(d) : d > 127 && 2048 > d ? (b += String.fromCharCode(d >> 6 | 192),
                 b += String.fromCharCode(63 & d | 128)) : (b += String.fromCharCode(d >> 12 | 224),
-                    b += String.fromCharCode(d >> 6 & 63 | 128),
-                    b += String.fromCharCode(63 & d | 128))
+                b += String.fromCharCode(d >> 6 & 63 | 128),
+                b += String.fromCharCode(63 & d | 128))
         }
         return b
     }
@@ -2068,77 +2081,77 @@ function shortmd5(a) {
         w = 271733878,
         o = 0; o < x.length; o += 16)
         p = t,
-            q = u,
-            r = v,
-            s = w,
-            t = h(t, u, v, w, x[o + 0], y, 3614090360),
-            w = h(w, t, u, v, x[o + 1], z, 3905402710),
-            v = h(v, w, t, u, x[o + 2], A, 606105819),
-            u = h(u, v, w, t, x[o + 3], B, 3250441966),
-            t = h(t, u, v, w, x[o + 4], y, 4118548399),
-            w = h(w, t, u, v, x[o + 5], z, 1200080426),
-            v = h(v, w, t, u, x[o + 6], A, 2821735955),
-            u = h(u, v, w, t, x[o + 7], B, 4249261313),
-            t = h(t, u, v, w, x[o + 8], y, 1770035416),
-            w = h(w, t, u, v, x[o + 9], z, 2336552879),
-            v = h(v, w, t, u, x[o + 10], A, 4294925233),
-            u = h(u, v, w, t, x[o + 11], B, 2304563134),
-            t = h(t, u, v, w, x[o + 12], y, 1804603682),
-            w = h(w, t, u, v, x[o + 13], z, 4254626195),
-            v = h(v, w, t, u, x[o + 14], A, 2792965006),
-            u = h(u, v, w, t, x[o + 15], B, 1236535329),
-            t = i(t, u, v, w, x[o + 1], C, 4129170786),
-            w = i(w, t, u, v, x[o + 6], D, 3225465664),
-            v = i(v, w, t, u, x[o + 11], E, 643717713),
-            u = i(u, v, w, t, x[o + 0], F, 3921069994),
-            t = i(t, u, v, w, x[o + 5], C, 3593408605),
-            w = i(w, t, u, v, x[o + 10], D, 38016083),
-            v = i(v, w, t, u, x[o + 15], E, 3634488961),
-            u = i(u, v, w, t, x[o + 4], F, 3889429448),
-            t = i(t, u, v, w, x[o + 9], C, 568446438),
-            w = i(w, t, u, v, x[o + 14], D, 3275163606),
-            v = i(v, w, t, u, x[o + 3], E, 4107603335),
-            u = i(u, v, w, t, x[o + 8], F, 1163531501),
-            t = i(t, u, v, w, x[o + 13], C, 2850285829),
-            w = i(w, t, u, v, x[o + 2], D, 4243563512),
-            v = i(v, w, t, u, x[o + 7], E, 1735328473),
-            u = i(u, v, w, t, x[o + 12], F, 2368359562),
-            t = j(t, u, v, w, x[o + 5], G, 4294588738),
-            w = j(w, t, u, v, x[o + 8], H, 2272392833),
-            v = j(v, w, t, u, x[o + 11], I, 1839030562),
-            u = j(u, v, w, t, x[o + 14], J, 4259657740),
-            t = j(t, u, v, w, x[o + 1], G, 2763975236),
-            w = j(w, t, u, v, x[o + 4], H, 1272893353),
-            v = j(v, w, t, u, x[o + 7], I, 4139469664),
-            u = j(u, v, w, t, x[o + 10], J, 3200236656),
-            t = j(t, u, v, w, x[o + 13], G, 681279174),
-            w = j(w, t, u, v, x[o + 0], H, 3936430074),
-            v = j(v, w, t, u, x[o + 3], I, 3572445317),
-            u = j(u, v, w, t, x[o + 6], J, 76029189),
-            t = j(t, u, v, w, x[o + 9], G, 3654602809),
-            w = j(w, t, u, v, x[o + 12], H, 3873151461),
-            v = j(v, w, t, u, x[o + 15], I, 530742520),
-            u = j(u, v, w, t, x[o + 2], J, 3299628645),
-            t = k(t, u, v, w, x[o + 0], K, 4096336452),
-            w = k(w, t, u, v, x[o + 7], L, 1126891415),
-            v = k(v, w, t, u, x[o + 14], M, 2878612391),
-            u = k(u, v, w, t, x[o + 5], N, 4237533241),
-            t = k(t, u, v, w, x[o + 12], K, 1700485571),
-            w = k(w, t, u, v, x[o + 3], L, 2399980690),
-            v = k(v, w, t, u, x[o + 10], M, 4293915773),
-            u = k(u, v, w, t, x[o + 1], N, 2240044497),
-            t = k(t, u, v, w, x[o + 8], K, 1873313359),
-            w = k(w, t, u, v, x[o + 15], L, 4264355552),
-            v = k(v, w, t, u, x[o + 6], M, 2734768916),
-            u = k(u, v, w, t, x[o + 13], N, 1309151649),
-            t = k(t, u, v, w, x[o + 4], K, 4149444226),
-            w = k(w, t, u, v, x[o + 11], L, 3174756917),
-            v = k(v, w, t, u, x[o + 2], M, 718787259),
-            u = k(u, v, w, t, x[o + 9], N, 3951481745),
-            t = c(t, p),
-            u = c(u, q),
-            v = c(v, r),
-            w = c(w, s);
+        q = u,
+        r = v,
+        s = w,
+        t = h(t, u, v, w, x[o + 0], y, 3614090360),
+        w = h(w, t, u, v, x[o + 1], z, 3905402710),
+        v = h(v, w, t, u, x[o + 2], A, 606105819),
+        u = h(u, v, w, t, x[o + 3], B, 3250441966),
+        t = h(t, u, v, w, x[o + 4], y, 4118548399),
+        w = h(w, t, u, v, x[o + 5], z, 1200080426),
+        v = h(v, w, t, u, x[o + 6], A, 2821735955),
+        u = h(u, v, w, t, x[o + 7], B, 4249261313),
+        t = h(t, u, v, w, x[o + 8], y, 1770035416),
+        w = h(w, t, u, v, x[o + 9], z, 2336552879),
+        v = h(v, w, t, u, x[o + 10], A, 4294925233),
+        u = h(u, v, w, t, x[o + 11], B, 2304563134),
+        t = h(t, u, v, w, x[o + 12], y, 1804603682),
+        w = h(w, t, u, v, x[o + 13], z, 4254626195),
+        v = h(v, w, t, u, x[o + 14], A, 2792965006),
+        u = h(u, v, w, t, x[o + 15], B, 1236535329),
+        t = i(t, u, v, w, x[o + 1], C, 4129170786),
+        w = i(w, t, u, v, x[o + 6], D, 3225465664),
+        v = i(v, w, t, u, x[o + 11], E, 643717713),
+        u = i(u, v, w, t, x[o + 0], F, 3921069994),
+        t = i(t, u, v, w, x[o + 5], C, 3593408605),
+        w = i(w, t, u, v, x[o + 10], D, 38016083),
+        v = i(v, w, t, u, x[o + 15], E, 3634488961),
+        u = i(u, v, w, t, x[o + 4], F, 3889429448),
+        t = i(t, u, v, w, x[o + 9], C, 568446438),
+        w = i(w, t, u, v, x[o + 14], D, 3275163606),
+        v = i(v, w, t, u, x[o + 3], E, 4107603335),
+        u = i(u, v, w, t, x[o + 8], F, 1163531501),
+        t = i(t, u, v, w, x[o + 13], C, 2850285829),
+        w = i(w, t, u, v, x[o + 2], D, 4243563512),
+        v = i(v, w, t, u, x[o + 7], E, 1735328473),
+        u = i(u, v, w, t, x[o + 12], F, 2368359562),
+        t = j(t, u, v, w, x[o + 5], G, 4294588738),
+        w = j(w, t, u, v, x[o + 8], H, 2272392833),
+        v = j(v, w, t, u, x[o + 11], I, 1839030562),
+        u = j(u, v, w, t, x[o + 14], J, 4259657740),
+        t = j(t, u, v, w, x[o + 1], G, 2763975236),
+        w = j(w, t, u, v, x[o + 4], H, 1272893353),
+        v = j(v, w, t, u, x[o + 7], I, 4139469664),
+        u = j(u, v, w, t, x[o + 10], J, 3200236656),
+        t = j(t, u, v, w, x[o + 13], G, 681279174),
+        w = j(w, t, u, v, x[o + 0], H, 3936430074),
+        v = j(v, w, t, u, x[o + 3], I, 3572445317),
+        u = j(u, v, w, t, x[o + 6], J, 76029189),
+        t = j(t, u, v, w, x[o + 9], G, 3654602809),
+        w = j(w, t, u, v, x[o + 12], H, 3873151461),
+        v = j(v, w, t, u, x[o + 15], I, 530742520),
+        u = j(u, v, w, t, x[o + 2], J, 3299628645),
+        t = k(t, u, v, w, x[o + 0], K, 4096336452),
+        w = k(w, t, u, v, x[o + 7], L, 1126891415),
+        v = k(v, w, t, u, x[o + 14], M, 2878612391),
+        u = k(u, v, w, t, x[o + 5], N, 4237533241),
+        t = k(t, u, v, w, x[o + 12], K, 1700485571),
+        w = k(w, t, u, v, x[o + 3], L, 2399980690),
+        v = k(v, w, t, u, x[o + 10], M, 4293915773),
+        u = k(u, v, w, t, x[o + 1], N, 2240044497),
+        t = k(t, u, v, w, x[o + 8], K, 1873313359),
+        w = k(w, t, u, v, x[o + 15], L, 4264355552),
+        v = k(v, w, t, u, x[o + 6], M, 2734768916),
+        u = k(u, v, w, t, x[o + 13], N, 1309151649),
+        t = k(t, u, v, w, x[o + 4], K, 4149444226),
+        w = k(w, t, u, v, x[o + 11], L, 3174756917),
+        v = k(v, w, t, u, x[o + 2], M, 718787259),
+        u = k(u, v, w, t, x[o + 9], N, 3951481745),
+        t = c(t, p),
+        u = c(u, q),
+        v = c(v, r),
+        w = c(w, s);
     //  var O = m(t) + m(u) + m(v) + m(w);
     var O = m(t) + m(w);
     return O.toLowerCase()

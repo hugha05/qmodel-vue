@@ -64,7 +64,7 @@
         sortable
         prop="fileName"
         label="文件名称"
-        min-width="300"
+        min-width="300"       
       >
       </el-table-column>
       <el-table-column sortable prop="fileSize" label="文件大小" width="150">
@@ -78,9 +78,14 @@
         </template>
       </el-table-column>
 
-      <!-- <el-table-column align="center" label="操作" width="100">
-        <template slot-scope="scope">
-      
+      <el-table-column align="center" label="操作" width="200px">
+        <template slot-scope="scope">   
+          <el-button
+            size="mini"
+            type="info"
+            @click="openModel(scope.$index, scope.row)"
+            >查看</el-button
+          >   
           <el-button
             size="mini"
             type="danger"
@@ -88,7 +93,7 @@
             >删除</el-button
           >
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
     <!-- 分页组件 -->
     <Pagination
@@ -308,6 +313,10 @@ export default {
     },
     uploadRvt: function () {
       this.uploadRvtForm = true;
+    },
+    openModel:function(rowindex,row){
+      window.location.href =window.location.origin+ "/#/qmodel?model="+row.fileName;
+
     },
     submitRvt: function () {
       var _this = this;

@@ -67,7 +67,7 @@ export default {
               icon: "li-icon-xiangmuguanli",
               menuname: "模型列表",
               hasThird: "N",
-              url: "goods/ModelMgr", //如果你想直接打开某个模型，可以加上url参数后缀，例如：?model=综合体1号（土建）.rvt
+              url: "goods/ModelMgr", //
               menus: null,
             },
             {
@@ -75,7 +75,14 @@ export default {
               icon: "li-icon-xiangmuguanli",
               menuname: "模型管理",
               hasThird: "N",
-              url: "qmodel", //如果你想直接打开某个模型，可以加上url参数后缀，例如：?model=综合体1号（土建）.rvt
+              url: "qmodel", //
+              menus: null,
+            },{
+              menuid: 61,
+              icon: "li-icon-xiangmuguanli",
+              menuname: "图纸列表",
+              hasThird: "N",
+              url: "goods/DwgMgr", //
               menus: null,
             },
           ],
@@ -141,6 +148,21 @@ export default {
               menuname: "示例7-GLTF模型",
               hasThird: "N",
               url: "demo/DemoGLTF",
+              menus: null,
+            },
+            {
+              menuid: 89,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例7-二三维联动",
+              hasThird: "N",
+              url: "demo/Demo2D_3D",
+              menus: null,
+            },{
+              menuid: 62,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例8-图纸浏览",
+              hasThird: "N",
+              url: "dwg",
               menus: null,
             },
             {

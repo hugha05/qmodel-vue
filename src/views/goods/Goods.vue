@@ -37,6 +37,8 @@
       1,增加了ModelMgr.vue，演示如何上传模型文件，查询文件状态。上传的模型支持在后台转换。
     </p>
     <p>1、增加Demo2D_3D.vue，二三维联动</p>
+    <h4>2023.11.22</h4>
+    <p>1,增加了DemoCompare.vue，模型比对</p>
   </div>
 </template>
 

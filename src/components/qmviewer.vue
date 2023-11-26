@@ -1,28 +1,31 @@
 <template>
   <div
     id="qmodel-div"
+    ref="qmodel-div"
     class="main"
     style="height: 100%; width: 100%; left: 0%; position: absolute"
   >
     <div class="qm-loading">
       <div class="qm-loading-gif"></div>
     </div>
-    <div id="qrcode1" style="display: none"></div>
+    <div id="qrcode1" ref="qrcode1" style="display: none"></div>
 
-    <div id="progressDiv" class="container_progress">
+    <div id="progressDiv" ref="progressDiv" class="container_progress">
       <span class="progressBar">
-        <div id="progressFill"></div>
+        <div id="progressFill" ref="progressFill"></div>
       </span>
-      <span id="progressInfo" class="progressText"></span>
+      <span id="progressInfo" ref="progressInfo" class="progressText"></span>
       <!-- <span id="percentage">0%</span> -->
     </div>
-    <div id="viewcube"></div>
+    <div id="viewcube" ref="viewcube"></div>
     <div
       id="container"
+      ref="container"
       style="width: 100%; height: 100%; position: absolute; z-index: 6"
     >
       <canvas
         id="canvasmain"
+        ref="canvasmain"
         style="
           left: 0px;
           width: 100%;
@@ -34,6 +37,7 @@
     </div>
     <div
       id="containersel"
+      ref="containersel"
       style="
         width: 100%;
         height: 100%;
@@ -43,10 +47,11 @@
         pointer-events: none;
       "
     >
-      <canvas id="canvassel"></canvas>
+      <canvas id="canvassel" ref="canvassel"></canvas>
     </div>
     <div
       id="tipInfo"
+      ref="tipInfo"
       style="
         top: 200px;
         left: 382.5px;
@@ -73,6 +78,7 @@
       value="0"
       class="slider"
       id="myRange"
+      ref="myRange"
       style="
         z-index: 9;
         background-color: coral;
@@ -92,6 +98,7 @@
       style="display: none"
       title="主菜单"
       id="qmodel_toolbar"
+      ref="qmodel_toolbar"
     >
       <div
         class="qm-button qmd-home iconfont icon-bim_bumanshitu"
@@ -170,6 +177,7 @@
       class="qm-toolbar qm-tree-toolbar"
       title="模型列表"
       id="qmodel_model_btn"
+      ref="qmodel_model_btn"
     >
       <div
         class="qm-button qmd-tree iconfont icon-project_management"
@@ -181,6 +189,7 @@
       style="display: none; margin-top: 40px"
       title="目录树"
       id="qmodel_tree_btn"
+      ref="qmodel_tree_btn"
     >
       <div
         class="qm-button qmd-tree iconfont icon-xianshicaidan"
@@ -189,6 +198,7 @@
     </div>
     <div
       id="divTree"
+      ref="divTree"
       class="qm-panel qm-has-title qm-sizable"
       style="
         display: none;
@@ -204,15 +214,32 @@
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">目录树</div>
       <div class="qm-panel-body" style="padding-top: 12px">
-        <div class="qm-panel-header" id="multTreeDiv" style="display: none">
+        <div
+          class="qm-panel-header"
+          id="multTreeDiv"
+          ref="multTreeDiv"
+          style="display: none"
+        >
           <div class="qm-tree-header" style="margin-top: -12px">
             <div class="qm-tree-tab">
               <div class="qm-tabs qm-tabs-tree threeTabs">
                 <ul class="qm-tabs-list">
-                  <li class="qm-tabs-option active" id="tab-file" title="文件">
+                  <li
+                    class="qm-tabs-option active"
+                    id="tab-file"
+                    ref="tab-file"
+                    title="文件"
+                  >
                     文件
                   </li>
-                  <li class="qm-tabs-option" id="tab-zy" title="专业">专业</li>
+                  <li
+                    class="qm-tabs-option"
+                    id="tab-zy"
+                    ref="tab-zy"
+                    title="专业"
+                  >
+                    专业
+                  </li>
                 </ul>
               </div>
             </div>
@@ -221,12 +248,14 @@
         <div
           class="qm-panel-container qm-scroll-bar"
           id="divBfTree"
+          ref="divBfTree"
           style="max-height: 700px"
         ></div>
         <div
           class="qm-panel-container qm-scroll-bar"
           style="display: none"
           id="divBfTree2"
+          ref="divBfTree2"
         ></div>
       </div>
       <!-- <div class="qm-resize"></div> -->
@@ -236,6 +265,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-panel"
+      ref="property-panel"
       style="display: none; right: 10px; top: 10px; width: 280px; height: 416px"
     >
       <div class="qm-close"></div>
@@ -243,14 +273,23 @@
         构件详情
       </div>
       <div class="qm-panel-body">
-        <div class="qm-panel-container qm-scroll-bar" id="divProperty">
-          <table class="qm-table" id="tableProperty"></table>
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divProperty"
+          ref="divProperty"
+        >
+          <table
+            class="qm-table"
+            id="tableProperty"
+            ref="tableProperty"
+          ></table>
         </div>
       </div>
     </div>
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-modify-dialog"
+      ref="property-modify-dialog"
       style="
         display: none;
         left: 50%;
@@ -267,13 +306,21 @@
       <div class="qm-panel-body">
         <table class="qm-table">
           <tr class="qm-group-content">
-            <td class="qm-key" id="pty-modify-key">属性名称</td>
+            <td class="qm-key" id="pty-modify-key" ref="pty-modify-key">
+              属性名称
+            </td>
             <td class="qm-value">
-              <input id="pty-modify-value" type="text" />
+              <input id="pty-modify-value" ref="pty-modify-value" type="text" />
             </td>
           </tr>
         </table>
-        <div class="qm-button-font" id="property-modify-add-save">保存</div>
+        <div
+          class="qm-button-font"
+          id="property-modify-add-save"
+          ref="property-modify-add-save"
+        >
+          保存
+        </div>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -282,6 +329,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-walking-dialog"
+      ref="property-walking-dialog"
       style="display: none; right: 10px; bottom: 10px; width: 100px"
     >
       <div class="qm-close"></div>
@@ -295,6 +343,7 @@
             <td class="qm-value">
               位置回退<input
                 id="iwalkstep"
+                ref="iwalkstep"
                 style="width: 50px; display: none"
                 value="0"
                 type="text"
@@ -350,6 +399,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-set-dialog"
+      ref="property-set-dialog"
       style="
         display: none;
         left: 50%;
@@ -359,19 +409,21 @@
     >
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">
-        <div class="qm-button-font" id="property-set1">实时参数</div>
-        <div class="qm-button-font" id="property-set2">初始化参数</div>
+        <div class="qm-button-font" id="property-set1" ref="property-set1">
+          实时参数
+        </div>
+        <div class="qm-button-font" id="property-set2" ref="property-set2">
+          初始化参数
+        </div>
       </div>
       <div class="qm-panel-body">
-        <table class="qm-table" id="set-table1">
+        <table class="qm-table" id="set-table1" ref="set-table1">
           <tr class="qm-group-content">
             <td class="qm-key">背景色</td>
             <td class="qm-value">
-              <input type="color" name="set-v1" id="set-v1" /> or 透明<input
-                id="set-ck6"
-                type="checkbox"
-              />
-              <select id="set-sel2">
+              <input type="color" name="set-v1" id="set-v1" ref="set-v1" /> or
+              透明<input id="set-ck6" ref="set-ck6" type="checkbox" />
+              <select id="set-sel2" ref="set-sel2">
                 <option value="空">空</option>
                 <option value="0.jpg">0</option>
                 <option value="1.jpg">1</option>
@@ -427,6 +479,7 @@
                 <div class="qm-range">
                   <input
                     id="set-v3"
+                    ref="set-v3"
                     type="range"
                     step="0.1"
                     min="0"
@@ -448,29 +501,41 @@
           </tr>
           <tr class="qm-group-content" style="display: none">
             <td class="qm-key">环境光对比度(1~7)</td>
-            <td class="qm-value"><input id="set-v5" type="text" /></td>
+            <td class="qm-value">
+              <input id="set-v5" ref="set-v5" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">单击对焦</td>
             <td class="qm-value">
-              <input id="set-ck-clickCenter" type="checkbox" />
+              <input
+                id="set-ck-clickCenter"
+                ref="set-ck-clickCenter"
+                type="checkbox"
+              />
             </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">锚定缩放</td>
             <td class="qm-value">
-              <input id="set-ck-zoomLock" type="checkbox" />
+              <input
+                id="set-ck-zoomLock"
+                ref="set-ck-zoomLock"
+                type="checkbox"
+              />
             </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">开启阻尼</td>
             <td class="qm-value">
-              <input id="set-ck-damping" type="checkbox" />
+              <input id="set-ck-damping" ref="set-ck-damping" type="checkbox" />
             </td>
           </tr>
           <tr class="qm-group-content" style="display: none">
             <td class="qm-key">开启直射光</td>
-            <td class="qm-value"><input id="set-ck2" type="checkbox" /></td>
+            <td class="qm-value">
+              <input id="set-ck2" ref="set-ck2" type="checkbox" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">直射光强度(0.1~1)</td>
@@ -479,6 +544,7 @@
                 <div class="qm-range">
                   <input
                     id="set-v4"
+                    ref="set-v4"
                     type="range"
                     step="0.1"
                     min="0"
@@ -500,24 +566,32 @@
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">开启阴影</td>
-            <td class="qm-value"><input id="set-ck5" type="checkbox" /></td>
+            <td class="qm-value">
+              <input id="set-ck5" ref="set-ck5" type="checkbox" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key"></td>
             <td class="qm-value">
               <input
                 id="btn-setDefaultView"
+                ref="btn-setDefaultView"
                 value="当前视口存为封面"
                 type="button"
               />
             </td>
           </tr>
         </table>
-        <table class="qm-table" id="set-table2" style="display: none">
+        <table
+          class="qm-table"
+          id="set-table2"
+          ref="set-table2"
+          style="display: none"
+        >
           <tr class="qm-group-content">
             <td class="qm-key">环境</td>
             <td class="qm-value">
-              <select id="set-sel1">
+              <select id="set-sel1" ref="set-sel1">
                 <option value="0">无</option>
                 <option value="1">大海</option>
                 <option value="2">沙漠</option>
@@ -529,7 +603,7 @@
           <tr class="qm-group-content">
             <td class="qm-key">纹理效果</td>
             <td class="qm-value">
-              <select id="sel-mat">
+              <select id="sel-mat" ref="sel-mat">
                 <option value="0">真实</option>
                 <option value="1">着色</option>
               </select>
@@ -537,13 +611,16 @@
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">纹理明亮度(0~1)</td>
-            <td class="qm-value"><input id="set-mat" type="text" /></td>
+            <td class="qm-value">
+              <input id="set-mat" ref="set-mat" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">使用反光材质，反光率(1~100)</td>
             <td class="qm-value">
-              <input id="set-ck4" type="checkbox" /><input
+              <input id="set-ck4" ref="set-ck4" type="checkbox" /><input
                 id="set-v9"
+                ref="set-v9"
                 type="text"
               />
             </td>
@@ -551,32 +628,47 @@
 
           <tr class="qm-group-content">
             <td class="qm-key">显示二维码</td>
-            <td class="qm-value"><input id="set-ck3" type="checkbox" /></td>
+            <td class="qm-value">
+              <input id="set-ck3" ref="set-ck3" type="checkbox" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">漫游旋转速度(0.1~0.9)</td>
-            <td class="qm-value"><input id="set-v6" type="text" /></td>
+            <td class="qm-value">
+              <input id="set-v6" ref="set-v6" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">漫游前进速度(10~100)</td>
-            <td class="qm-value"><input id="set-v7" type="text" /></td>
+            <td class="qm-value">
+              <input id="set-v7" ref="set-v7" type="text" />
+            </td>
           </tr>
 
           <tr class="qm-group-content">
             <td class="qm-key">白模+透视(0.1~0.9)</td>
             <td class="qm-value">
-              <input id="set-ck1" type="checkbox" /><input
+              <input id="set-ck1" ref="set-ck1" type="checkbox" /><input
                 id="set-v8"
+                ref="set-v8"
                 type="text"
               />
             </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">旋转模型Y->Z</td>
-            <td class="qm-value"><input id="set-ck7" type="checkbox" /></td>
+            <td class="qm-value">
+              <input id="set-ck7" ref="set-ck7" type="checkbox" />
+            </td>
           </tr>
         </table>
-        <div class="qm-button-font" id="property-set-save">保存</div>
+        <div
+          class="qm-button-font"
+          id="property-set-save"
+          ref="property-set-save"
+        >
+          保存
+        </div>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -585,14 +677,19 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-extmodel"
+      ref="property-extmodel"
       style="display: none; left: 5px; top: 400px; height: 400px"
     >
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">设备库</div>
 
       <div class="qm-panel-body">
-        <div class="qm-panel-container qm-scroll-bar" id="divPlan">
-          <table class="qm-table" id="tableExtmodel">
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divPlan"
+          ref="divPlan"
+        >
+          <table class="qm-table" id="tableExtmodel" ref="tableExtmodel">
             <tr class="qm-group-content">
               <td class="qm-key">设备名称</td>
 
@@ -607,6 +704,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-extmodel-dialog"
+      ref="property-extmodel-dialog"
       style="display: none; right: 300px; top: 400px; width: 300px"
     >
       <div class="qm-close"></div>
@@ -617,41 +715,70 @@
         <table class="qm-table">
           <tr class="qm-group-content">
             <td class="qm-key">X轴位置</td>
-            <td class="qm-value"><input id="ext-v1" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v1" ref="ext-v1" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">y轴位置</td>
-            <td class="qm-value"><input id="ext-v2" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v2" ref="ext-v2" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">z轴位置</td>
-            <td class="qm-value"><input id="ext-v3" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v3" ref="ext-v3" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">旋转角度(绕z轴)</td>
-            <td class="qm-value"><input id="ext-v4" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v4" ref="ext-v4" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">旋转角度(绕y轴)</td>
-            <td class="qm-value"><input id="ext-v5" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v5" ref="ext-v5" type="text" />
+            </td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">旋转角度(绕x轴)</td>
-            <td class="qm-value"><input id="ext-v6" type="text" /></td>
+            <td class="qm-value">
+              <input id="ext-v6" ref="ext-v6" type="text" />
+            </td>
           </tr>
         </table>
-        <div class="qm-button-font" id="property-extmodel-edit-save">保存</div>
-        <div class="qm-button-font" id="property-extmodel-edit-open">
+        <div
+          class="qm-button-font"
+          id="property-extmodel-edit-save"
+          ref="property-extmodel-edit-save"
+        >
+          保存
+        </div>
+        <div
+          class="qm-button-font"
+          id="property-extmodel-edit-open"
+          ref="property-extmodel-edit-open"
+        >
           开始编辑
         </div>
         <div
           class="qm-button-font"
           style="display: none"
           id="property-extmodel-edit-exit"
+          ref="property-extmodel-edit-exit"
         >
           退出编辑
         </div>
-        <div class="qm-button-font" id="property-extmodel-edit-close">关闭</div>
+        <div
+          class="qm-button-font"
+          id="property-extmodel-edit-close"
+          ref="property-extmodel-edit-close"
+        >
+          关闭
+        </div>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -659,6 +786,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-map-dialog"
+      ref="property-map-dialog"
       style="display: none; left: 30px; top: 10px"
     >
       <div class="qm-close"></div>
@@ -673,7 +801,11 @@
       </div>
 
       <div class="qm-panel-body" style="width: 300px; height: 300px">
-        <canvas id="canvasmap" style="width: 300px; height: 300px"></canvas>
+        <canvas
+          id="canvasmap"
+          ref="canvasmap"
+          style="width: 300px; height: 300px"
+        ></canvas>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -681,6 +813,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-component-dialog"
+      ref="property-component-dialog"
       style="display: none; left: 30px; top: 10px"
     >
       <div class="qm-close"></div>
@@ -691,6 +824,7 @@
       <div class="qm-panel-body">
         <canvas
           id="canvascomponent"
+          refd="canvascomponent"
           style="width: 300px; height: 300px"
         ></canvas>
       </div>
@@ -700,17 +834,34 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-plan"
+      ref="property-plan"
       style="display: none; left: 1px; top: 10px; width: 380px; height: 600px"
     >
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">
         进度计划
       </div>
-      <div class="qm-button-font" id="property-plan-add">新增任务</div>
-      <div class="qm-button-font" id="property-plan-play">进度模拟</div>
+      <div
+        class="qm-button-font"
+        id="property-plan-add"
+        ref="property-plan-add"
+      >
+        新增任务
+      </div>
+      <div
+        class="qm-button-font"
+        id="property-plan-play"
+        ref="property-plan-play"
+      >
+        进度模拟
+      </div>
       <div class="qm-panel-body">
-        <div class="qm-panel-container qm-scroll-bar" id="divPlan">
-          <table class="qm-table" id="tablePlan">
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divPlan"
+          ref="divPlan"
+        >
+          <table class="qm-table" id="tablePlan" ref="tablePlan">
             <tr class="qm-group-content">
               <td class="qm-key">计划</td>
               <td class="qm-value">完成日期</td>
@@ -724,6 +875,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-plan-dialog"
+      ref="property-plan-dialog"
       style="
         display: none;
         left: 50%;
@@ -741,16 +893,27 @@
         <table class="qm-table">
           <tr class="qm-group-content">
             <td class="qm-key">计划名称</td>
-            <td class="qm-value"><input id="inp1" type="text" /></td>
+            <td class="qm-value"><input id="inp1" ref="inp1" type="text" /></td>
           </tr>
           <tr class="qm-group-content">
             <td class="qm-key">计划完成日期</td>
             <td class="qm-value">
-              <input id="inp2" type="date" defaultValue="2020/07/01" />
+              <input
+                id="inp2"
+                ref="inp2"
+                type="date"
+                defaultValue="2020/07/01"
+              />
             </td>
           </tr>
         </table>
-        <div class="qm-button-font" id="property-plan-add-save">保存</div>
+        <div
+          class="qm-button-font"
+          id="property-plan-add-save"
+          ref="property-plan-add-save"
+        >
+          保存
+        </div>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -758,18 +921,41 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-view"
+      ref="property-view"
       style="display: none; left: 1px; top: 10px; width: 320px; height: 600px"
     >
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">
         相机书签
       </div>
-      <div class="qm-button-font" id="property-view-addpoint">插入标记</div>
-      <div class="qm-button-font" id="property-view-add">新增书签</div>
-      <div class="qm-button-font" id="property-view-openAll">打开书签</div>
+      <div
+        class="qm-button-font"
+        id="property-view-addpoint"
+        ref="property-view-addpoint"
+      >
+        插入标记
+      </div>
+      <div
+        class="qm-button-font"
+        id="property-view-add"
+        ref="property-view-add"
+      >
+        新增书签
+      </div>
+      <div
+        class="qm-button-font"
+        id="property-view-openAll"
+        ref="property-view-openAll"
+      >
+        打开书签
+      </div>
       <div class="qm-panel-body">
-        <div class="qm-panel-container qm-scroll-bar" id="divView">
-          <table class="qm-table" id="tableView">
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divView"
+          ref="divView"
+        >
+          <table class="qm-table" id="tableView" ref="tableView">
             <tr class="qm-group-content">
               <td class="qm-key">名称</td>
               <td class="qm-value">二维码</td>
@@ -782,6 +968,7 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-view-dialog"
+      ref="property-view-dialog"
       style="
         display: none;
         left: 50%;
@@ -799,10 +986,18 @@
         <table class="qm-table">
           <tr class="qm-group-content">
             <td class="qm-key">书签名称</td>
-            <td class="qm-value"><input id="inviewname" type="text" /></td>
+            <td class="qm-value">
+              <input id="inviewname" ref="inviewname" type="text" />
+            </td>
           </tr>
         </table>
-        <div class="qm-button-font" id="property-view-add-save">保存</div>
+        <div
+          class="qm-button-font"
+          id="property-view-add-save"
+          ref="property-view-add-save"
+        >
+          保存
+        </div>
       </div>
       <!-- <div class="qm-resize"></div> -->
     </div>
@@ -810,6 +1005,7 @@
     <div
       class="qm-panel qm-section-panel qm-has-title"
       id="axiDiv"
+      ref="axiDiv"
       style="
         right: 10px;
         bottom: 180px;
@@ -843,6 +1039,7 @@
                 <ui-range
                   style="width: 90%"
                   id="axial-progress3"
+                  ref="axial-progress3"
                   min="0"
                   max="100"
                   value="0, 100"
@@ -858,6 +1055,7 @@
                 <ui-range
                   style="width: 90%"
                   id="axial-progress2"
+                  ref="axial-progress2"
                   min="0"
                   max="100"
                   value="0, 100"
@@ -873,6 +1071,7 @@
                 <ui-range
                   style="width: 90%"
                   id="axial-progress1"
+                  ref="axial-progress1"
                   min="0"
                   max="100"
                   value="0, 100"
@@ -888,13 +1087,18 @@
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="property-material"
+      ref="property-material"
       style="display: none; left: 1px; top: 10px; width: 220px; height: 600px"
     >
       <div class="qm-close"></div>
       <div class="qm-title" style="cursor: move; user-select: none">材质库</div>
       <div class="qm-panel-body">
-        <div class="qm-panel-container qm-scroll-bar" id="divView">
-          <table class="qm-table" id="tableMaterials">
+        <div
+          class="qm-panel-container qm-scroll-bar"
+          id="divView"
+          refd="divView"
+        >
+          <table class="qm-table" id="tableMaterials" ref="tableMaterials">
             <tr class="qm-group-content"></tr>
           </table>
         </div>
@@ -904,6 +1108,7 @@
     <div
       class="qm-panel qm-has-title"
       id="modalInfoDiv"
+      ref="modalInfoDiv"
       style="
         left: 50%;
         top: 300px;
@@ -923,17 +1128,26 @@
           <div class="qm-info">
             <ul class="qm-info-list">
               <li>
-                构件数量：<span class="qm-info-value" id="infoCompCount"
+                构件数量：<span
+                  class="qm-info-value"
+                  id="infoCompCount"
+                  ref="infoCompCount"
                   >26669</span
                 >
               </li>
               <li>
-                三角面数量：<span class="qm-info-value" id="infoAngleCount"
+                三角面数量：<span
+                  class="qm-info-value"
+                  id="infoAngleCount"
+                  ref="infoAngleCount"
                   >6702792</span
                 >
               </li>
               <li>
-                顶点数量：<span class="qm-info-value" id="infoPointCount"
+                顶点数量：<span
+                  class="qm-info-value"
+                  id="infoPointCount"
+                  ref="infoPointCount"
                   >20108376</span
                 >
               </li>
@@ -946,6 +1160,7 @@
     <div
       class="qm-panel qm-has-title"
       id="measureDiv"
+      ref="measureDiv"
       style="
         right: 10px;
         top: 440px;
@@ -962,7 +1177,7 @@
       <div class="qm-panel-body">
         <div class="qm-panel-header"></div>
         <div class="qm-panel-container qm-scroll-bar">
-          <table class="qm-table" id="tableMeasure">
+          <table class="qm-table" id="tableMeasure" ref="tableMeasure">
             <tr class="qm-group-content">
               <td class="qm-value" style="width: 50px">1</td>
               <td class="qm-value" style="width: 80px">长度</td>
@@ -975,17 +1190,23 @@
       </div>
     </div>
     <!-- 以下是右键菜单 -->
-    <div class="contextmenu" id="context">
+    <div class="contextmenu" id="context" ref="context">
       <ul></ul>
     </div>
 
-    <div class="contextmap" style="z-index: 12" id="context-map">
+    <div
+      class="contextmap"
+      style="z-index: 12"
+      id="context-map"
+      ref="context-map"
+    >
       <ul></ul>
     </div>
 
     <div
       class="qm-panel qm-has-title qm-sizable property-panel"
       id="div-modellist"
+      ref="div-modellist"
       style="
         display: none;
         top: 50%;
@@ -1002,7 +1223,7 @@
         <div class="dev-doc">
           <div class="w1400" style="max-height: 600px; overflow-y: auto">
             <!-- <div style="font-size:32px;font-weight:600;line-height:45px;width:150px;margin-top: 40px;">案例模型</div> -->
-            <ul class="list-doc2" id="model-container">
+            <ul class="list-doc2" id="model-container" ref="model-container">
               <li>
                 <img alt="from canvas" />
                 <a>
@@ -1025,10 +1246,18 @@ import "./bimjs/main.css";
 import { QMViewer } from "./view.js";
 export default {
   name: "qmviewer",
-  props: ["childMsg", "isCompont", "modelName", "forGis", "isLocal"],
+  props: [
+    "childMsg",
+    "isCompont",
+    "modelName",
+    "forGis",
+    "isLocal",
+    "isSecond",
+  ],
   data() {
     return {
       viewerDemo: null,
+      curQmodel: null,
     };
   },
   created() {
@@ -1036,19 +1265,28 @@ export default {
     console.log(QModelX);
     let _this = this;
     this.$nextTick(function () {
-      var qmodel = new QModelX.QModel();
+      var qmodelobj = new QModelX.QModel();
+      qmodelobj.refs = this.$refs;
       var colorrgb = "rgb(51, 65, 87)";
       var colorrgba = "rgba(51, 65, 87,0.55)";
-      qmodel.set_theme(colorrgb, colorrgba);
+      qmodelobj.set_theme(colorrgb, colorrgba);
       //暴露到控制台一个qmodel对象，用于控制台的驱动接口程序。
-      window.qmodel = qmodel;
-      _this.$emit("callFather_before", qmodel);
-      var viewerDemo = new QMViewer(qmodel, this.forGis);
+      if (this.isSecond) {
+        window.qmodel2 = qmodelobj;
+        qmodelobj.Name = "qm2";
+      } else {
+        window.qmodel = qmodelobj;
+        qmodelobj.Name = "qm1";
+      }
+      this.curQmodel = qmodelobj;
+      _this.$emit("callFather_before", this.curQmodel);
+      var viewerDemo = new QMViewer(this.curQmodel, this.forGis);
       this._data.viewerDemo = viewerDemo;
+      qmodelobj.viewerDemo = viewerDemo;
       this.updateClientRects(false);
       if (this.forGis) {
         //  id=""
-        var modeldiv = document.getElementById("qmodel-div");
+        var modeldiv = this.$refs["qmodel-div"];
 
         var cesiumdiv = document.getElementById("cesiumContainer");
         modeldiv.appendChild(cesiumdiv);
@@ -1058,14 +1296,14 @@ export default {
       }
       viewerDemo.on_model_loaded_callback = function () {
         //此时才算完成模型的加载，qmodel开始正常工作
-        console.log("模型结构测试", qmodel.get_model_tree());
+        console.log("模型结构测试", _this.curQmodel.get_model_tree());
         console.log(
           "模型加载完成回调，可以获取模型的一些信息。比如相机的位置",
-          qmodel.get_camera_json()
+          _this.curQmodel.get_camera_json()
         );
         //其他回调可以在这时候写。
-        _this.initCallbackDemo();
-        _this.$emit("callFather_loaded", qmodel);
+        if (!_this.isSecond) _this.initCallbackDemo();
+        _this.$emit("callFather_loaded", _this.curQmodel);
       };
       console.log(this.modelName);
       var model = this.modelName
@@ -1094,15 +1332,16 @@ export default {
     var leftBarControl = document.querySelector(".showimg");
     leftBarControl.removeEventListener("click", this.delayResize);
     console.log("level page");
-    qmodel.destory_qmodel();
+    this.curQmodel.destory_qmodel();
     next();
   },
   methods: {
-    //在集成的时候这段代码可能要重写，跟每个框架中，qmodel-div是使用absolute布局的，跟父级的各种布局方式和嵌套有关
+    //在集成的时候这段代码可能要重写，跟每个框架中，qmodel_div是使用absolute布局的，跟父级的各种布局方式和嵌套有关
     //需要根据实际情况调整这段代码。
     updateClientRects(updateCanvas) {
       var modelRect = null;
-      var modeldiv = document.getElementById("qmodel-div").parentNode;
+      console.log(this.$refs);
+      var modeldiv = this.$refs["qmodel-div"].parentNode;
       var pntdivrec = modeldiv.getClientRects();
       if (pntdivrec.length)
         modelRect = modelRect = {

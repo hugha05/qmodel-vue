@@ -77,7 +77,8 @@ export default {
               hasThird: "N",
               url: "qmodel", //
               menus: null,
-            },{
+            },
+            {
               menuid: 61,
               icon: "li-icon-xiangmuguanli",
               menuname: "图纸列表",
@@ -157,12 +158,21 @@ export default {
               hasThird: "N",
               url: "demo/Demo2D_3D",
               menus: null,
-            },{
+            },
+            {
               menuid: 62,
               icon: "icon-cat-skuQuery",
               menuname: "示例8-图纸浏览",
               hasThird: "N",
               url: "dwg",
+              menus: null,
+            },
+            {
+              menuid: 63,
+              icon: "icon-cat-skuQuery",
+              menuname: "示例9-模型对比",
+              hasThird: "N",
+              url: "demo/DemoCompare",
               menus: null,
             },
             {

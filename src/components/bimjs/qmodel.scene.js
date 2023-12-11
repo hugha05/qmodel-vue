@@ -39,6 +39,7 @@ var qmodelSceneOption = {
     movementSpeed: 70, //漫游前进速度
     transparentBg: false, //背景透明
     bgImg: "5.jpg", //如果背景透明，呈现哪张图片
+    addEdgeLine: false,
     //以下参数管理初始化设置   
     setWalk: false, //初始化完成后，直接进度漫游
     clickCenter: true, //点击模型时，自动lookat焦点击位置,并移到屏幕中心。

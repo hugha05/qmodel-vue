@@ -10,6 +10,7 @@
     "build": "node build/build.js"
   },
   "dependencies": {
+    "@svgdotjs/svg.js": "^3.2.0",
     "cesium": "^1.102.0",
     "echarts": "^4.2.0-rc.2",
     "element-ui": "^2.3.2",

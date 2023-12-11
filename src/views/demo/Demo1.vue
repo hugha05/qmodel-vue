@@ -8,7 +8,7 @@
       v-bind:isCompont="isCompont"
       @callFather_loaded="callFather_loaded"
     ></qmviewer>
-
+    <div ref="svg1" style="position: absolute; width: 100%; height: 100%"></div>
     <transition class="move_root">
       <!--    绑定style中top和left-->
       <div class="moveBox" :style="position" v-show="show">
@@ -93,6 +93,8 @@
 <script>
 import qmviewer from "../../components/qmviewer";
 import "../../css/lable.css";
+//import SVG from "@svgdotjs/svg.js";
+//import { QmAnnotation } from "../../components/bimjs/qm.drawmark.js";
 export default {
   name: "Demo1",
   data() {
@@ -143,6 +145,12 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
+      // debugger;
+      // var qmmark = new QmAnnotation(SVG, this.$refs.svg1, {
+      //   width: _this.qmodel_container.clientWidth,
+      //   height: _this.qmodel_container.clientHeight,
+      // });
+      // qmmark.stopDraw();
       _this.viewerDemo = parm;
       console.log("组件Demo", parm);
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。

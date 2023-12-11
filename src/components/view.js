@@ -17,7 +17,7 @@
 import { ContextMenuCreater } from './bimjs/contextmenu.js'
 //初始化场景设置参数
 import { qmodelSceneOption } from './bimjs/qmodel.scene.js'
-
+import { FOURBOX } from './bimjs/viewcube.js'
 import { QmodelOption } from './bimjs/QmodelServer.js'
 //模型服务器的API
 import { NetHandle } from './bimjs/net.js';
@@ -40,6 +40,7 @@ import { Language, LanguageEnum } from './bimjs/language.js'
 
 var QMViewer = function (_qmodel, _hasGis) {
     this.qmdobj = _qmodel;
+    this.qmdobj.FOURBOX = FOURBOX;
     this.qmdobj.toolbarPluginInit();
     var hasGis = _hasGis;
     var ClipIndex = -1;
@@ -1157,6 +1158,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         qmParams.zoomLock = qmodelSceneOption.zoomLock;
         qmParams.autoTarget = qmodelSceneOption.autoTarget;
         qmParams.noServer = false;
+        qmParams.addEdgeLine = qmodelSceneOption.addEdgeLine;
         qmParams.transparentBg = qmodelSceneOption.transparentBg ? true : false;
         qmParams.bgImg = qmodelSceneOption.bgImg ? qmodelSceneOption.bgImg : null;
         qmParams.markCulling = qmodelSceneOption.markCulling;

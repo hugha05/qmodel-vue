@@ -1183,7 +1183,7 @@ NetHandle.prototype = {
                     _this.CURRENT_PROJECT_IDs.set(modelName, _this.CURRENT_PROJECT_ID);
                     _this.CURRENT_MODEL_ID = _this.WEB_USER_ID + '->' + modelName;
                     _this.CURRENT_MODEL_IDs.set(modelName, _this.CURRENT_MODEL_ID);
-                    _this.MDV = result.ex1 == "1";
+                    _this.MDV = result.ex1 == "1" || result.ex1 == "2" || result.ex1 == "3";
 
                     _this.SCENE_PARAM = result.ex2;
                     _this.CURRENT_MODEL_PATH = result.filePath;
@@ -1272,7 +1272,7 @@ NetHandle.prototype = {
                         _this.CURRENT_MODEL_IDs.set(modelName, _this.WEB_USER_ID + '->' + modelName);
                         _this.CURRENT_MODEL_PATHs.set(modelName, result.filePath);
                         _this.CURRENT_FILE_CODES.set(modelName, result.fileCode);
-                        _this.MDV = result.ex1 == "1";
+                        _this.MDV = result.ex1 == "1" || result.ex1 == "2" || result.ex1 == "3";
                     }
                     resolve(_this.option.FILE_SERVE_URL + result.filePath);
                 },

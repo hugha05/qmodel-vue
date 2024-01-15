@@ -60,12 +60,7 @@
     >
       <!-- <el-table-column align="center" type="selection" width="60">
       </el-table-column> -->
-      <el-table-column
-        sortable
-        prop="dwgName"
-        label="文件名称"
-        min-width="300"
-      >
+      <el-table-column sortable prop="dwgName" label="文件名称" min-width="300">
       </el-table-column>
       <el-table-column sortable prop="fileSize" label="文件大小" width="150">
       </el-table-column>
@@ -79,17 +74,15 @@
       </el-table-column>
 
       <el-table-column align="center" label="操作" width="200px">
-        <template slot-scope="scope">   
+        <template slot-scope="scope">
           <el-button
             size="mini"
             type="info"
             @click="openModel(scope.$index, scope.row)"
             >查看</el-button
-          >  
-          
+          >
         </template>
       </el-table-column>
-
     </el-table>
     <!-- 分页组件 -->
     <Pagination
@@ -160,9 +153,7 @@
         </div>
         <div style="padding-top: 30px">
           <h3>上传说明</h3>
-          <p>
-            该引擎处于测试集成阶段
-          </p>
+          <p>该引擎处于测试集成阶段</p>
         </div>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -243,9 +234,11 @@ export default {
    * 创建完毕
    */
   created() {
+    let _this = this;
     this.netHandle = new NetHandle(new QmodelOption());
-    this.netHandle.getToken();
-    this.getdata(this.formInline);
+    this.netHandle.getToken().then((a) => {
+      _this.getdata(_this.formInline);
+    });
   },
 
   /**
@@ -254,15 +247,17 @@ export default {
   methods: {
     // 获取dwg列表
     getdata(parameter) {
+      debugger;
       this.loading = true;
       let _this = this;
+
       /***
        * demo ,简单合并请求
        */
       this.netHandle
         .getDwgs(10000)
-        .then((res) => {  
-          console.log(res);       
+        .then((res) => {
+          console.log(res);
           _this.loading = false;
           if (res.success == false) {
             _this.$message({
@@ -342,10 +337,8 @@ export default {
         this.editForm.deptNo = "";
       }
     },
-    openModel:function(rowindex,row){
-      
-      window.location.href =window.location.origin+ "/#/dwg?file="+row.ext1;
-
+    openModel: function (rowindex, row) {
+      window.location.href = window.location.origin + "/#/dwg?file=" + row.ext1;
     },
     // 编辑、增加页面保存方法
     submitForm(editData) {

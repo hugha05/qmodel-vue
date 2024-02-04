@@ -83,7 +83,6 @@ export default {
   name: "Demo6",
   data() {
     return {
-      viewerDemo: null,
       //你需要打开的模型名称放这里。
       modelName: "test.rvt",
       isCompont: true,
@@ -129,8 +128,6 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
-      _this.viewerDemo = parm;
-      console.log("组件Demo", parm);
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
       qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {});
       qmodel.set_select_callback(function (id) {

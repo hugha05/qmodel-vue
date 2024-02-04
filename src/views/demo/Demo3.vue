@@ -19,9 +19,8 @@ export default {
   name: "Demo3",
   data() {
     return {
-      viewerDemo: null,
       //你需要打开的模型名称放这里，模型文件是放在 这个目录"/static/localmodel/" ，您需要的文件先上传到官网，然后联系我们拷出来。
-      modelName: "167594419801656",
+      modelName: "p20240204",
       isLocal: true,
       isCompont: true,
       //移动窗体的属性
@@ -66,8 +65,6 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
-      _this.viewerDemo = parm;
-      console.log("组件Demo", parm);
 
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);

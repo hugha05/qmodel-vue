@@ -28,7 +28,7 @@ export default {
   data() {
     return {
       cesiumMsg: "0",
-      viewerDemo: null,
+
       //你需要打开的模型名称放这里。
       modelName: "黄河三桥7.17主体.rvt",
       isCompont: true,
@@ -160,9 +160,8 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
-      _this.viewerDemo = parm;
+
       qmodel.set_background(-1, -1);
-      console.log("组件Demo", parm);
       if (this.targetPosition.rotateZ) {
         qmodel.set_scene_rotate(this.targetPosition.rotateZ);
       }

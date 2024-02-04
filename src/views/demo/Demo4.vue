@@ -19,7 +19,6 @@ export default {
   name: "Demo4",
   data() {
     return {
-      viewerDemo: null,
       //你需要打开的模型名称放这里。
       modelName: "场地测试模型.rvt",
       isLocal: true,
@@ -66,8 +65,6 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
-      _this.viewerDemo = parm;
-      console.log("组件Demo", parm);
 
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);

@@ -72,7 +72,6 @@ export default {
   name: "Demo5",
   data() {
     return {
-      viewerDemo: null,
       //打开空模型，稍后再加载不同样式的。
       modelName: "null",
       isCompont: true,
@@ -119,8 +118,6 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
-      _this.viewerDemo = parm;
-      console.log("组件Demo", parm);
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
     },
 

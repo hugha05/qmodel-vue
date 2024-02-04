@@ -1244,6 +1244,8 @@
 <script>
 import "./bimjs/main.css";
 import { QMViewer } from "./view.js";
+var viewerDemo = null;
+var curQmodel = null;
 export default {
   name: "qmviewer",
   props: [
@@ -1256,8 +1258,8 @@ export default {
   ],
   data() {
     return {
-      viewerDemo: null,
-      curQmodel: null,
+      //   viewerDemo: null,
+      //   curQmodel: null,
     };
   },
   created() {
@@ -1278,10 +1280,10 @@ export default {
         window.qmodel = qmodelobj;
         qmodelobj.Name = "qm1";
       }
-      this.curQmodel = qmodelobj;
-      _this.$emit("callFather_before", this.curQmodel);
-      var viewerDemo = new QMViewer(this.curQmodel, this.forGis);
-      this._data.viewerDemo = viewerDemo;
+      curQmodel = qmodelobj;
+      _this.$emit("callFather_before", curQmodel);
+      viewerDemo = new QMViewer(curQmodel, this.forGis);
+
       qmodelobj.viewerDemo = viewerDemo;
       this.updateClientRects(false);
       if (this.forGis) {
@@ -1296,14 +1298,14 @@ export default {
       }
       viewerDemo.on_model_loaded_callback = function () {
         //此时才算完成模型的加载，qmodel开始正常工作
-        console.log("模型结构测试", _this.curQmodel.get_model_tree());
+        console.log("模型结构测试", curQmodel.get_model_tree());
         console.log(
           "模型加载完成回调，可以获取模型的一些信息。比如相机的位置",
-          _this.curQmodel.get_camera_json()
+          curQmodel.get_camera_json()
         );
         //其他回调可以在这时候写。
         if (!_this.isSecond) _this.initCallbackDemo();
-        _this.$emit("callFather_loaded", _this.curQmodel);
+        _this.$emit("callFather_loaded", curQmodel);
       };
       console.log(this.modelName);
       var model = this.modelName
@@ -1332,7 +1334,7 @@ export default {
     var leftBarControl = document.querySelector(".showimg");
     leftBarControl.removeEventListener("click", this.delayResize);
     console.log("level page");
-    this.curQmodel.destory_qmodel();
+    curQmodel.destory_qmodel();
     next();
   },
   methods: {
@@ -1365,7 +1367,7 @@ export default {
       modelRect.top = modelRect.top + padding;
       modelRect.width = modelRect.width - padding;
       modelRect.height = modelRect.height - padding;
-      this._data.viewerDemo.updateClientRects(modelRect, updateCanvas);
+      viewerDemo.updateClientRects(modelRect, updateCanvas);
     },
     handleResize() {
       this.updateClientRects(true);

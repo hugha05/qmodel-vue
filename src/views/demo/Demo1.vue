@@ -99,7 +99,6 @@ export default {
   name: "Demo1",
   data() {
     return {
-      viewerDemo: null,
       //你需要打开的模型名称放这里。
       modelName: "路灯、摄像机合设.rvt",
       isCompont: true,
@@ -151,8 +150,7 @@ export default {
       //   height: _this.qmodel_container.clientHeight,
       // });
       // qmmark.stopDraw();
-      _this.viewerDemo = parm;
-      console.log("组件Demo", parm);
+
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
       qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {
         if (markId == "c06e9566-1c04-4027-850c-4970b9edd428") {

@@ -1249,9 +1249,20 @@ NetHandle.prototype = {
     checkModelReAppend: function (modelName) {
         return this.CURRENT_PROJECT_IDs.has(modelName);
     },
-    getModelAppend: function (modelName) {
+    getModelAppend: function (modelName, isLocal) {
         let _this = this;
+        if (isLocal) {
+            return new Promise(function (resolve, reject) {
 
+                var fileid = modelName.substr(modelName.lastIndexOf('/') + 1, modelName.length);
+                _this.CURRENT_PROJECT_IDs.set(modelName, fileid);
+                _this.CURRENT_MODEL_IDs.set(modelName, fileid);
+                _this.CURRENT_MODEL_PATHs.set(modelName, modelName);
+                _this.CURRENT_FILE_CODES.set(modelName, fileid);
+                _this.MDV = true;
+                resolve(modelName);
+            });
+        }
         var reg = new RegExp('#', "g")
         var newstr = modelName.replace(reg, '>_<');
 
@@ -1946,7 +1957,7 @@ NetHandle.prototype = {
         if (!querysize)
             querysize = 500;
         if (!querypage) querypage = 0;
-
+        modelName1 = encodeURIComponent(modelName1);
         var urls = this.option.API_URL + '/pty-saves-byfilename?filename=' + modelName1 + '&size=' + querysize + '&page=' + querypage;
         return new Promise(function (resolve, reject) {
             _ajax({

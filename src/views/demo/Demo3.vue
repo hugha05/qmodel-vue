@@ -20,7 +20,8 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里，模型文件是放在 这个目录"/static/localmodel/" ，您需要的文件先上传到官网，然后联系我们拷出来。
-      modelName: "167594419801656",
+     // modelName:"http://www.qmodel.cn:8021//static/localmodel/167594419801656", 也可以这样写。用完整的路径，避免把模型放在项目资源中被覆盖。
+      modelName:  "/static/localmodel/" +"167594419801656",
       isLocal: true,
       isCompont: true,
       //移动窗体的属性

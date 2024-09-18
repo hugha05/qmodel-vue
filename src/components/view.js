@@ -38,7 +38,7 @@ import { Language, LanguageEnum } from './bimjs/language.js'
 //     var isiframe = viewerDemo.getUrlParam('iframe');
 
 
-var QMViewer = function (_qmodel, _hasGis) {
+var QMViewer = function(_qmodel, _hasGis) {
     this.qmdobj = _qmodel;
     this.qmdobj.FOURBOX = FOURBOX;
     this.qmdobj.toolbarPluginInit();
@@ -94,7 +94,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         hideDiv("qmodel_model_btn");
         hideDiv("property-panel");
         hideDiv("qrcode1");
-        var fff = function (b) {
+        var fff = function(b) {
             if (b) return "inline-block";
             else return "none";
         }
@@ -169,8 +169,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
             if (!qmParams.showTree) {
                 displayById("divTree", "none");
-            }
-            else if (qmParams.type != 2) {
+            } else if (qmParams.type != 2) {
                 if (qmParams.showTree && qmParams.opTree)
                     displayById("divTree", "block");
             }
@@ -234,7 +233,7 @@ var QMViewer = function (_qmodel, _hasGis) {
     //冒泡提示
     function qmodelShowTip(content, height, time) {
         //窗口的宽度 
-        var setOpacity = function (ele, opacity) {
+        var setOpacity = function(ele, opacity) {
             if (ele.style.opacity != undefined) {
                 ///兼容FF和GG和新版本IE
                 ele.style.opacity = opacity / 100;
@@ -244,7 +243,7 @@ var QMViewer = function (_qmodel, _hasGis) {
                 ele.style.filter = "alpha(opacity=" + opacity + ")";
             }
         }
-        var fadeout = function (ele) {
+        var fadeout = function(ele) {
             var opacity = 0;
             var speed = 12000;
             setOpacity(ele, 99);
@@ -254,7 +253,7 @@ var QMViewer = function (_qmodel, _hasGis) {
                 var count = speed / 1000;
                 var avg = (100 - opacity) / count;
                 var timer = null;
-                timer = setInterval(function () {
+                timer = setInterval(function() {
                     if (v - avg > opacity) {
                         v -= avg;
                         setOpacity(ele, v);
@@ -297,15 +296,15 @@ var QMViewer = function (_qmodel, _hasGis) {
         //  document.querySelector("#divProperty").preventScroll();
         //  document.querySelector("#divBfTree").preventScroll();
 
-        var dopreventScroll = function (doms) {
+        var dopreventScroll = function(doms) {
             var _scrollTop = 0;
             for (var i = 0; i < doms.length; i++) {
                 var _this = doms[i];
-                _this.addEventListener('DOMMouseScroll', function (e) {
+                _this.addEventListener('DOMMouseScroll', function(e) {
                     _scrollTop += e.detail > 0 ? 60 : -60;
                     e.preventDefault();
                 }, false);
-                _this.onmousewheel = function (e) {
+                _this.onmousewheel = function(e) {
                     if (e.currentTarget != _this)
                         return;
                     e = e || window.event;
@@ -314,17 +313,17 @@ var QMViewer = function (_qmodel, _hasGis) {
                     e.preventDefault();
                     e.stopPropagation();
                 };
-                _this.onmousedown = function (e) {
+                _this.onmousedown = function(e) {
                     e.returnValue = false;
                     e.preventDefault();
                     e.stopPropagation();
                 };
-                _this.onmouseup = function (e) {
+                _this.onmouseup = function(e) {
                     e.returnValue = false;
                     e.preventDefault();
                     e.stopPropagation();
                 };
-                _this.onclick = function (e) {
+                _this.onclick = function(e) {
                     e.returnValue = false;
                     e.preventDefault();
                     e.stopPropagation();
@@ -338,13 +337,13 @@ var QMViewer = function (_qmodel, _hasGis) {
 
         // $("#axial-progress").preventScroll();
         //   dopreventScroll(document.querySelectorAll("#axial-progress"));
-        bindEventBySelector("#treeComponent", 'click', function () {
+        bindEventBySelector("#treeComponent", 'click', function() {
             scope.qmdobj.load_components_property(1);
         });
-        bindEventBySelector("#treeAll", 'click', function () {
+        bindEventBySelector("#treeAll", 'click', function() {
             scope.qmdobj.load_components_property(0);
         });
-        bindEventBySelector("#treeLevel", 'click', function () {
+        bindEventBySelector("#treeLevel", 'click', function() {
             scope.qmdobj.load_components_property(2);
         });
 
@@ -356,15 +355,15 @@ var QMViewer = function (_qmodel, _hasGis) {
         //     applyScalar(scalar);
         // }
 
-        bindEventBySelector("#qmodel_model_btn", 'click', function (e) {
+        bindEventBySelector("#qmodel_model_btn", 'click', function(e) {
             scope.InitModelList();
         });
-        bindEventBySelector("#qmodel_tree_btn", 'click', function (e) {
+        bindEventBySelector("#qmodel_tree_btn", 'click', function(e) {
             var a = scope.qmdobj.refs["divTree"];
             if (a)
                 a.style.display = "block";
         });
-        bindEventBySelector(".qmd-properties", 'click', function (e) {
+        bindEventBySelector(".qmd-properties", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('properties');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -377,7 +376,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
         });
 
-        bindEventBySelector(".qmd-plan", 'click', function (e) {
+        bindEventBySelector(".qmd-plan", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('plan');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -390,19 +389,19 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
 
         });
-        bindEventBySelector("#property-plan-add", 'click', function (e) {
+        bindEventBySelector("#property-plan-add", 'click', function(e) {
             scope.qmdobj.refs["property-plan-dialog"].style.display = "block";
 
         });
-        bindEventBySelector("#property-plan-play", 'click', function (e) {
+        bindEventBySelector("#property-plan-play", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.doPlaySche();
         });
 
 
-        bindEventBySelector("#property-plan-add-save", 'click', function (e) {
+        bindEventBySelector("#property-plan-add-save", 'click', function(e) {
             scope.qmdobj.refs["property-plan-dialog"].style.display = "none";
             scope.qmdobj.netPlugin.saveSche(inp1.value, inp2.value).then(
-                function (r) {
+                function(r) {
                     if (r === 1) {
                         scope.qmdobj.toolbarPlugin.doRefreshSche();
                     }
@@ -410,7 +409,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             );
         });
 
-        bindEventBySelector(".qm-tabs-option", 'click', function (e) {
+        bindEventBySelector(".qm-tabs-option", 'click', function(e) {
 
 
             scope.qmdobj.refs["tab-zy"].classList.remove('active');
@@ -427,7 +426,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
 
         });
-        bindEventBySelector(".qmd-view", 'click', function (e) {
+        bindEventBySelector(".qmd-view", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('view');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -440,7 +439,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
 
         });
-        bindEventBySelector(".qmd-extmodel", 'click', function (e) {
+        bindEventBySelector(".qmd-extmodel", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('extmodel');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -453,7 +452,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
 
         });
-        bindEventBySelector(".qmd-material", 'click', function (e) {
+        bindEventBySelector(".qmd-material", 'click', function(e) {
 
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -467,22 +466,22 @@ var QMViewer = function (_qmodel, _hasGis) {
 
         });
 
-        bindEventBySelector("#property-view-add", 'click', function (e) {
+        bindEventBySelector("#property-view-add", 'click', function(e) {
             scope.qmdobj.refs["property-view-dialog"].style.display = "block";
 
         });
-        bindEventBySelector("#property-view-addpoint", 'click', function (e) {
+        bindEventBySelector("#property-view-addpoint", 'click', function(e) {
             scope.qmdobj.remove_all_marks();
-            scope.qmdobj.toolbarPlugin.setAddMark(true, function () {
+            scope.qmdobj.toolbarPlugin.setAddMark(true, function() {
                 scope.qmdobj.toolbarPlugin.setAddMark(false, null);
             });
         });
-        bindEventBySelector("#property-view-openAll", 'click', function (e) {
+        bindEventBySelector("#property-view-openAll", 'click', function(e) {
             scope.qmdobj.remove_all_marks();
             scope.qmdobj.toolbarPlugin.loadAllViewMark();
         });
 
-        bindEventBySelector(".qm-button-color", 'click', function (e) {
+        bindEventBySelector(".qm-button-color", 'click', function(e) {
             console.log(e.target.attributes['value'].value);
             var value = e.target.attributes['value'].value;
             if (!value) return;
@@ -491,7 +490,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         });
 
 
-        bindEventBySelector("#property-view-add-save", 'click', function (e) {
+        bindEventBySelector("#property-view-add-save", 'click', function(e) {
             scope.qmdobj.refs["property-view-dialog"].style.display = "none";
 
             var canvastmp = document.createElement('canvas');
@@ -518,7 +517,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
 
             var image = new Image();
-            image.onload = function () {
+            image.onload = function() {
                 var canvas = document.createElement('canvas'),
                     context = canvas.getContext('2d'),
                     beforeWidth = originWidth,
@@ -526,9 +525,9 @@ var QMViewer = function (_qmodel, _hasGis) {
                 canvas.width = targetWidth;
                 canvas.height = targetHeight;
                 context.drawImage(image, 0, 0, beforeWidth, beforeHeight, 0, 0, targetWidth, targetHeight);
-                canvas.toBlob(function (blob) {
+                canvas.toBlob(function(blob) {
                     scope.qmdobj.netPlugin.saveViewAndImg(inviewname ? inviewname.value : "", scope.qmdobj.get_camera_json(), scope.qmdobj.get_all_marks(), blob).then(
-                        function (r) {
+                        function(r) {
                             canvas = null;
                             if (r) {
                                 scope.qmdobj.toolbarPlugin.doRefreshView();
@@ -547,7 +546,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         });
 
 
-        bindEventBySelector(".qmd-section-axial", 'click', function (e) {
+        bindEventBySelector(".qmd-section-axial", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('section-axial');
             var checked = e.target.classList.contains('qm-checked');
 
@@ -559,7 +558,7 @@ var QMViewer = function (_qmodel, _hasGis) {
                 scope.qmdobj.refs["axiDiv"].style.display = "block";
             }
         });
-        bindEventBySelector(".qmd-information", 'click', function (e) {
+        bindEventBySelector(".qmd-information", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('information');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -575,7 +574,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
 
 
-        bindEventBySelector(".qmd-lookat", 'click', function (e) {
+        bindEventBySelector(".qmd-lookat", 'click', function(e) {
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
                 e.target.classList.remove('qm-checked');
@@ -627,7 +626,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             scope.qmdobj.toolbarPlugin.setLookAtCenter(!checked);
         }
 
-        bindEventBySelector(".qmd-set", 'click', function (e) {
+        bindEventBySelector(".qmd-set", 'click', function(e) {
             scope.qmdobj.toolbarPlugin.resetOperater('set');
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -676,7 +675,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
         });
 
-        bindEventBySelector(".qmd-map", 'click', function (e) {
+        bindEventBySelector(".qmd-map", 'click', function(e) {
 
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -704,7 +703,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             scope.qmdobj.set_stop_render(false);
         }
 
-        bindEventBySelector(".qmd-dingwei", 'click', function (e) {
+        bindEventBySelector(".qmd-dingwei", 'click', function(e) {
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
                 qmodelShowTip("已取消标签。", 30, 3);
@@ -717,7 +716,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         });
 
 
-        bindEventBySelector(".qmd-floor", 'click', function (e) {
+        bindEventBySelector(".qmd-floor", 'click', function(e) {
             var context = scope.qmdobj.refs['context-map'];
 
             context.style.display = "block";
@@ -730,7 +729,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         });
 
 
-        bindEventBySelector(".qmd-3D", 'click', function (e) {
+        bindEventBySelector(".qmd-3D", 'click', function(e) {
 
             var checked = e.target.classList.contains('qm-checked');
             if (checked) {
@@ -745,7 +744,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         //todo
 
 
-        bindEventBySelector(".qmd-home", 'click', function () {
+        bindEventBySelector(".qmd-home", 'click', function() {
             scope.qmdobj.toolbarPlugin.resetOperater('home'); //allreset
 
             scope.qmdobj.lookat_center();
@@ -757,8 +756,8 @@ var QMViewer = function (_qmodel, _hasGis) {
         //     console.log(e.target.value);
         //     onClipAdd(ClipIndex, e.target.value);
         // });
-        bindEventBySelector(".qmd-hide-slice", 'click', function () {
-            var resetRange = function (rangeName) {
+        bindEventBySelector(".qmd-hide-slice", 'click', function() {
+            var resetRange = function(rangeName) {
                 var aa = scope.qmdobj.refs[rangeName];
                 aa.value = "0,100";
                 aa.range0.value = 0;
@@ -770,7 +769,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             for (var i = 0; i < 6; i++)
                 scope.qmdobj.set_clip_persent(i, false);
         });
-        scope.qmdobj.refs['axial-progress1'].addEventListener('input', function () {
+        scope.qmdobj.refs['axial-progress1'].addEventListener('input', function() {
             console.log(this.value);
             var values = this.value.split(',');
             if (values.length != 2) return;
@@ -784,7 +783,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             } else
                 scope.qmdobj.set_clip_persent(0, false);
         });
-        scope.qmdobj.refs['axial-progress2'].addEventListener('input', function () {
+        scope.qmdobj.refs['axial-progress2'].addEventListener('input', function() {
             console.log(this.value);
             var values = this.value.split(',');
             if (values.length != 2) return;
@@ -798,7 +797,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             } else
                 scope.qmdobj.set_clip_persent(1, false);
         });
-        scope.qmdobj.refs['axial-progress3'].addEventListener('input', function () {
+        scope.qmdobj.refs['axial-progress3'].addEventListener('input', function() {
             console.log(this.value);
             console.log(this.value);
             var values = this.value.split(',');
@@ -1036,8 +1035,8 @@ var QMViewer = function (_qmodel, _hasGis) {
             updateTween: false,
             display: {
                 sceneAxis: true
-                //cameraAxis: true,
-                //controlAxis: true,
+                    //cameraAxis: true,
+                    //controlAxis: true,
             },
             viewport: {
                 camera: camera
@@ -1045,12 +1044,12 @@ var QMViewer = function (_qmodel, _hasGis) {
             viewer: _1
         });
         viewcube.enable();
-        controls.addEventListener('change', function () {
+        controls.addEventListener('change', function() {
             // sync viewcube with new camera rotation
             viewcube.updateOrientation();
         });
 
-        viewcube.addEventListener('update', function (event) {
+        viewcube.addEventListener('update', function(event) {
             //TODO: position and rotate camera around it's target
             var yawPitch = event.direction;
             var view = event.view;
@@ -1068,11 +1067,11 @@ var QMViewer = function (_qmodel, _hasGis) {
         contextMenuCreater = new ContextMenuCreater(scope.qmdobj.refs['context']);
         contextMenuCreater.createMenu();
         contextMenuCreater.enableMenu = qmodelSceneOption.enableMenu;
-        document.oncontextmenu = function (env) {
+        document.oncontextmenu = function(env) {
             if (env.target.id == "context")
                 return false;
         };
-        ThreeContainer.onclick = function () {
+        ThreeContainer.onclick = function() {
             var contextmenu = scope.qmdobj.refs["context"];
             if (contextmenu)
                 contextmenu.style.display = "none";
@@ -1194,7 +1193,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
     function initSettingDemo() {
 
-        scope.qmdobj.set_mouseclick_call(function (event) {
+        scope.qmdobj.set_mouseclick_call(function(event) {
             if (event.button != 2) return;
             if (contextMenuCreater.enableMenu == false) return;
             if (contextMenuCreater) contextMenuCreater.prepareMenu();
@@ -1219,32 +1218,32 @@ var QMViewer = function (_qmodel, _hasGis) {
 
         });
 
-        scope.qmdobj.refs['property-set1'].onclick = function () {
+        scope.qmdobj.refs['property-set1'].onclick = function() {
             this.classList.add('qm-checked');
             scope.qmdobj.refs['property-set2'].classList.remove('qm-checked');
             scope.qmdobj.refs['set-table1'].style.display = "block";
             scope.qmdobj.refs['set-table2'].style.display = "none";
         }
-        scope.qmdobj.refs['property-set2'].onclick = function () {
-            this.classList.add('qm-checked');
-            scope.qmdobj.refs['property-set1'].classList.remove('qm-checked');
-            scope.qmdobj.refs['set-table1'].style.display = "none";
-            scope.qmdobj.refs['set-table2'].style.display = "block";
-        }
-        //以下实现实时改变环境效果。
-        scope.qmdobj.refs['set-v3'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['property-set2'].onclick = function() {
+                this.classList.add('qm-checked');
+                scope.qmdobj.refs['property-set1'].classList.remove('qm-checked');
+                scope.qmdobj.refs['set-table1'].style.display = "none";
+                scope.qmdobj.refs['set-table2'].style.display = "block";
+            }
+            //以下实现实时改变环境效果。
+        scope.qmdobj.refs['set-v3'].addEventListener('change', function(e) {
             //触发效果 				
             console.log(e.target.value);
             scope.qmdobj.set_light(0xffffff, parseFloat(e.target.value));
         });
 
 
-        scope.qmdobj.refs['set-v4'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-v4'].addEventListener('change', function(e) {
             //触发效果 				
             console.log(e.target.value);
             scope.qmdobj.set_dir_light(0xffffff, parseFloat(e.target.value));
         });
-        scope.qmdobj.refs['set-ck5'].addEventListener('click', function (e) {
+        scope.qmdobj.refs['set-ck5'].addEventListener('click', function(e) {
             //触发效果 				
             console.log(e.target.value);
             if (e.target.checked)
@@ -1253,7 +1252,7 @@ var QMViewer = function (_qmodel, _hasGis) {
                 scope.qmdobj.remove_shadow();
         });
 
-        scope.qmdobj.refs['set-v1'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-v1'].addEventListener('change', function(e) {
             //触发效果 				
             console.log(e.target.value);
             var color = "0x" + e.target.value.substr(1, 7);
@@ -1261,7 +1260,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
         });
 
-        scope.qmdobj.refs['set-ck6'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-ck6'].addEventListener('change', function(e) {
             //触发效果 				
             if (e.target.checked)
                 scope.qmdobj.set_background(-1);
@@ -1271,7 +1270,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
         });
 
-        scope.qmdobj.refs['set-ck-clickCenter'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-ck-clickCenter'].addEventListener('change', function(e) {
             //触发效果 				
             if (e.target.checked)
                 scope.qmdobj.set_clickCenter(true);
@@ -1280,7 +1279,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
         });
 
-        scope.qmdobj.refs['set-ck-zoomLock'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-ck-zoomLock'].addEventListener('change', function(e) {
             //触发效果 				
             if (e.target.checked)
                 scope.qmdobj.set_zoomLock(true);
@@ -1289,7 +1288,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
         });
 
-        scope.qmdobj.refs['set-ck-damping'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-ck-damping'].addEventListener('change', function(e) {
             //触发效果 				
             if (e.target.checked)
                 scope.qmdobj.set_enable_damping(true);
@@ -1299,7 +1298,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         });
 
 
-        scope.qmdobj.refs['set-sel2'].addEventListener('change', function (e) {
+        scope.qmdobj.refs['set-sel2'].addEventListener('change', function(e) {
             //触发效果 		
             if (!scope.qmdobj.refs['set-ck6'].checked) return;
             scope.qmdobj.set_background(-1, e.target.value);
@@ -1314,7 +1313,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
     function initCallBackDemo() {
 
-        scope.qmdobj.refs["property-extmodel-edit-open"].onclick = function () {
+        scope.qmdobj.refs["property-extmodel-edit-open"].onclick = function() {
             if (renderer2)
                 renderer2.domElement.style.display = "none";
             var a = scope.qmdobj.refs["property-extmodel-edit-open"];
@@ -1323,7 +1322,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             b.style.display = "inline-block";
             scope.qmdobj.set_ext_move_statu(true);
         }
-        scope.qmdobj.refs["property-extmodel-edit-exit"].onclick = function () {
+        scope.qmdobj.refs["property-extmodel-edit-exit"].onclick = function() {
             if (renderer2)
                 renderer2.domElement.style.display = "block";
             var a = scope.qmdobj.refs["property-extmodel-edit-exit"];
@@ -1332,18 +1331,18 @@ var QMViewer = function (_qmodel, _hasGis) {
             b.style.display = "inline-block";
             scope.qmdobj.set_ext_move_statu(false);
         }
-        scope.qmdobj.refs["property-extmodel-edit-close"].onclick = function () {
+        scope.qmdobj.refs["property-extmodel-edit-close"].onclick = function() {
             var a = scope.qmdobj.refs["property-extmodel-dialog"];
             a.style.display = "none";
             scope.qmdobj.debugSetQmTransformOpen(false);
         }
 
 
-        scope.qmdobj.refs["btn-setDefaultView"].onclick = function () {
+        scope.qmdobj.refs["btn-setDefaultView"].onclick = function() {
             scope.qmdobj.save_view("封面");
         }
 
-        scope.qmdobj.refs["property-set-save"].onclick = function () {
+        scope.qmdobj.refs["property-set-save"].onclick = function() {
             var e = document.querySelector(".qmd-set");
             e.classList.remove('qm-checked');
 
@@ -1389,7 +1388,7 @@ var QMViewer = function (_qmodel, _hasGis) {
         };
 
 
-        scope.qmdobj.refs["property-extmodel-edit-save"].onclick = function () {
+        scope.qmdobj.refs["property-extmodel-edit-save"].onclick = function() {
             var a = scope.qmdobj.refs["property-extmodel-dialog"];
             var tf = scope.qmdobj.get_model_transform();
             if (tf) {
@@ -1408,8 +1407,8 @@ var QMViewer = function (_qmodel, _hasGis) {
             }
         };
     }
-    this.InitModelList = function () {
-        window.onOpen = function (e) {
+    this.InitModelList = function() {
+        window.onOpen = function(e) {
             console.log(e);
             //todo 请用户自己改造。
             var ln = document.URL.indexOf('?');
@@ -1419,7 +1418,7 @@ var QMViewer = function (_qmodel, _hasGis) {
             location.reload();
             // window.open(url1);
         };
-        window.translateModel = function (e) {
+        window.translateModel = function(e) {
             console.log("todo");
 
         };
@@ -1472,11 +1471,11 @@ var QMViewer = function (_qmodel, _hasGis) {
             });
         });
     };
-    this.resetDOM = function (params) {
+    this.resetDOM = function(params) {
         doForDOM(params);
     };
     //模型初始化。
-    this.loadModel = function (modelName, type) {
+    this.loadModel = function(modelName, type) {
         //模型名称
         var model = modelName ? modelName : getUrlParam('model');
         if (!model) return;
@@ -1505,7 +1504,8 @@ var QMViewer = function (_qmodel, _hasGis) {
             //  model = 'http://www.qmodel.cn:9107/resourceHandle/file/downloadByPath/20191205/161899279759046';
             qmParams.noServerKey = model.substring(model.lastIndexOf('\\') + 1, 100);
             qmParams.noServer = true;
-            model = window.location.origin + '/' + model;
+            if (model.substr(0, 4) != "http")
+                model = window.location.origin + '/' + model;
             console.log('qmodel将以无后端服务版本运行。');
         }
         //----------type=2加载gltf
@@ -1544,7 +1544,7 @@ var QMViewer = function (_qmodel, _hasGis) {
 
     };
     //旧接口保留。新接口分离开页面设置和模型画布设置。为updateClientRects_div和updateClientRects_canvas
-    this.updateClientRects = function (rect, force = true) {
+    this.updateClientRects = function(rect, force = true) {
         console.log('resize');
         var qmodeldvr = getRenderRects();
         var r = rect ? rect : qmodeldvr;
@@ -1560,13 +1560,13 @@ var QMViewer = function (_qmodel, _hasGis) {
             this.qmdobj.set_clientrects(qmodeldvr.left, qmodeldvr.top, qmodeldvr.width, qmodeldvr.height);
         }
     };
-    this.updateClientRects_canvas = function (rect) {
+    this.updateClientRects_canvas = function(rect) {
         var qmodeldvr = rect ? rect : getRenderRects();
         this.qmdobj.set_clientrects(qmodeldvr.left, qmodeldvr.top, qmodeldvr.width, qmodeldvr.height);
 
     };
 
-    this.updateClientRects_div = function (rect) {
+    this.updateClientRects_div = function(rect) {
         var r = rect ? rect : getRenderRects();
         var modeldiv = this.qmdobj.refs['qmodel-div'];
         modeldiv.style.height = r.height + 'px';

@@ -1313,7 +1313,7 @@ export default {
         : viewerDemo.getUrlParam("model");
       if (model) {
         if (this.isLocal) {
-          model = "/static/localmodel/" + model;
+          model = model;
           viewerDemo.loadModel(model, 5);
         } else viewerDemo.loadModel(model);
       } else {
@@ -1344,29 +1344,39 @@ export default {
       var modelRect = null;
       console.log(this.$refs);
       var modeldiv = this.$refs["qmodel-div"].parentNode;
-      var pntdivrec = modeldiv.getClientRects();
-      if (pntdivrec.length)
-        modelRect = modelRect = {
-          left: pntdivrec[0].left,
-          top: pntdivrec[0].top,
-          width: pntdivrec[0].width,
-          height: pntdivrec[0].height,
-        };
-      else
-        modelRect = {
-          left: 0,
-          top: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
+     
+      var getCanvasPosition = function(canvasdiv) {
+      let offsetLeft = canvasdiv.offsetLeft;
+      let offsetTop = canvasdiv.offsetTop;
+      let parent = canvasdiv.offsetParent;
+    
+      while (parent && parent !== document.body) {
+        offsetLeft += parent.offsetLeft;
+        offsetTop += parent.offsetTop;
+        offsetLeft += parseInt(getComputedStyle(parent).borderLeftWidth, 10) || 0;
+        offsetTop += parseInt(getComputedStyle(parent).borderTopWidth, 10) || 0;
+        offsetLeft += parseInt(getComputedStyle(parent).paddingLeft, 10) || 0;
+        offsetTop += parseInt(getComputedStyle(parent).paddingTop, 10) || 0;
+        parent = parent.offsetParent;
+      }
+    
+      return {
+        x: offsetLeft,
+        y: offsetTop
+      };
+    }
+   
+    var canvaspos=getCanvasPosition(modeldiv);
 
       //关于padding，需要偏移 比如本框架中，由el-main的样式产生了四边各20Px的偏移。
       var padding = 20;
       if (this.isCompont) padding = 0;
-      modelRect.left = modelRect.left + padding;
-      modelRect.top = modelRect.top + padding;
-      modelRect.width = modelRect.width - padding;
-      modelRect.height = modelRect.height - padding;
+      modelRect={};
+      modelRect.left = canvaspos.x;
+      modelRect.top = canvaspos.y;
+      modelRect.width = modeldiv.offsetWidth;
+      modelRect.height = modeldiv.offsetHeight;
+      console.log("qmviewer's position",modelRect);
       viewerDemo.updateClientRects(modelRect, updateCanvas);
     },
     handleResize() {

@@ -124,11 +124,12 @@ export default {
     onSetWhite() {
       var params = qmodel.get_option();
       params.autotransp = true;
-      params.transpvalue = 0;
+      params.transpvalue = 0.5;
+      params.force=true;//强制按用户参数执行
       params.type = 0;
       var _this = this;
       //该参数可以上模型在加载时，全部换成统一的材质，实现大量的合批提效。在运维模型以透明模型为主的场景中，可以先这样设置，避免加载过多的贴图纹理。
-      qmodel.open_other_model("test.rvt", params).then((e) => {
+      qmodel.open_other_model("BIMFACE示例模型.rvt", params).then((e) => {
         _this.onModelLoaded();
       });
     },
@@ -151,11 +152,11 @@ export default {
     onSetBloom() {
       qmodel.set_bloom_open();
       qmodel.set_bloom(
-        ["*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"],
+        ["*2634^0^dba8ee4c-c31c-4754-9bd7-30f3b2d7e496-0004143f"],
         0xff0000
       );
       qmodel.set_bloom(
-        ["*1199^0^ae8b4e75-e47d-473a-8255-a4634e701f79-000e7247"],
+        ["*2634^0^dba8ee4c-c31c-4754-9bd7-30f3b2d7e496-0004143f"],
         0x00ff22
       );
       //发光的效果，跟光源强度、发光颜色都有关。需要自己多试找到更好的组合。
@@ -167,10 +168,10 @@ export default {
     },
     onSetMark() {
       qmodel.set_mark(
-        '[{"rid":"*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a","position":[18.0522259116305,2.9229183662912277,26.86281980702161],"pngNum":12,"markId":"e9435c0f-743a-4308-b42f-c037b84356fd","type":1}]'
+        '[{"rid":"*2634^0^dba8ee4c-c31c-4754-9bd7-30f3b2d7e496-0004143f","position":[18.0522259116305,2.9229183662912277,26.86281980702161],"pngNum":12,"markId":"e9435c0f-743a-4308-b42f-c037b84356fd","type":1}]'
       );
       qmodel.set_mark(
-        '{"rid":"*1199^0^ae8b4e75-e47d-473a-8255-a4634e701f79-000e7247","position":[-21.294466707863336,31.808514314042142,31.063299689029407],"pngNum":6,"markId":"70d02fa1-695c-43a7-af62-f2167703a44c","type":1}',
+        '{"rid":"*2634^0^c5ca341a-0d39-49c1-bf36-52df6386dabd-0004ef14","position":[-13.036964224455623,-34.84194354715854,10.503322070548649],"pngNum":6,"markId":"70d02fa1-695c-43a7-af62-f2167703a44c","type":1}',
         "这是一棵树"
       );
     },

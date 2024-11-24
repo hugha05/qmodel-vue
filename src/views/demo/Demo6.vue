@@ -84,7 +84,7 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里。
-      modelName: "test.rvt",
+      modelName: "rac_basic_sample_project.rvt",
       isCompont: true,
       //移动窗体的属性
       title: "施工常用接口",
@@ -140,9 +140,9 @@ export default {
       //如果您要绑定进度用时间轴控制，则可以通过分类或者框选，获得ID数组跟业务进行绑定。有可能这里的数据量会比较大，注意存储的设计。
       qmodel.set_all_comps_visiblity(0, 0);
       var ids = [
-        "*1199^0^7cce6b00-0763-4991-acce-01cfe02128f7-0007fb37",
-        "*1199^0^d9a4583b-3667-47f2-9136-29137bbc6cf9-00077b4e",
-        "*1199^0^ef4ad1cb-015c-4bb6-9030-e7bb82f1dd34-0006473c",
+        "*1723^0^7cce6b00-0763-4991-acce-01cfe02128f7-0007fb37",
+        "*1723^0^d9a4583b-3667-47f2-9136-29137bbc6cf9-00077b4e",
+        "*1723^0^ef4ad1cb-015c-4bb6-9030-e7bb82f1dd34-0006473c",
       ];
       qmodel.set_comps_visiblity(ids, true);
     },
@@ -158,7 +158,7 @@ export default {
       qmodel.set_tree_visiblity(0, 245423, -2001330, true);
     },
     onEvent3() {
-      var ids = ["*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"];
+      var ids = ["*1723^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"];
       qmodel.set_comps_visiblity(ids, true);
       var camera1 =
         '{"eye":{"x":-65.30184107979557,"y":-77.27714835199805,"z":59.79005815005972},"center":[0.4197683763000484,-10.75654232501985,17.671263614186657],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":1.0063441337893548,"_y":-0.6955641413324052,"_z":-0.3854504846640515,"_order":"XYZ"},"target":{"x":0.4197683763000484,"y":-10.75654232501985,"z":17.671263614186657}}';
@@ -168,22 +168,22 @@ export default {
       qmodel.set_all_comps_visiblity(1, true);
     },
     onEvent5() {
-      var ids = ["*1199^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068454"];
+      var ids = ["*1723^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068454"];
       qmodel.set_comps_color(ids, 0x0000ff);
       ids = [
-        "*1199^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068ac9",
-        "*1199^0^ef57b02a-5e81-49e7-93bb-ae5f002d921c-00030826",
-        "*1199^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068a2c",
+        "*1723^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068ac9",
+        "*1723^0^ef57b02a-5e81-49e7-93bb-ae5f002d921c-00030826",
+        "*1723^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068a2c",
       ];
       qmodel.set_comps_color(ids, 0xffff00);
     },
     onEvent6() {
-      var ids = ["*1199^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"];
+      var ids = ["*1723^0^a6aa132d-ccd7-408f-b2f9-ed67350c8c3a-0003b64a"];
       qmodel.set_comps_transparency(ids, 0.5);
       ids = [
-        "*1199^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068ac9",
-        "*1199^0^ef57b02a-5e81-49e7-93bb-ae5f002d921c-00030826",
-        "*1199^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068a2c",
+        "*1723^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068ac9",
+        "*1723^0^ef57b02a-5e81-49e7-93bb-ae5f002d921c-00030826",
+        "*1723^0^c85e5be0-d8d5-4148-836f-b55e711ef373-00068a2c",
       ];
       qmodel.set_comps_transparency(ids, 0.3, 0xffff00);
     },

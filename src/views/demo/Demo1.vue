@@ -8,10 +8,10 @@
       v-bind:isCompont="isCompont"
       @callFather_loaded="callFather_loaded"
     ></qmviewer>
-    <div ref="svg1" style="position: absolute; width: 100%; height: 100%"></div>
+    <!-- <div ref="svg1" style="position: absolute; width: 100%; height: 100%"></div> -->
     <transition class="move_root">
       <!--    绑定style中top和left-->
-      <div class="moveBox" :style="position" v-show="show">
+      <div id="popupDiv" class="moveBox" :style="position" v-show="show">
         <div
           class="moveHead"
           @mousedown="mousedown"
@@ -26,7 +26,7 @@
         <div class="content">
           <!--插槽-->
           <slot>
-            <p>点击摄像机弹出div显示监控录像</p>
+            <p>点击构件弹出div显示窗口</p>
             <button
               type="button"
               class="el-button el-button--primary el-button--small"
@@ -39,7 +39,7 @@
               class="el-button el-button--primary el-button--small"
               @click="onLookatCamera()"
             >
-              聚焦到摄像机
+              定位相机
             </button>
             <button
               type="button"
@@ -76,13 +76,13 @@
             >
               插入自定义标签
             </button>
-            <button
+            <!-- <button
               type="button"
               class="el-button el-button--primary el-button--small"
               @click="onMove()"
             >
               标签随灯往上移
-            </button>
+            </button> -->
           </slot>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里。
-      modelName: "路灯、摄像机合设.rvt",
+      modelName: "rac_basic_sample_project.rvt",
       isCompont: true,
       //移动窗体的属性
       title: "常规示例操作",
@@ -153,20 +153,20 @@ export default {
 
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
       qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {
-        if (markId == "c06e9566-1c04-4027-850c-4970b9edd428") {
+        if (markId == "26e07856-3db3-4e08-b663-b1c55b23432") {
           console.log("已经绑定了的设备，弹出自己期望显示的业务");
-          clickOne();
+          // clickOne();
           popupDiv.style.display = "block";
           popupDiv.style.left = document.body.clientWidth / 2 - 400 + "px";
         }
         if (markId == "6a5d17e4-b2ff-4730-be1f-c331b26bd120") {
           qmodel.set_camera_json(
-            '{"eye":{"x":-0.1688275661215355,"y":4.416251250003322,"z":8.568297278938749},"center":[-1.6436239187885207,-1.1655796787119854,1.8992263607385382],"up":{"x":0,"y":0,"z":1},"rotation":{"_x":-0.6366947634658644,"_y":0.1671367997042032,"_z":2.9202904757770347,"_order":"XYZ"},"target":{"x":-1.705786169643683,"y":-1.0000325953296567,"z":1.2432429923990966}}'
+            '{"eye":{"x":69.49357890491628,"y":-13.136196627740283,"z":36.720009519250326},"center":[69.52208437245262,-3.182057679951878,31.909883991950235],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":1.1206555605691817,"_y":-0.0025784111816608162,"_z":-0.0012459602331788891,"_order":"XYZ"},"target":{"x":69.52208437245262,"y":-3.182057679951878,"z":31.909883991950235}}'
           );
         }
         if (markId == "26e07856-3db3-4e08-b663-b1c55b53f77a") {
           qmodel.set_camera_json(
-            '{"eye":{"x":-33.33892420121393,"y":6.369234671988828,"z":26.710389169725765},"center":[-2.0939587472649652,-0.9799506471581321,17.61388356575832],"up":{"x":0,"y":0,"z":1},"rotation":{"_x":-0.679547364772498,"_y":-1.212658538345548,"_z":-2.2825869153665237,"_order":"XYZ"},"target":{"x":-2.0939587472649652,"y":-0.9799506471581321,"z":17.61388356575832}}'
+            '{"eye":{"x":43.861859287948846,"y":18.93042115671141,"z":37.80756456606391},"center":[51.153319113356154,8.651613856413835,32.12936101908768],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-1.0660981808888346,"_y":-0.5556633043481443,"_z":-2.8580400844031018,"_order":"XYZ"},"target":{"x":51.153319113356154,"y":8.651613856413835,"z":32.12936101908768}}'
           );
         }
         qmodel.remove_mark_byid(markId);
@@ -174,9 +174,9 @@ export default {
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);
         console.log(cmps);
-        if (cmps.cmpid == "0^aac36e3c-204c-4850-b3f4-3981d74199a8-00031fae") {
+        if (cmps.cmpid == "*1723^0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a9") {
           console.log("已经绑定了的设备，弹出自己期望显示的业务");
-          clickOne();
+          // clickOne();
           popupDiv.style.display = "block";
           popupDiv.style.left = document.body.clientWidth / 2 - 400 + "px";
         }
@@ -224,67 +224,63 @@ export default {
     },
     onLookatCamera() {
       qmodel.set_camera_json(
-        '{"eye":{"x":1.7739444682529881,"y":3.8909847363431505,"z":28.028321084419353},"center":[-1.1206373760724215,-0.8691064129465396,25.472137039997243],"up":{"x":0,"y":0,"z":1},"rotation":{"_x":-1.0779862148471873,"_y":0.491825115063195,"_z":2.8932362076657947,"_order":"XYZ"},"target":{"x":-1.1206373760724215,"y":-0.8691064129465396,"z":25.472137039997243}}'
+        '{"eye":{"x":77.81049515217032,"y":-10.206596741124923,"z":16.72460490400909},"center":[53.226324466260124,-6.7505374918505225,1.1811021566390991],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":0.21878834174356265,"_y":0.9960418689080575,"_z":1.3118327813335866,"_order":"XYZ"},"target":{"x":53.226324466260124,"y":-6.7505374918505225,"z":1.1811021566390991}}'
       );
     },
     onCreateMark() {
       qmodel.reset_marks(
-        '[{"rid":"0^aac36e3c-204c-4850-b3f4-3981d74199a8-00031fae","position":[-1.2362111553966582,-1.1062629893716025,25.868793776596398],"pngNum":8,"markId":"c06e9566-1c04-4027-850c-4970b9edd428"}]'
+        '[{"rid":"*1723^0^05305b4b-b8cf-4c6b-ab67-2f5e121c1c6f-000be0b4","position":[53.226324466260124,-6.7505374918505225,1.1811021566390991],"pngNum":8,"markId":"c06e9566-1c04-4027-850c-4970b9edd428"}]'
       );
     },
     onClearMark() {
       qmodel.remove_all_marks();
     },
     onMove() {
-      var start = { x: 6, y: -1, z: 32 };
+      var start = { x:15.412470938370802,y:2.0725881652827116,z:28.588106499498366 };
+      var end = { x: 6, y: -1, z: 40 };
       //start可以不传，表示在原始的位置出发。这个位置可以通过鼠标点击获取一个大概，相对原点的距离单位是英尺
       qmodel.set_animation(
-        start,
-        { x: 7.087450814375089, y: -0.6730530261993408, z: 45 },
+        null,
+        end,
         5,
         false,
-        "*351^0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb",
+        "*1723^0^4269d745-d78a-4cca-860f-a55b170715ad-000775b1",
         0xff0000
       );
     },
 
     onlookat() {
-      qmodel.lookat_comp("0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb");
+      qmodel.lookat_comp("*1723^0^705e25a1-127e-4d76-b5f5-4e766ef073a3-000f0a9c");
     },
     onLookatBox() {
-      var a = qmodel.get_cmps_box3([
-        "0^aac36e3c-204c-4850-b3f4-3981d74199a8-00031fae",
-        "0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb",
-      ]);
+      var a = qmodel.get_cmps_box3(
+      ['*1723^0^05305b4b-b8cf-4c6b-ab67-2f5e121c1c6f-000be04c', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3654', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c367d', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c367f', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3656', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3618']
+      );
       qmodel.lookat_box(a, true);
     },
     onAddDom() {
       var domMap = this.domMap;
       qmodel.set_camera_json(
-        '{"eye":{"x":33.44451435846367,"y":28.406398929273283,"z":60.85829029594977},"center":[-10.779460446763553,-15.817575875953931,16.634315490722656],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-0.7853981633974491,"_y":0.6154797086703878,"_z":2.617993877991495,"_order":"XYZ"},"target":{"x":-10.779460446763553,"y":-15.817575875953931,"z":16.634315490722656}}'
+      '{"eye":{"x":13.549785838549292,"y":64.68202268318444,"z":65.74573200863995},"center":[15.957474217427894,1.5082252766749757,29.174747927783276],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-1.0460399128169064,"_y":-0.032972042324058266,"_z":-3.122511083623815,"_order":"XYZ"},"target":{"x":15.957474217427894,"y":1.5082252766749757,"z":29.174747927783276}}'
       );
       var markInfos = [];
       markInfos.push({
         id: "mark-1",
-        AName: "灯",
+        AName: "文字说明1",
         AValue: "LD-AS-033",
         position: {
-          x: 7.340332522786672,
-          y: -0.6730530261993408,
-          z: 32.99942225402712,
+          x:16.646529804350347,y:1.9004678116519695,z:28.767021400051007
         },
       });
       markInfos.push({
         id: "mark-2",
-        AName: "底座",
+        AName: "文字说明2",
         AValue: "DZ-AS-034",
         position: {
-          x: -1.7940182688461377,
-          y: -0.8507136035830527,
-          z: 0.08202099800110219,
+         x:-8.484584828221255,y:9.433747410774231,z:11.07797387774523
         },
       });
-      var testMarkMove = "*351^0^aac36e3c-204c-4850-b3f4-3981d74199a8-00032dcb";
+      var testMarkMove = "*1723^0^4269d745-d78a-4cca-860f-a55b170715ad-000775b1";
       markInfos.forEach((p) => {
         var dom = document.createElement("div");
 
@@ -312,13 +308,17 @@ export default {
     },
     onSetMark() {
       qmodel.set_mark(
-        '[{"rid":"0^aac36e3c-204c-4850-b3f4-3981d74199a8-00031fb4","position":[-1.6436239187885207,-1.1655796787119854,1.8992263607385382],"pngNum":7,"markId":"6a5d17e4-b2ff-4730-be1f-c331b26bd120"}]',
+        '[{"rid":"0^6935fb4c-680f-4619-8a02-08c35d35e531-00087694","position":[66.75674154693428,-3.311463331983633,32.0655518088643],"pngNum":7,"markId":"6a5d17e4-b2ff-4730-be1f-c331b26bd120"}]',
         "产品生命周期管理（product lifecycle management，PLM）"
       );
 
       qmodel.set_mark(
-        ' [{"rid":"0^aac36e3c-204c-4850-b3f4-3981d74199a8-00031fb4","position":[-2.2109116729363345,-1.0376837245370663,10.173347638387316],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b53f77a"}]',
+        ' [{"rid":"0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a1","position":[51.352375991811584,8.547770372554739,31.955901842864414],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b53f77a"}]',
         "QModel越来越好！！！"
+      );
+      qmodel.set_mark(
+        ' [{"rid":"0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a9","position":[59.31106995119104,2.651030231962594,31.877241317781422],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b23432"}]',
+        "QModel标签点击弹窗"
       );
     },
     // 关闭编辑、增加弹出框

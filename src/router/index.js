@@ -11,8 +11,8 @@ import Demo4 from '@/views/demo/demo4';
 import Demo5 from '@/views/demo/demo5';
 import Demo6 from '@/views/demo/demo6';
 import DemoCesium from '@/views/demo/DemoCesium';
-import DemoGltf from '@/views/demo/DemoGltf';
-import Demo2D_3D from '@/views/demo/Demo2D_3D';
+// import DemoGltf from '@/views/demo/DemoGltf';
+// import Demo2D_3D from '@/views/demo/Demo2D_3D';
 import DemoCompare from '@/views/demo/DemoCompare';
 // 首页
 import index from '@/views/index';
@@ -77,171 +77,171 @@ export default new Router({
         component: index,
         iconCls: 'el-icon-tickets',
         children: [{
-            path: '/goods/ModelMgr',
-            name: '模型列表',
-            component: ModelMgr,
-            meta: {
-                requireAuth: true
+                path: '/goods/ModelMgr',
+                name: '模型列表',
+                component: ModelMgr,
+                meta: {
+                    requireAuth: true
+                }
+            }, {
+                path: '/goods/DwgMgr',
+                name: '图纸列表',
+                component: DwgMgr,
+                meta: {
+                    requireAuth: true
+                }
+            }, {
+                path: '/qmodel',
+                name: '模型管理',
+                component: QModelViewer,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/dwg',
+                name: '图纸浏览',
+                component: Demo2D,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/Demo1',
+                name: '示例1-标签应用',
+                component: Demo1,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/DemoCesium',
+                name: '示例2-Cesium',
+                component: DemoCesium,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/Demo3',
+                name: '示例3-本地模型',
+                component: Demo3,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/Demo4',
+                name: '示例4-合并模型',
+                component: Demo4,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/Demo5',
+                name: '示例5-特殊效果',
+                component: Demo5,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/demo/Demo6',
+                name: '示例6-施工常用',
+                component: Demo6,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            // {
+            //     path: '/demo/DemoGltf',
+            //     name: '示例7-加载GLTF',
+            //     component: DemoGltf,
+            //     meta: {
+            //         requireAuth: true
+            //     }
+            // },
+            // {
+            //     path: '/demo/Demo2D_3D',
+            //     name: '示例8-二三维联动',
+            //     component: Demo2D_3D,
+            //     meta: {
+            //         requireAuth: true
+            //     }
+            // },
+            {
+                path: '/demo/DemoCompare',
+                name: '示例9-模型对比',
+                component: DemoCompare,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/goods/Goods',
+                name: '更新说明',
+                component: Goods,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/user',
+                name: '用户管理',
+                component: user,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/Module',
+                name: '菜单管理',
+                component: Module,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/Role',
+                name: '角色管理',
+                component: Role,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/Dept',
+                name: '公司管理',
+                component: Dept,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/Variable',
+                name: '系统环境变量',
+                component: Variable,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/system/Permission',
+                name: '权限管理',
+                component: Permission,
+                meta: {
+                    requireAuth: true
+                }
+            },
+            {
+                path: '/charts/statistics',
+                name: '数据可视化',
+                component: statistics,
+                meta: {
+                    requireAuth: true
+                }
             }
-        }, {
-            path: '/goods/DwgMgr',
-            name: '图纸列表',
-            component: DwgMgr,
-            meta: {
-                requireAuth: true
-            }
-        }, {
-            path: '/qmodel',
-            name: '模型管理',
-            component: QModelViewer,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/dwg',
-            name: '图纸浏览',
-            component: Demo2D,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo1',
-            name: '示例1-标签应用',
-            component: Demo1,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/DemoCesium',
-            name: '示例2-Cesium',
-            component: DemoCesium,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo3',
-            name: '示例3-本地模型',
-            component: Demo3,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo4',
-            name: '示例4-合并模型',
-            component: Demo4,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo5',
-            name: '示例5-特殊效果',
-            component: Demo5,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo6',
-            name: '示例6-施工常用',
-            component: Demo6,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/DemoGltf',
-            name: '示例7-加载GLTF',
-            component: DemoGltf,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/Demo2D_3D',
-            name: '示例8-二三维联动',
-            component: Demo2D_3D,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/demo/DemoCompare',
-            name: '示例9-模型对比',
-            component: DemoCompare,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/goods/Goods',
-            name: '更新说明',
-            component: Goods,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/user',
-            name: '用户管理',
-            component: user,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/Module',
-            name: '菜单管理',
-            component: Module,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/Role',
-            name: '角色管理',
-            component: Role,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/Dept',
-            name: '公司管理',
-            component: Dept,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/Variable',
-            name: '系统环境变量',
-            component: Variable,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/system/Permission',
-            name: '权限管理',
-            component: Permission,
-            meta: {
-                requireAuth: true
-            }
-        },
-        {
-            path: '/charts/statistics',
-            name: '数据可视化',
-            component: statistics,
-            meta: {
-                requireAuth: true
-            }
-        }
         ]
     }]
 })

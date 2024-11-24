@@ -1027,6 +1027,9 @@
               class="qm-button qmd-hide-slice iconfont icon-bim_gundongtiaozheng"
               title="隐藏"
             ></div>
+            <div class="qmd-clip-box iconfont icon-pouqiehe" style="font-size: 25px;padding-top: 5px;float: left;" title="自适应剖切">
+
+</div>
           </div>
           <div class="qm-section-range">
             <div class="qm-range">

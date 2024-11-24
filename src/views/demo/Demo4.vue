@@ -20,7 +20,7 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里。
-      modelName: "场地测试模型.rvt",
+      modelName: "rac_basic_sample_project.rvt",
       isLocal: true,
       isCompont: true,
       //移动窗体的属性
@@ -74,7 +74,7 @@ export default {
         });
       });
       //多合并一个模型吧，看看效果，随便找的
-      qmodel.append_models(["综合体1号（土建）.rvt"]).then((e) => {
+      qmodel.append_models(["BIMFACE示例模型.rvt"]).then((e) => {
         console.log("模型加载完成");
       });
     },

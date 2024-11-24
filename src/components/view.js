@@ -769,6 +769,14 @@ var QMViewer = function(_qmodel, _hasGis) {
             for (var i = 0; i < 6; i++)
                 scope.qmdobj.set_clip_persent(i, false);
         });
+        //20241123 增加自适应剖切
+        bindEventBySelector(".qmd-clip-box", 'click', function() {
+            var ids = qmodel.get_selection_ids();
+            if (ids.length == 0) {
+                qmodelShowTip("局部自适应剖切，请先选择构件", 30, 3);
+            } else
+                qmodel.set_clip_box(qmodel.get_cmps_box3(ids));
+        });
         scope.qmdobj.refs['axial-progress1'].addEventListener('input', function() {
             console.log(this.value);
             var values = this.value.split(',');

@@ -1027,9 +1027,11 @@
               class="qm-button qmd-hide-slice iconfont icon-bim_gundongtiaozheng"
               title="隐藏"
             ></div>
-            <div class="qmd-clip-box iconfont icon-pouqiehe" style="font-size: 25px;padding-top: 5px;float: left;" title="自适应剖切">
-
-</div>
+            <div
+              class="qmd-clip-box iconfont icon-pouqiehe"
+              style="font-size: 25px; padding-top: 5px; float: left"
+              title="自适应剖切"
+            ></div>
           </div>
           <div class="qm-section-range">
             <div class="qm-range">
@@ -1271,6 +1273,12 @@ export default {
     let _this = this;
     this.$nextTick(function () {
       var qmodelobj = new QModelX.QModel();
+      qmodelobj.loading_event_overload.doProgressPlay = function (
+        title,
+        value
+      ) {
+        console.log("title", title, value);
+      };
       qmodelobj.refs = this.$refs;
       var colorrgb = "rgb(51, 65, 87)";
       var colorrgba = "rgba(51, 65, 87,0.55)";
@@ -1347,39 +1355,41 @@ export default {
       var modelRect = null;
       console.log(this.$refs);
       var modeldiv = this.$refs["qmodel-div"].parentNode;
-     
-      var getCanvasPosition = function(canvasdiv) {
-      let offsetLeft = canvasdiv.offsetLeft;
-      let offsetTop = canvasdiv.offsetTop;
-      let parent = canvasdiv.offsetParent;
-    
-      while (parent && parent !== document.body) {
-        offsetLeft += parent.offsetLeft;
-        offsetTop += parent.offsetTop;
-        offsetLeft += parseInt(getComputedStyle(parent).borderLeftWidth, 10) || 0;
-        offsetTop += parseInt(getComputedStyle(parent).borderTopWidth, 10) || 0;
-        offsetLeft += parseInt(getComputedStyle(parent).paddingLeft, 10) || 0;
-        offsetTop += parseInt(getComputedStyle(parent).paddingTop, 10) || 0;
-        parent = parent.offsetParent;
-      }
-    
-      return {
-        x: offsetLeft,
-        y: offsetTop
+
+      var getCanvasPosition = function (canvasdiv) {
+        let offsetLeft = canvasdiv.offsetLeft;
+        let offsetTop = canvasdiv.offsetTop;
+        let parent = canvasdiv.offsetParent;
+
+        while (parent && parent !== document.body) {
+          offsetLeft += parent.offsetLeft;
+          offsetTop += parent.offsetTop;
+          offsetLeft +=
+            parseInt(getComputedStyle(parent).borderLeftWidth, 10) || 0;
+          offsetTop +=
+            parseInt(getComputedStyle(parent).borderTopWidth, 10) || 0;
+          offsetLeft += parseInt(getComputedStyle(parent).paddingLeft, 10) || 0;
+          offsetTop += parseInt(getComputedStyle(parent).paddingTop, 10) || 0;
+          parent = parent.offsetParent;
+        }
+
+        return {
+          x: offsetLeft,
+          y: offsetTop,
+        };
       };
-    }
-   
-    var canvaspos=getCanvasPosition(modeldiv);
+
+      var canvaspos = getCanvasPosition(modeldiv);
 
       //关于padding，需要偏移 比如本框架中，由el-main的样式产生了四边各20Px的偏移。
       var padding = 20;
       if (this.isCompont) padding = 0;
-      modelRect={};
+      modelRect = {};
       modelRect.left = canvaspos.x;
       modelRect.top = canvaspos.y;
       modelRect.width = modeldiv.offsetWidth;
       modelRect.height = modeldiv.offsetHeight;
-      console.log("qmviewer's position",modelRect);
+      console.log("qmviewer's position", modelRect);
       viewerDemo.updateClientRects(modelRect, updateCanvas);
     },
     handleResize() {

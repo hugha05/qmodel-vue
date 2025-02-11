@@ -7,6 +7,7 @@
 QModel的Html资源 放在\static
 账号和密码配置在路径：\src\components\bimjs\QmodelServer.js的DemoUser="xx",DemoPwd="xx",
 
+有任何问题或反馈，可联系我,QQ:253904129
 ``` bash
 # install dependencies
 npm install

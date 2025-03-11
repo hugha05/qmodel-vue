@@ -170,14 +170,14 @@ export default new Router({
             //         requireAuth: true
             //     }
             // },
-            {
-                path: '/demo/DemoCompare',
-                name: '示例9-模型对比',
-                component: DemoCompare,
-                meta: {
-                    requireAuth: true
-                }
-            },
+            // {
+            //     path: '/demo/DemoCompare',
+            //     name: '示例9-模型对比',
+            //     component: DemoCompare,
+            //     meta: {
+            //         requireAuth: true
+            //     }
+            // },
             {
                 path: '/goods/Goods',
                 name: '更新说明',

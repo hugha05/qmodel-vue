@@ -1279,6 +1279,7 @@ export default {
       ) {
         console.log("title", title, value);
       };
+      
       qmodelobj.refs = this.$refs;
       var colorrgb = "rgb(51, 65, 87)";
       var colorrgba = "rgba(51, 65, 87,0.55)";
@@ -1322,6 +1323,7 @@ export default {
       var model = this.modelName
         ? this.modelName
         : viewerDemo.getUrlParam("model");
+      
       if (model) {
         if (this.isLocal) {
           model = model;

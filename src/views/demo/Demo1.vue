@@ -6,6 +6,7 @@
     <qmviewer
       v-bind:modelName="modelName"
       v-bind:isCompont="isCompont"
+      v-bind:isLocal="isLocal"
       @callFather_loaded="callFather_loaded"
     ></qmviewer>
     <!-- <div ref="svg1" style="position: absolute; width: 100%; height: 100%"></div> -->
@@ -39,7 +40,7 @@
               class="el-button el-button--primary el-button--small"
               @click="onLookatCamera()"
             >
-              定位相机
+              定位到指定位置
             </button>
             <button
               type="button"
@@ -76,6 +77,13 @@
             >
               插入自定义标签
             </button>
+                  <button
+              type="button"
+              class="el-button el-button--primary el-button--small"
+              @click="onInsert3Dmark()"
+            >
+              插入3D标签
+            </button>
             <!-- <button
               type="button"
               class="el-button el-button--primary el-button--small"
@@ -100,10 +108,12 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里。
-      modelName: "rac_basic_sample_project.rvt",
+    //  modelName: "rac_basic_sample_project.rvt",
+      modelName: "/static/localmodel/" + "1741261413516101",
+      isLocal: true,
       isCompont: true,
       //移动窗体的属性
-      title: "常规示例操作",
+      title: "常规示例操作11",
       show: true, //是否显示
       x: 300, //left:x
       y: 60, //top:y
@@ -150,6 +160,10 @@ export default {
       //   height: _this.qmodel_container.clientHeight,
       // });
       // qmmark.stopDraw();
+      //初始化位置不好，先定位到指定位置
+      qmodel.set_camera_json(
+       '{"eye":{"x":133.826088000602,"y":2241.178812604987,"z":91.03382419319614},"center":[119.58199025603538,2218.813558515304,72.77851443050918],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-0.8862339156044707,"_y":0.45834744950851325,"_z":2.7950132287610856,"_order":"XYZ"},"target":{"x":119.58199025603538,"y":2218.813558515304,"z":72.77851443050918}}' 
+      );
 
       //通常情况下，qmodel是个全局变量，qmodel可直接使用。
       qmodel.set_mark_click_callback(function (cmpId, markId, pngIndex) {
@@ -159,22 +173,20 @@ export default {
           popupDiv.style.display = "block";
           popupDiv.style.left = document.body.clientWidth / 2 - 400 + "px";
         }
-        if (markId == "6a5d17e4-b2ff-4730-be1f-c331b26bd120") {
+        if (markId == "26e07856-3db3-4e08-b663-b1c55b53f77a" ) {
           qmodel.set_camera_json(
-            '{"eye":{"x":69.49357890491628,"y":-13.136196627740283,"z":36.720009519250326},"center":[69.52208437245262,-3.182057679951878,31.909883991950235],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":1.1206555605691817,"_y":-0.0025784111816608162,"_z":-0.0012459602331788891,"_order":"XYZ"},"target":{"x":69.52208437245262,"y":-3.182057679951878,"z":31.909883991950235}}'
-          );
+'{"eye":{"x":144.64458222638794,"y":2211.3353692751816,"z":94.13433329241184},"center":[114.24605323446771,2221.528059746435,72.77851443050918],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":0.4453064045721116,"_y":0.9093389541137158,"_z":1.0268243356671265,"_order":"XYZ"},"target":{"x":114.24605323446771,"y":2221.528059746435,"z":72.77851443050918}}'          );
         }
-        if (markId == "26e07856-3db3-4e08-b663-b1c55b53f77a") {
+        if (markId =="6a5d17e4-b2ff-4730-be1f-c331b26bd120") {
           qmodel.set_camera_json(
-            '{"eye":{"x":43.861859287948846,"y":18.93042115671141,"z":37.80756456606391},"center":[51.153319113356154,8.651613856413835,32.12936101908768],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-1.0660981808888346,"_y":-0.5556633043481443,"_z":-2.8580400844031018,"_order":"XYZ"},"target":{"x":51.153319113356154,"y":8.651613856413835,"z":32.12936101908768}}'
-          );
+'{"eye":{"x":126.48087259341469,"y":2205.4136969813585,"z":99.8543987310094},"center":[116.50274441824335,2230.9355689864333,72.77851443050918],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":0.755861535505532,"_y":0.2620037775307772,"_z":0.26816894791687573,"_order":"XYZ"},"target":{"x":116.50274441824335,"y":2230.9355689864333,"z":72.77851443050918}}'          );
         }
         qmodel.remove_mark_byid(markId);
       });
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);
         console.log(cmps);
-        if (cmps.cmpid == "*1723^0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a9") {
+        if (cmps.cmpid == "*1741261413516101^0^89d4b3d8-65e7-4c45-bf9c-19b429047a07-004881dd") {
           console.log("已经绑定了的设备，弹出自己期望显示的业务");
           // clickOne();
           popupDiv.style.display = "block";
@@ -224,12 +236,12 @@ export default {
     },
     onLookatCamera() {
       qmodel.set_camera_json(
-        '{"eye":{"x":77.81049515217032,"y":-10.206596741124923,"z":16.72460490400909},"center":[53.226324466260124,-6.7505374918505225,1.1811021566390991],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":0.21878834174356265,"_y":0.9960418689080575,"_z":1.3118327813335866,"_order":"XYZ"},"target":{"x":53.226324466260124,"y":-6.7505374918505225,"z":1.1811021566390991}}'
-      );
+        '{"eye":{"x":133.6674255903389,"y":2228.414288357792,"z":93.85559330427954},"center":[117.14079485360035,2217.579067864249,78.09798220603969],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-0.6023676183602339,"_y":0.7126860688497989,"_z":2.381347683249321,"_order":"XYZ"},"target":{"x":117.14079485360035,"y":2217.579067864249,"z":78.09798220603969}}'
+    );
     },
     onCreateMark() {
       qmodel.reset_marks(
-        '[{"rid":"*1723^0^05305b4b-b8cf-4c6b-ab67-2f5e121c1c6f-000be0b4","position":[53.226324466260124,-6.7505374918505225,1.1811021566390991],"pngNum":8,"markId":"c06e9566-1c04-4027-850c-4970b9edd428"}]'
+        '[{"rid":"*1741261413516101^0^1ae4f181-8051-47d4-b212-6614b294560d-00484d43","position":[120.68651384575125,2220.756885157541,80.90550994873047],"pngNum":6,"markId":"c06e9566-1c04-4027-850c-4970b9edd428"}]'
       );
     },
     onClearMark() {
@@ -248,39 +260,56 @@ export default {
         0xff0000
       );
     },
+    onInsert3Dmark(){
+       const element = document.createElement('div');
+        element.className = 'element';
+        element.style.backgroundColor = 'rgba(0,127,127,' + (Math.random() * 0.5 + 0.25) + ')';
 
+        const number = document.createElement('div');
+        number.className = 'number';
+        number.textContent = Math.floor(Math.random() * 1000);;
+        element.appendChild(number);
+
+        const symbol = document.createElement('div');
+        symbol.className = 'symbol';
+        symbol.textContent = 'QMODEL';
+        element.appendChild(symbol);
+
+        const details = document.createElement('div');
+        details.className = 'details';
+        details.innerHTML ='这是一个可缩放三维标签';
+        element.appendChild(details);
+        var point={x: 126.60761260986328, y: 2219.3029131775374, z: 75.37574460159476};
+        var normal={x: 1, y: 0, z: 0};
+        var markId='5648fa6s5d4fe8eee';
+        qmodel.insert_3d_Mark(point,normal,element,markId);
+    },
     onlookat() {
-      qmodel.lookat_comp("*1723^0^705e25a1-127e-4d76-b5f5-4e766ef073a3-000f0a9c");
+      qmodel.lookat_comp("*1741261413516101^0^1ae4f181-8051-47d4-b212-6614b294560d-00484bbb");
     },
     onLookatBox() {
       var a = qmodel.get_cmps_box3(
-      ['*1723^0^05305b4b-b8cf-4c6b-ab67-2f5e121c1c6f-000be04c', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3654', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c367d', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c367f', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3656', '*1723^0^d5881ba7-c6fb-4696-aebc-8d7ab6f02f63-000c3618']
-      );
+["*1741261413516101^0^1ae4f181-8051-47d4-b212-6614b294560d-004856d7","*1741261413516101^0^89d4b3d8-65e7-4c45-bf9c-19b429047a07-00488103","*1741261413516101^0^89d4b3d8-65e7-4c45-bf9c-19b429047a07-004880f6"]      );
       qmodel.lookat_box(a, true);
     },
     onAddDom() {
       var domMap = this.domMap;
       qmodel.set_camera_json(
-      '{"eye":{"x":13.549785838549292,"y":64.68202268318444,"z":65.74573200863995},"center":[15.957474217427894,1.5082252766749757,29.174747927783276],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-1.0460399128169064,"_y":-0.032972042324058266,"_z":-3.122511083623815,"_order":"XYZ"},"target":{"x":15.957474217427894,"y":1.5082252766749757,"z":29.174747927783276}}'
-      );
+'{"eye":{"x":135.31947194926232,"y":2234.4922963816284,"z":84.14834069706423},"center":[127.98921668968111,2227.986052188069,81.12403046570535],"up":{"x":0,"y":0,"z":1},"rotation":{"isEuler":true,"_x":-1.1356768292219992,"_y":0.79611550190243,"_z":2.820871881123826,"_order":"XYZ"},"target":{"x":127.98921668968111,"y":2227.986052188069,"z":81.12403046570535}}'      );
       var markInfos = [];
       markInfos.push({
         id: "mark-1",
         AName: "文字说明1",
         AValue: "LD-AS-033",
-        position: {
-          x:16.646529804350347,y:1.9004678116519695,z:28.767021400051007
-        },
+        position: {"x":127.98921668968111,"y":2227.986052188069,"z":81.12403046570535},
       });
       markInfos.push({
         id: "mark-2",
         AName: "文字说明2",
         AValue: "DZ-AS-034",
-        position: {
-         x:-8.484584828221255,y:9.433747410774231,z:11.07797387774523
-        },
+        position: {"x":124.24349928751865,"y":2224.9054218210613,"z":81.13758528989626},
       });
-      var testMarkMove = "*1723^0^4269d745-d78a-4cca-860f-a55b170715ad-000775b1";
+      var testMarkMove ="*1741261413516101^0^89d4b3d8-65e7-4c45-bf9c-19b429047a07-0048819d";
       markInfos.forEach((p) => {
         var dom = document.createElement("div");
 
@@ -308,16 +337,16 @@ export default {
     },
     onSetMark() {
       qmodel.set_mark(
-        '[{"rid":"0^6935fb4c-680f-4619-8a02-08c35d35e531-00087694","position":[66.75674154693428,-3.311463331983633,32.0655518088643],"pngNum":7,"markId":"6a5d17e4-b2ff-4730-be1f-c331b26bd120"}]',
+        '[{"rid":"*1741261413516101^0^41aaf2b2-c662-47a8-bd9c-a508810d09b4-004863c4","position":[119.74615556166341,2209.179871102393,80.052490234375],"pngNum":7,"markId":"6a5d17e4-b2ff-4730-be1f-c331b26bd120"}]',
         "产品生命周期管理（product lifecycle management，PLM）"
       );
 
       qmodel.set_mark(
-        ' [{"rid":"0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a1","position":[51.352375991811584,8.547770372554739,31.955901842864414],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b53f77a"}]',
+        ' [{"rid":"0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a1","position":[118.25584745995084,2220.4646721927015,81.0367431640625],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b53f77a"}]',
         "QModel越来越好！！！"
       );
       qmodel.set_mark(
-        ' [{"rid":"0^d85573c2-f8d5-46ae-966a-ac82fa18f500-000664a9","position":[59.31106995119104,2.651030231962594,31.877241317781422],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b23432"}]',
+        ' [{"rid":"*1741261413516101^0^1ae4f181-8051-47d4-b212-6614b294560d-00485849","position":[124.09647351878117,2226.7744762613916,82.72860784314976],"pngNum":12,"markId":"26e07856-3db3-4e08-b663-b1c55b23432"}]',
         "QModel标签点击弹窗"
       );
     },

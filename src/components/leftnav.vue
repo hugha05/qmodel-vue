@@ -167,14 +167,14 @@ export default {
               url: "dwg",
               menus: null,
             },
-            {
-              menuid: 63,
-              icon: "icon-cat-skuQuery",
-              menuname: "示例9-模型对比",
-              hasThird: "N",
-              url: "demo/DemoCompare",
-              menus: null,
-            },
+            // {
+            //   menuid: 63,
+            //   icon: "icon-cat-skuQuery",
+            //   menuname: "示例9-模型对比",
+            //   hasThird: "N",
+            //   url: "demo/DemoCompare",
+            //   menus: null,
+            // },
             {
               menuid: 2,
               icon: "icon-cat-skuQuery",

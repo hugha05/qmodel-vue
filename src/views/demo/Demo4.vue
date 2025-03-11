@@ -6,7 +6,7 @@
     <qmviewer
       v-bind:modelName="modelName"
       v-bind:isCompont="isCompont"
-      v-bind:isLocal="false"
+      v-bind:isLocal="isLocal"
       @callFather_loaded="callFather_loaded"
     ></qmviewer>
   </div>
@@ -20,7 +20,8 @@ export default {
   data() {
     return {
       //你需要打开的模型名称放这里。
-      modelName: "rac_basic_sample_project.rvt",
+    //  modelName: "rac_basic_sample_project.rvt",
+      modelName: "/static/localmodel/" + "167594419801656",
       isLocal: true,
       isCompont: true,
       //移动窗体的属性
@@ -73,10 +74,15 @@ export default {
           console.log(e);
         });
       });
-      //多合并一个模型吧，看看效果，随便找的
-      qmodel.append_models(["BIMFACE示例模型.rvt"]).then((e) => {
+      //多合并一个模型吧，看看效果，随便找的,这是一个服务端模型
+      // qmodel.append_models(["BIMFACE示例模型.rvt"]).then((e) => {
+      //   console.log("模型加载完成");
+      // });
+//以下是合并 本地的模型
+       qmodel.append_models(["/static/localmodel/rac_basic_sample_project"],true,true).then((e) => {
         console.log("模型加载完成");
       });
+       
     },
 
     // 关闭编辑、增加弹出框

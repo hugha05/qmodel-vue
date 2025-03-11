@@ -68,6 +68,8 @@ export default {
     callFather_loaded(parm) {
       var _this = this;
       _this.qmodel_container = document.getElementById("qmviewer_container");
+      //加载 一个天地图。注意token换成你的。不要全部用我的
+      qmodel.init_map("3a801d65f431f50604546cab9c3a27d0",113.944,22.529,113.949,22.535);
 
       qmodel.set_select_callback(function (id) {
         var cmps = JSON.parse(id);

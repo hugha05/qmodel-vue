@@ -1,0 +1,7 @@
+<root>
+  <CON_MES_Central>Provider=SQLOLEDB;Password=123456;Persist Security Info=False;User ID=sa;Initial Catalog=MES_Central;Data Source=VPC-ZTZ</CON_MES_Central>
+  <CON_MES_Interface>Provider=SQLOLEDB;Password=123456;Persist Security Info=False;User ID=sa;Initial Catalog=MES_Interface;Data Source=VPC-ZTZ</CON_MES_Interface>
+  <DOWNLOAD_Central>0</DOWNLOAD_Central>
+  <ALLOW_SPLIT>1</ALLOW_SPLIT>
+  <MIN_WIDTH>300</MIN_WIDTH>
+</root>
